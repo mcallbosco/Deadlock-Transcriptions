@@ -27921,6 +27921,156 @@
         "versionId": "cns-harrow",
         "sourceCommit": "dd2543e66b4f588a53a3c86f5e24724d577c48cd"
       }
+    },
+    {
+      "id": "otc-fd4b9e3e-fbc8-4755-886b-38956a937c1b",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "It's true.  When I was locked up I was really worried that you'd die of sorosis before I'd get to stab you to death, but I guess the patrons can work miracles",
+      "action": "replace",
+      "replacementText": "It's true. When I was locked up I was really worried that you'd die of cirrhosis before I'd get to stab you to death, but I guess the patrons can work miracles.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "786ae59c8c6a034ff2cb139d039fa48cb76be12a069039a5fef39b79ad54533a"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "viper/viper_match_start_werewolf_viper_convo03_03.mp3",
+        "audioSha256": "786ae59c8c6a034ff2cb139d039fa48cb76be12a069039a5fef39b79ad54533a",
+        "versionId": "cns-harrow",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "fd4b9e3e-fbc8-4755-886b-38956a937c1b"
+        ]
+      }
+    },
+    {
+      "id": "otc-6ce893a5-d262-49f5-bc4d-f86377c39346-6cc7043f8fb3bf081e0d0e80a01c6d63467f44b298892c83b843b33e1b1940a8",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They took out Vindicta!",
+      "action": "replace",
+      "replacementText": "Annnnd they took out Vindicta!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "6cc7043f8fb3bf081e0d0e80a01c6d63467f44b298892c83b843b33e1b1940a8"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "lash/lash_ally_hornet_killed_in_lane_01.mp3",
+        "audioSha256": "6cc7043f8fb3bf081e0d0e80a01c6d63467f44b298892c83b843b33e1b1940a8",
+        "versionId": "cns-harrow",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "6ce893a5-d262-49f5-bc4d-f86377c39346"
+        ]
+      }
+    },
+    {
+      "id": "otc-6ce893a5-d262-49f5-bc4d-f86377c39346-3753d695b40b5e88053cd138ad2ceaed75cfe0c102a9cd6efa9bc895b28d0f22",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They took out Vindicta!",
+      "action": "replace",
+      "replacementText": "Annnnd they took out Vindicta!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "3753d695b40b5e88053cd138ad2ceaed75cfe0c102a9cd6efa9bc895b28d0f22"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "lash/lash_ally_hornet_killed_in_lane_01.mp3",
+        "audioSha256": "3753d695b40b5e88053cd138ad2ceaed75cfe0c102a9cd6efa9bc895b28d0f22",
+        "versionId": "hero-labs-update",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "6ce893a5-d262-49f5-bc4d-f86377c39346"
+        ]
+      }
+    },
+    {
+      "id": "otc-6ce893a5-d262-49f5-bc4d-f86377c39346-0049df3475cc52b6942d6ca18c2df3c4a7a7f9e07131765fed630cdebed1995f",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They took out Vindicta!",
+      "action": "replace",
+      "replacementText": "Annnnd they took out Vindicta!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "0049df3475cc52b6942d6ca18c2df3c4a7a7f9e07131765fed630cdebed1995f"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "lash/lash_ally_hornet_killed_in_lane_01.mp3",
+        "audioSha256": "0049df3475cc52b6942d6ca18c2df3c4a7a7f9e07131765fed630cdebed1995f",
+        "versionId": "four-heros",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "6ce893a5-d262-49f5-bc4d-f86377c39346"
+        ]
+      }
+    },
+    {
+      "id": "otc-91b53d0c-1711-4773-a198-55ea1e59e514-aaa5e1b65b7f297335605624e4e42feee1a147a18859eac442fc6c8201a76460",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They love this in Philly.",
+      "action": "replace",
+      "replacementText": "Y'know they love this in Philly.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "aaa5e1b65b7f297335605624e4e42feee1a147a18859eac442fc6c8201a76460"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "viper/viper_use_power4_09.mp3",
+        "audioSha256": "aaa5e1b65b7f297335605624e4e42feee1a147a18859eac442fc6c8201a76460",
+        "versionId": "four-heros",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "91b53d0c-1711-4773-a198-55ea1e59e514"
+        ]
+      }
+    },
+    {
+      "id": "otc-91b53d0c-1711-4773-a198-55ea1e59e514-806b74ec089e13a464817066dddac68c0796384b526b25ab337ab4dcf38543d3",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They love this in Philly.",
+      "action": "replace",
+      "replacementText": "Y'know they love this in Philly.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "806b74ec089e13a464817066dddac68c0796384b526b25ab337ab4dcf38543d3"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "viper/viper_use_power4_09.mp3",
+        "audioSha256": "806b74ec089e13a464817066dddac68c0796384b526b25ab337ab4dcf38543d3",
+        "versionId": "cns-harrow",
+        "sourceCommit": "c3919cb1ad7263f74f07f1ec2aeef3ed9cb8c221",
+        "submissionIds": [
+          "91b53d0c-1711-4773-a198-55ea1e59e514"
+        ]
+      }
     }
   ]
 }
