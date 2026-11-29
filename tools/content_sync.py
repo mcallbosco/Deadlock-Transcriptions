@@ -71,7 +71,6 @@ GENERATOR_INPUTS = {
     "conversation-overrides.json",
 }
 VALIDATE_ONLY_CONFIG = {
-    Path(CATALOG_PATH).name,
     "transcription-vocabulary.json",
     "version-releases.json",
     "voice-line-history.json",
@@ -1391,6 +1390,8 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
         return "direct", version_match.group("version"), version_match.group("name")
     if rest in GENERATOR_INPUTS or VERSION_GENERATOR_CONFIG_RE.fullmatch(normalized):
         return "generator", None, None
+    if rest == Path(CATALOG_PATH).name:
+        return "official_corrections", None, None
     if rest == "content-tags.json":
         return "content_tags", None, None
     if rest in VALIDATE_ONLY_CONFIG:
@@ -1436,6 +1437,33 @@ def walk_audio_records(value: Any, path: str = "$") -> Iterator[tuple[dict[str, 
 
 def published_state(record: dict[str, Any]) -> tuple[Any, bool]:
     return record.get("transcription"), record.get("officialtranscription") is True
+
+
+def correction_state(catalog, state, game, version_id, sha):
+    text, official = state
+    correction = catalog.resolve(
+        text=text, source="official" if official else "", game=game, language="english",
+        sha256=sha, version_id=version_id,
+    )
+    if correction:
+        return (correction.text, official), correction.metadata()
+    return state, None
+
+
+def read_published_correction(record):
+    metadata = record.get("transcriptCorrection")
+    if metadata is None and record.get("transcriptSource") != "official-corrected":
+        return None
+    if (
+        not isinstance(metadata, dict)
+        or record.get("transcriptSource") != "official-corrected"
+        or record.get("officialtranscription") is not True
+        or metadata.get("language") != "english"
+        or not isinstance(metadata.get("originalText"), str)
+        or not metadata["originalText"].strip()
+    ):
+        raise ContentSyncError("Invalid published official transcript correction metadata.")
+    return metadata
 
 
 def state_json(state: tuple[Any, bool] | TranscriptState | None) -> dict[str, Any] | None:
@@ -2343,8 +2371,18 @@ class ContentSyncPlanner:
 
         logical_version_keys: dict[str, set[str]] = {}
         matched_hashes: set[str] = set()
+        empty_catalog = {"schemaVersion": 1, "game": "deadlock", "rules": []}
+        target_value = read_worktree_json(self.repo, CATALOG_PATH) if self.game == "deadlock" else None
+        base_value = read_git_json(self.repo, base_commit, CATALOG_PATH) if base_commit and self.game == "deadlock" else None
+        rule_changes = (target_value or empty_catalog) != (base_value or empty_catalog)
+        target_rules = CorrectionCatalog(target_value or empty_catalog)
+        try:
+            base_rules = CorrectionCatalog(base_value or empty_catalog)
+        except ValueError as exc:
+            plan.errors.append(f"Invalid base official correction catalog: {exc}")
+            return self.finish(plan)
 
-        if revision_changes:
+        if revision_changes or rule_changes:
             for version_id, entry in version_entries.items():
                 for field in ("voiceLineUrl", "conversationUrl"):
                     url = entry.get(field)
@@ -2361,24 +2399,51 @@ class ContentSyncPlanner:
                     object_matches = 0
                     for record, json_path, sha in walk_audio_records(desired_object):
                         selected = revision_changes.get(sha)
-                        if selected is None:
+                        eligible = entry.get("kind") != "custom" and self.game == "deadlock"
+                        if selected is None and not (rule_changes and eligible):
                             continue
-                        expected_old, desired = selected
-                        old = expected_old[0] if len(expected_old) == 1 else None
                         current = published_state(record)
-                        matched_hashes.add(sha)
+                        current_metadata = None
+                        if eligible:
+                            try:
+                                current_metadata = read_published_correction(record)
+                            except ContentSyncError as exc:
+                                plan.errors.append(f"{key} {json_path}: {exc}")
+                                continue
+                        underlying = (current_metadata["originalText"], True) if current_metadata else current
+                        if selected is None:
+                            if not current[1]:
+                                continue
+                            # A catalog-only edit uses the authoritative version occurrence in the
+                            # CDN, including original wording preserved by a previously applied rule.
+                            expected_old = (TranscriptState(underlying[0], "official"),)
+                            desired = expected_old[0]
+                        else:
+                            expected_old, desired = selected
+                            matched_hashes.add(sha)
+                        old = expected_old[0] if len(expected_old) == 1 else None
+                        desired_published, desired_metadata = (
+                            correction_state(target_rules, desired.published, self.game, version_id, sha)
+                            if eligible else (desired.published, None)
+                        )
+                        if selected is None and current_metadata is None and desired_metadata is None:
+                            continue
+                        expected_published = [
+                            correction_state(base_rules, candidate.published, self.game, version_id, sha)
+                            if eligible else (candidate.published, None)
+                            for candidate in expected_old
+                        ]
                         plan.matched_records += 1
                         object_matches += 1
-                        desired_published = desired.published
                         status: str
                         reason = ""
-                        if current == desired_published:
+                        if (current, current_metadata) == (desired_published, desired_metadata):
                             status = "noop"
                             plan.noop_records += 1
                         elif baseline:
                             status = "baseline_update"
                             object_updates += 1
-                        elif any(current == candidate.published for candidate in expected_old):
+                        elif (current, current_metadata) in expected_published:
                             status = "update"
                             object_updates += 1
                         else:
@@ -2419,11 +2484,20 @@ class ContentSyncPlanner:
                                     "expectedOldStates": [
                                         state_json(candidate) for candidate in expected_old
                                     ],
-                                    "desired": state_json(desired),
+                                    "desired": state_json(desired_published) if desired_metadata else state_json(desired),
+                                    **({"transcriptCorrection": desired_metadata} if desired_metadata or current_metadata else {}),
                                 }
                             )
                         if status in {"update", "approved_update", "baseline_update"}:
-                            record["transcription"] = desired.text
+                            record["transcription"] = desired_published[0]
+                            if "transcript" in record:
+                                record["transcript"] = desired_published[0]
+                            if desired_metadata:
+                                record["transcriptSource"] = "official-corrected"
+                                record["transcriptCorrection"] = desired_metadata
+                            elif current_metadata:
+                                record.pop("transcriptSource", None)
+                                record.pop("transcriptCorrection", None)
                             if desired.official:
                                 record["officialtranscription"] = True
                             else:
