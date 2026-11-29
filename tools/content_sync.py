@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Iterator
 
+from .official_transcript_overrides import CATALOG_PATH, CorrectionCatalog
 from .transcript_schema import TRANSCRIPT_SCHEMA_VERSION, revision_tags
 from .content_tags import assignment_errors, build_artifacts, project_conversation_tags, validate_definitions
 from .voiceline_history import (
@@ -70,6 +71,7 @@ GENERATOR_INPUTS = {
     "conversation-overrides.json",
 }
 VALIDATE_ONLY_CONFIG = {
+    Path(CATALOG_PATH).name,
     "transcription-vocabulary.json",
     "version-releases.json",
     "voice-line-history.json",
@@ -1139,6 +1141,12 @@ def _voiceline_group_errors(value: dict[str, Any]) -> list[str]:
 
 def _config_errors(path: Path, value: dict[str, Any], game: str) -> list[str]:
     name = path.name
+    if name == Path(CATALOG_PATH).name:
+        try:
+            CorrectionCatalog(value)
+        except ValueError as exc:
+            return [str(exc)]
+        return []
     if name == "content-tags.json":
         try:
             validate_definitions(value, game)
