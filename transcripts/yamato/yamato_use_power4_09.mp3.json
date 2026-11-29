@@ -8,7 +8,10 @@
       ],
       "text": "私は神の使い者。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "影を殺すことはできん。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "6485268459581114e9546eac129f1c24c0d24834ef066aacd51657e9cf9169cd"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

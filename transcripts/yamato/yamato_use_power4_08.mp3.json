@@ -8,7 +8,10 @@
       ],
       "text": "セブンスの戦いは、ここで終わりません。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "お前の命運は定まった。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "cf42b5493127654b837b94ed2c6146a80f8dab9787f71bf1a831a03b4e4f3113"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

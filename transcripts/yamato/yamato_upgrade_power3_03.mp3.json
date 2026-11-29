@@ -8,7 +8,10 @@
       ],
       "text": "私は立ち上がって戦います。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "私は戦う、ひるむことなくな。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "71145f283f2f82336af125df2aeb48fece71dba5b72ea9ccfa53562b4b34cb7f"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

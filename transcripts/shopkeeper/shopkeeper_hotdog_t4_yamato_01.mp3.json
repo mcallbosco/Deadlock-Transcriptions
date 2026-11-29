@@ -8,7 +8,10 @@
       ],
       "text": "Arigato.",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,7 +19,10 @@
         "f864f21e8430a07d7781c1bd274916fd0a75d10f6d782422ac42992ab1f7e4fa"
       ],
       "text": "<Bastardized pronunciation of Arigato.>",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

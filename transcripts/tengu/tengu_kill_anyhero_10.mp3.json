@@ -8,14 +8,20 @@
       ],
       "text": "¡Esta es la pelea equivocada!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-spanish"
+      ]
     },
     {
       "sha256": [
         "9a0042be66475121309ec5cdf83b7d135d086b82b45d669588bcdb8b20f37afb"
       ],
       "text": "Speaks spanish",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-spanish"
+      ]
     }
   ]
 }

@@ -10,6 +10,13 @@ Ixian language, including phrases within otherwise English dialogue. References
 to Ixia or Ixians, English translations, and dialogue in other languages do not
 qualify on their own. Supported historical and unused recordings remain eligible.
 
+The `spoken-french`, `spoken-spanish`, and `spoken-japanese` tags identify
+recordings containing speech in the named language. Mixed-language lines may
+receive multiple tags. Use the recording's official language marker, spoken
+wording, or a transcript tied to that exact recording. A translated subtitle,
+a proper name, or a reference to a language alone does not establish spoken
+language. Ambiguous speech-to-text guesses require review.
+
 `swears` (Swears) identifies spoken profanity, including mild swearing such as
 “ass”, alongside stronger profanity and
 compound forms such as “bullshit” and “jackass”. “Damn” and its variants
