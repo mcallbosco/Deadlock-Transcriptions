@@ -47,6 +47,7 @@ class CorrectionRule:
     replacement_text: str | None
     recording_hashes: frozenset[str] | None
     version_ids: frozenset[str] | None
+    wiki_credits: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,7 @@ class TranscriptCorrection:
     revision: int
     original_text: str
     text: str
+    wiki_credits: dict | None = None
 
     def metadata(self):
         return {
@@ -62,12 +64,13 @@ class TranscriptCorrection:
             "ruleRevision": self.revision,
             "originalText": self.original_text,
             "language": "english",
+            **({"wikiCredits": self.wiki_credits} if self.wiki_credits else {}),
         }
 
 
 def _read_rule(value: object) -> CorrectionRule:
     required = ("id", "revision", "enabled", "language", "matchText", "action", "scope", "reason", "evidence")
-    if not _fields(value, required, ("replacementText",)):
+    if not _fields(value, required, ("replacementText", "wikiCredits")):
         raise ValueError("Invalid official transcript correction fields")
     rule_id = value["id"]
     if (
@@ -116,8 +119,22 @@ def _read_rule(value: object) -> CorrectionRule:
     ):
         raise ValueError(f"Invalid review evidence for {rule_id!r}")
 
+    wiki_credits = value.get("wikiCredits")
+    if "wikiCredits" in value and (
+        value["action"] != "replace"
+        or not _fields(wiki_credits, (), ("transcript", "translation"))
+        or not wiki_credits
+        or any(
+            not _fields(credit, ("contributor",), ("revisionId",))
+            or not _text(credit["contributor"])
+            or ("revisionId" in credit and (type(credit["revisionId"]) is not int or credit["revisionId"] < 1))
+            for credit in wiki_credits.values()
+        )
+    ):
+        raise ValueError(f"Invalid wiki credits for {rule_id!r}")
+
     return CorrectionRule(rule_id, value["revision"], value["enabled"], value["matchText"],
-                          replacement, recording_hashes, version_ids)
+                          replacement, recording_hashes, version_ids, wiki_credits)
 
 
 def _overlap(left, right):
@@ -168,5 +185,5 @@ class CorrectionCatalog:
                     continue
                 if rule.replacement_text is None:
                     return None
-                return TranscriptCorrection(rule.id, rule.revision, text, rule.replacement_text)
+                return TranscriptCorrection(rule.id, rule.revision, text, rule.replacement_text, rule.wiki_credits)
         return None
