@@ -60,7 +60,7 @@ class OfficialTranscriptOverrideTests(unittest.TestCase):
         resolved = resolve(corrections)
         self.assertEqual(resolved.text, "You're ready.")
         self.assertEqual(resolved.metadata(), {
-            "ruleId": "recording", "ruleRevision": 1, "originalText": "Your ready.", "language": "english",
+            "ruleId": "recording", "originalText": "Your ready.",
         })
         self.assertEqual(resolve(corrections, version_id="release-b"), resolved)
         for occurrence in (

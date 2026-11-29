@@ -61,9 +61,7 @@ class TranscriptCorrection:
     def metadata(self):
         return {
             "ruleId": self.rule_id,
-            "ruleRevision": self.revision,
             "originalText": self.original_text,
-            "language": "english",
             **({"wikiCredits": self.wiki_credits} if self.wiki_credits else {}),
         }
 

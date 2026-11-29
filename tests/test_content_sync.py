@@ -330,6 +330,14 @@ class ContentSyncTests(unittest.TestCase):
         repeated = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
         self.assertTrue(repeated.deployable, repeated.to_markdown())
         self.assertEqual(repeated.writes, [])
+
+        get_line()["transcriptCorrection"].update(ruleRevision=1, language="english")
+        store.bodies[voice_key] = compact_json(store.values[voice_key])
+        migrated = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
+        self.assertTrue(migrated.deployable, migrated.to_markdown())
+        for write in migrated.sorted_writes():
+            store.put_json(write)
+        self.assertEqual(get_line()["transcriptCorrection"], {"ruleId": "recording", "originalText": "old text"})
         catalog_path.unlink()
         self.commit("withdraw correction")
         withdrawn = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
