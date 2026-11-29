@@ -1,6 +1,6 @@
 # Deadlock Wiki transcript override credits
 
-Transcripts and English translations in the [official correction catalog](../config/deadlock/official-transcript-overrides.json) come from the supplied [Deadlock Wiki voice line](https://deadlock.wiki/Voice_lines) export. Each credit links to the revision supplied for that field where available. The override formats the two fields as `spoken text (English translation)`.
+Transcripts and English translations in the [official correction catalog](../config/deadlock/official-transcript-overrides.json) come from the supplied [Deadlock Wiki voice line](https://deadlock.wiki/Voice_lines) export. Each credit links to the earliest verifiable wiki revision for the wording of that field. The review accounts for older audio-link and caption formats, and ignores presentation-only changes such as punctuation, capitalization, and spacing. The revision identifies the wiki editor who posted or revised that wording. The override formats the two fields as `spoken text (English translation)`.
 
 The wiki licenses its contributions under [Creative Commons Attribution-NonCommercial-ShareAlike](https://deadlock.wiki/Wg:terms), with exceptions for game content and non-text media.
 
@@ -20,40 +20,40 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 
 | Correction ID | Transcript | English translation |
 | --- | --- | --- |
-| `wiki-tengu_ally_gigawatt_multi_kill_ult_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_ally_orion_missile_stops_ult_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_ally_shiv_unkillable_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_angry_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
-| `wiki-tengu_angry_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_angry_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
+| `wiki-tengu_ally_gigawatt_multi_kill_ult_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) |
+| `wiki-tengu_ally_orion_missile_stops_ult_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) |
+| `wiki-tengu_ally_shiv_unkillable_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93438) |
+| `wiki-tengu_angry_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
+| `wiki-tengu_angry_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_angry_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
 | `wiki-tengu_close_call_03` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
-| `wiki-tengu_concerned_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_concerned_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_desperation_power1_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_desperation_power1_04` | [Xamad](https://deadlock.wiki/Special:PermanentLink/146599) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_happy_09` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
-| `wiki-tengu_happy_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_interrupt_03` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_kill_anyhero_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_kill_anyhero_04` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
-| `wiki-tengu_kill_anyhero_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_killstreak_start_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_killstreak_start_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_last_one_standing_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_leave_base_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_leave_base_05` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
-| `wiki-tengu_melee_kill_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_parry_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_sad_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_sad_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_select_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
+| `wiki-tengu_concerned_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_concerned_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_desperation_power1_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_desperation_power1_04` | [Xamad](https://deadlock.wiki/Special:PermanentLink/146599) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_happy_09` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_happy_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_interrupt_03` | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_kill_anyhero_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_kill_anyhero_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [SpicySpaceSnake](https://deadlock.wiki/Special:PermanentLink/181239) |
+| `wiki-tengu_kill_anyhero_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_killstreak_start_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_killstreak_start_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_last_one_standing_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_leave_base_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_leave_base_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_melee_kill_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_parry_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93077) |
+| `wiki-tengu_sad_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_sad_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/68209) |
+| `wiki-tengu_select_10` | [Anonymous](https://deadlock.wiki/Special:PermanentLink/26674) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/22509) |
 | `wiki-tengu_unselect_03` | [Anonymous](https://deadlock.wiki/Special:PermanentLink/51922) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/18046) |
-| `wiki-tengu_upgrade_power1_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_upgrade_power3_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_upgrade_power4_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_upgrade_power4_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_use_power3_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
-| `wiki-tengu_use_power3_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/93439) |
+| `wiki-tengu_upgrade_power1_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_upgrade_power3_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_upgrade_power4_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_upgrade_power4_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_use_power3_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
+| `wiki-tengu_use_power3_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/92220) |
 
 ## Lady Geist
 
@@ -126,7 +126,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_ally_wraith_kill_in_lift_03` | [Nanatumenotuki](https://deadlock.wiki/Special:PermanentLink/181573) | [Nanatumenotuki](https://deadlock.wiki/Special:PermanentLink/181573) |
 | `wiki-yamato_ally_wraith_killed_in_lane_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_close_call_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
-| `wiki-yamato_close_call_02` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110369) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110369) |
+| `wiki-yamato_close_call_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110369) |
 | `wiki-yamato_close_call_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
 | `wiki-yamato_close_call_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
 | `wiki-yamato_close_call_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
@@ -229,7 +229,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_kill_bebop_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41588) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_bebop_05` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110376) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110376) |
 | `wiki-yamato_kill_bookworm_01` | [Maishul](https://deadlock.wiki/Special:PermanentLink/189151) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_bookworm_02` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110129) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
+| `wiki-yamato_kill_bookworm_02` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110129) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) |
 | `wiki-yamato_kill_bookworm_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_bookworm_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_bookworm_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
@@ -261,9 +261,9 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_kill_dynamo_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41588) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_dynamo_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41588) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_dynamo_03` | [Maishul](https://deadlock.wiki/Special:PermanentLink/189151) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_dynamo_04` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/110145) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110135) |
+| `wiki-yamato_kill_dynamo_04` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110133) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110135) |
 | `wiki-yamato_kill_dynamo_05` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110132) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_familiar_01` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110383) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110383) |
+| `wiki-yamato_kill_familiar_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_familiar_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_familiar_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_familiar_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) |
@@ -334,7 +334,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_kill_mirage_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_nano_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_nano_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_nano_03` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110387) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110386) |
+| `wiki-yamato_kill_nano_03` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110386) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110386) |
 | `wiki-yamato_kill_nano_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_nano_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_necro_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
@@ -368,7 +368,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_kill_shiv_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_shiv_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_shiv_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_synth_01` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110383) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110383) |
+| `wiki-yamato_kill_synth_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_synth_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_synth_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_synth_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
@@ -393,7 +393,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_kill_viper_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_viper_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53764) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_viper_05` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110129) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
-| `wiki-yamato_kill_viscous_01` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/114323) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/204088) |
+| `wiki-yamato_kill_viscous_01` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/114323) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/114323) |
 | `wiki-yamato_kill_viscous_02` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110660) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
 | `wiki-yamato_kill_viscous_03` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110660) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/41689) |
 | `wiki-yamato_kill_viscous_04` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110660) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53771) |
@@ -436,7 +436,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_match_start_yamato_atlas_convo03_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
 | `wiki-yamato_match_start_yamato_bebop_convo02_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
 | `wiki-yamato_match_start_yamato_bebop_convo02_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
-| `wiki-yamato_match_start_yamato_dynamo_convo01_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/124929) |
+| `wiki-yamato_match_start_yamato_dynamo_convo01_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
 | `wiki-yamato_match_start_yamato_dynamo_convo01_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
 | `wiki-yamato_match_start_yamato_dynamo_convo01_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
 | `wiki-yamato_match_start_yamato_dynamo_convo02_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/114249) |
@@ -460,7 +460,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_pick_up_gold_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
 | `wiki-yamato_pick_up_gold_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
 | `wiki-yamato_pick_up_gold_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/53406) |
-| `wiki-yamato_select_01` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/124930) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) |
+| `wiki-yamato_select_01` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) |
 | `wiki-yamato_select_02` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) |
 | `wiki-yamato_select_03` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/72044) |
 | `wiki-yamato_select_04` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/23015) |
@@ -490,7 +490,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_upgrade_power1_03` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_upgrade_power1_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_upgrade_power1_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
-| `wiki-yamato_upgrade_power1_06` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110127) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
+| `wiki-yamato_upgrade_power1_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_upgrade_power1_07` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_upgrade_power1_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_upgrade_power1_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
@@ -544,7 +544,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_use_power1_04` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power1_05` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power1_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
-| `wiki-yamato_use_power1_07` | [Gammaton32](https://deadlock.wiki/Special:PermanentLink/110141) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110122) |
+| `wiki-yamato_use_power1_07` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110120) | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110122) |
 | `wiki-yamato_use_power1_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power1_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power1_10` | [Anonymous](https://deadlock.wiki/Special:PermanentLink/42689) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
@@ -564,7 +564,7 @@ The wiki licenses its contributions under [Creative Commons Attribution-NonComme
 | `wiki-yamato_use_power3_06` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power3_07` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power3_08` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
-| `wiki-yamato_use_power3_09` | [~2026-UrnDynamoDeny940](https://deadlock.wiki/Special:PermanentLink/110126) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
+| `wiki-yamato_use_power3_09` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power3_10` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power4_01` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
 | `wiki-yamato_use_power4_02` | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) | [Mr. Mindish](https://deadlock.wiki/Special:PermanentLink/37724) |
