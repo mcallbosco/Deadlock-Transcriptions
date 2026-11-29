@@ -52,6 +52,7 @@ class _Occurrence:
     official: bool
     duration: float | None
     destinations: tuple[tuple[Any, ...], ...]
+    corrected: bool = False
 
 
 class _StringTable:
@@ -140,6 +141,7 @@ def _normal_occurrences(catalog: SearchCatalog, version_index: int) -> Iterator[
             official,
             duration,
             (destination,),
+            record.get("transcriptSource") == "official-corrected",
         )
 
 
@@ -196,6 +198,7 @@ def _conversation_occurrences(
                 official,
                 duration,
                 (destination,),
+                line.get("transcriptSource") == "official-corrected",
             )
 
 
@@ -221,8 +224,8 @@ def _catalog_occurrences(
             filename=occurrence.filename,
             audio_key=occurrence.audio_key,
             audio_sha256=occurrence.audio_sha256,
-            transcription=transcript_state[0],
-            official=transcript_state[1],
+            transcription=occurrence.transcription if occurrence.corrected else transcript_state[0],
+            official=occurrence.official if occurrence.corrected else transcript_state[1],
             duration=occurrence.duration,
             destinations=occurrence.destinations,
         )

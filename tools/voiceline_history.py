@@ -68,6 +68,7 @@ class _Occurrence:
     official: bool
     voiceline_id: str | None
     filename: str
+    correction: dict[str, Any] | None = None
 
 
 def canonical_json(value: Any) -> bytes:
@@ -125,6 +126,11 @@ def _catalog_index(
                 f"Official version {catalog.id!r} uses recording {audio_sha} at "
                 f"{filename!r}, but the transcript repository has no state for that SHA-256."
             )
+        correction = record.get("transcriptCorrection") if record.get("transcriptSource") == "official-corrected" else None
+        if isinstance(correction, dict):
+            transcript = (record["transcription"], True)
+        else:
+            correction = None
         voiceline_id = record.get("voiceline_id")
         occurrence = _Occurrence(
             version_index=version_index,
@@ -135,6 +141,7 @@ def _catalog_index(
             official=transcript[1],
             voiceline_id=voiceline_id if isinstance(voiceline_id, str) and voiceline_id else None,
             filename=filename,
+            correction=correction,
         )
         previous = result.get(filename)
         if previous is not None and previous.audio_sha256 != occurrence.audio_sha256:
@@ -157,6 +164,9 @@ def _variant(occurrences: list[_Occurrence]) -> dict[str, Any]:
     }
     if first.official:
         result["officialtranscription"] = True
+    if first.correction:
+        result["transcriptCorrection"] = first.correction
+        result["transcriptSource"] = "official-corrected"
     voiceline_ids = sorted(
         {item.voiceline_id for item in occurrences if item.voiceline_id is not None}
     )

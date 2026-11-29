@@ -282,6 +282,41 @@ class ContentSyncTests(unittest.TestCase):
             store.bodies[key] = canonical_json(store.values[key])
         return store
 
+    def test_catalog_only_correction_applies_and_withdraws_without_touching_raw_text(self):
+        from tools.official_transcript_overrides import CATALOG_PATH
+        from test_official_transcript_overrides import rule
+
+        store = MemoryStore(self.published())
+        raw = self.transcript_path.read_bytes()
+        catalog_path = self.repo / CATALOG_PATH
+        self.write_json(catalog_path, {
+            "schemaVersion": 1,
+            "game": "deadlock",
+            "rules": [rule(matchText="old text", replacementText="new text")],
+        })
+        self.commit("approve correction")
+        approved = self.git("rev-parse", "HEAD").strip()
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        voice_key = "deadlock/versions/v1/voicelines.json"
+        get_line = lambda: store.values[voice_key]["hero"]["lines"][0]
+        self.assertEqual(get_line()["transcription"], "new text")
+        self.assertEqual(get_line()["transcriptCorrection"]["originalText"], "old text")
+        repeated = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(repeated.deployable, repeated.to_markdown())
+        self.assertEqual(repeated.writes, [])
+        catalog_path.unlink()
+        self.commit("withdraw correction")
+        withdrawn = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
+        self.assertTrue(withdrawn.deployable, withdrawn.to_markdown())
+        for write in withdrawn.sorted_writes():
+            store.put_json(write)
+        self.assertEqual(get_line()["transcription"], "old text")
+        self.assertNotIn("transcriptCorrection", get_line())
+        self.assertEqual(self.transcript_path.read_bytes(), raw)
+
     def test_update_minifies_unchanged_content_and_advances_revision_once(self) -> None:
         store = self.formatted_store()
         voice_key = "deadlock/versions/v1/voicelines.json"
