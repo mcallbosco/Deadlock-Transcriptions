@@ -123,6 +123,10 @@ class TranscriptState:
         return self.source == "official"
 
     @property
+    def manual(self) -> bool:
+        return self.source == "manual"
+
+    @property
     def published(self) -> tuple[str, bool]:
         return self.text, self.official
 
@@ -1774,7 +1778,10 @@ class ContentSyncPlanner:
                         old_by_sha.setdefault(sha, []).append(old)
                     if new is None:
                         continue
-                    if old is None or old.published != new.published or old.tags != new.tags:
+                    if (
+                        old is None or old.published != new.published or old.tags != new.tags
+                        or (self.game == "deadlock" and old.manual != new.manual)
+                    ):
                         selected.add(sha)
 
         changes: dict[str, tuple[tuple[TranscriptState, ...], TranscriptState]] = {}
@@ -1790,7 +1797,7 @@ class ContentSyncPlanner:
                     f"Recording SHA-256 {sha} has conflicting target transcript states: {examples}"
                 )
                 continue
-            desired = candidates[0].state
+            desired = next((item.state for item in candidates if item.state.manual), candidates[0].state)
             old_candidates = old_by_sha.get(sha, [])
             # A duplicated hash may have conflicting states in the base tree. A
             # target that converges those aliases is safe to plan as long as the
@@ -2382,7 +2389,12 @@ class ContentSyncPlanner:
             plan.errors.append(f"Invalid base official correction catalog: {exc}")
             return self.finish(plan)
 
-        if revision_changes or rule_changes:
+        manual_states = {
+            (sha, occurrence.state.text)
+            for sha, occurrences in validation.by_sha.items()
+            for occurrence in occurrences if occurrence.state.manual
+        } if self.game == "deadlock" else set()
+        if revision_changes or rule_changes or manual_states:
             for version_id, entry in version_entries.items():
                 for field in ("voiceLineUrl", "conversationUrl"):
                     url = entry.get(field)
@@ -2400,9 +2412,16 @@ class ContentSyncPlanner:
                     for record, json_path, sha in walk_audio_records(desired_object):
                         selected = revision_changes.get(sha)
                         eligible = entry.get("kind") != "custom" and self.game == "deadlock"
+                        current = published_state(record)
+                        if (
+                            selected is None and eligible and not current[1] and isinstance(current[0], str)
+                            and (sha, current[0]) in manual_states
+                            and record.get("transcriptSource") != "manual"
+                        ):
+                            manual = TranscriptState(current[0], "manual")
+                            selected = ((manual,), manual)
                         if selected is None and not (rule_changes and eligible):
                             continue
-                        current = published_state(record)
                         current_metadata = None
                         if eligible:
                             try:
@@ -2441,7 +2460,9 @@ class ContentSyncPlanner:
                         object_matches += 1
                         status: str
                         reason = ""
-                        if (current, current_metadata) == (desired_published, desired_metadata):
+                        current_manual = eligible and record.get("transcriptSource") == "manual"
+                        desired_manual = eligible and desired.manual
+                        if (current, current_metadata, current_manual) == (desired_published, desired_metadata, desired_manual):
                             status = "noop"
                             plan.noop_records += 1
                         elif baseline:
@@ -2499,9 +2520,13 @@ class ContentSyncPlanner:
                             if desired_metadata:
                                 record["transcriptSource"] = "official-corrected"
                                 record["transcriptCorrection"] = desired_metadata
-                            elif current_metadata:
-                                record.pop("transcriptSource", None)
-                                record.pop("transcriptCorrection", None)
+                            else:
+                                if current_metadata:
+                                    record.pop("transcriptCorrection", None)
+                                if desired_manual:
+                                    record["transcriptSource"] = "manual"
+                                elif current_metadata or current_manual:
+                                    record.pop("transcriptSource", None)
                             if desired.official:
                                 record["officialtranscription"] = True
                             else:
