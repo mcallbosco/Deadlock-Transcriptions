@@ -53,6 +53,7 @@ class _Occurrence:
     duration: float | None
     destinations: tuple[tuple[Any, ...], ...]
     corrected: bool = False
+    manual: bool = False
 
 
 class _StringTable:
@@ -142,6 +143,7 @@ def _normal_occurrences(catalog: SearchCatalog, version_index: int) -> Iterator[
             duration,
             (destination,),
             record.get("transcriptSource") == "official-corrected",
+            record.get("transcriptSource") in ("manual", "official-corrected"),
         )
 
 
@@ -199,6 +201,7 @@ def _conversation_occurrences(
                 duration,
                 (destination,),
                 line.get("transcriptSource") == "official-corrected",
+                line.get("transcriptSource") in ("manual", "official-corrected"),
             )
 
 
@@ -228,6 +231,7 @@ def _catalog_occurrences(
             official=occurrence.official if occurrence.corrected else transcript_state[1],
             duration=occurrence.duration,
             destinations=occurrence.destinations,
+            manual=occurrence.manual and (occurrence.corrected or occurrence.transcription == transcript_state[0]),
         )
         previous = merged.get(occurrence.filename)
         if previous is None:
@@ -250,6 +254,7 @@ def _catalog_occurrences(
             official=previous.official or occurrence.official,
             duration=previous.duration if previous.duration is not None else occurrence.duration,
             destinations=tuple(sorted(set(previous.destinations + occurrence.destinations))),
+            manual=previous.manual or occurrence.manual,
         )
     return [merged[filename] for filename in sorted(merged)]
 
@@ -292,6 +297,7 @@ def _encode_variant(occurrences: list[_Occurrence], strings: _StringTable) -> li
         [_encode_destination(value, strings) for value in destinations],
         1 if any(item.official for item in occurrences) else 0,
         round(duration, 3) if duration is not None else None,
+        *([1] if first.manual else []),
     ]
 
 
@@ -299,7 +305,7 @@ def _searchable_variant_signature(
     variants: list[list[Any]], strings: _StringTable, content_tags: Mapping[str, tuple[str, ...]],
 ) -> list[list[Any]]:
     """Exclude playback-only fields when deciding whether search state changed."""
-    return [[variant[0], variant[2], variant[3], content_tags.get(base64.urlsafe_b64decode(strings.values[variant[1]] + "=").hex(), ())] for variant in variants]
+    return [[variant[0], variant[2], variant[3], variant[5:], content_tags.get(base64.urlsafe_b64decode(strings.values[variant[1]] + "=").hex(), ())] for variant in variants]
 
 
 def _compact_strings(records: list[list[Any]], strings: _StringTable) -> list[str]:
@@ -465,7 +471,7 @@ def build_search_index(
         "layout": {
             "record": ["canonicalFilename", "aliases", "states"],
             "state": ["fromVersionIndex", "throughVersionIndex", "variants"],
-            "variant": ["transcription", "audioSha256Base64Url", "destinations", "official", "duration"],
+            "variant": ["transcription", "audioSha256Base64Url", "destinations", "official", "duration", "manual (optional)"],
             "normalDestination": ["type", "filename", "character", "hierarchy", "voicelineId"],
             "conversationDestination": ["type", "filename", "conversationId", "speaker", "speakers", "part", "variation"],
             "stringReferences": "All string-valued record fields are indexes into strings; -1 means absent.",

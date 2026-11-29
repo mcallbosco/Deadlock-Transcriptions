@@ -283,6 +283,28 @@ class ContentSyncTests(unittest.TestCase):
             store.bodies[key] = canonical_json(store.values[key])
         return store
 
+    def test_manual_source_backfills_existing_catalog_and_clears_on_generated_revision(self):
+        self.write_transcript("old text", "manual")
+        self.commit("record manual source")
+        manual_commit = self.git("rev-parse", "HEAD").strip()
+        store = MemoryStore(self.published(official=False))
+        planner = lambda: ContentSyncPlanner(self.repo, store, cdn_base_url=CDN)
+        plan = planner().build(base=manual_commit)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        voice_key = "deadlock/versions/v1/voicelines.json"
+        get_line = lambda: store.values[voice_key]["hero"]["lines"][0]
+        self.assertEqual(get_line()["transcriptSource"], "manual")
+
+        self.write_transcript("old text", "generated")
+        self.commit("restore generated source")
+        plan = planner().build(base=manual_commit)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        self.assertNotIn("transcriptSource", get_line())
+
     def test_catalog_only_correction_applies_and_withdraws_without_touching_raw_text(self):
         from tools.official_transcript_overrides import CATALOG_PATH
         from test_official_transcript_overrides import rule

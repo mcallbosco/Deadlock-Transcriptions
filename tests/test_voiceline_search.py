@@ -108,6 +108,19 @@ class VoiceLineSearchTests(unittest.TestCase):
             {NORMAL_DESTINATION, CONVERSATION_DESTINATION},
         )
 
+    def test_manual_label_survives_search_index_without_changing_official_flag(self) -> None:
+        original = line("hero/line.mp3", "ab" * 32, "Same words", "line")
+        manual = {**original, "transcriptSource": "manual"}
+        build = build_search_index(
+            [catalog("v1", [original]), catalog("v2", [manual])],
+            "deadlock",
+            transcript_states(original),
+        )
+
+        old, new = build.value["records"][0][2]
+        self.assertEqual(old[2][0][3:], [0, 1.25])
+        self.assertEqual(new[2][0][3:], [0, 1.25, 1])
+
     def test_collapses_identical_consecutive_search_states(self) -> None:
         first = line("hero/line.mp3", "ab" * 32, "Same words", "line")
         reencoded = line("hero/line.mp3", "cd" * 32, "Same words", "line")
