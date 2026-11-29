@@ -1462,7 +1462,7 @@ def read_published_correction(record):
         not isinstance(metadata, dict)
         or record.get("transcriptSource") != "official-corrected"
         or record.get("officialtranscription") is not True
-        or metadata.get("language") != "english"
+        or metadata.get("language", "english") != "english"
         or not isinstance(metadata.get("originalText"), str)
         or not metadata["originalText"].strip()
     ):
@@ -2394,7 +2394,9 @@ class ContentSyncPlanner:
             for sha, occurrences in validation.by_sha.items()
             for occurrence in occurrences if occurrence.state.manual
         } if self.game == "deadlock" else set()
-        if revision_changes or rule_changes or manual_states:
+        legacy_correction_fields = {"ruleRevision", "language"}
+        has_correction_rules = bool(target_value and target_value["rules"])
+        if revision_changes or rule_changes or manual_states or has_correction_rules:
             for version_id, entry in version_entries.items():
                 for field in ("voiceLineUrl", "conversationUrl"):
                     url = entry.get(field)
@@ -2420,7 +2422,9 @@ class ContentSyncPlanner:
                         ):
                             manual = TranscriptState(current[0], "manual")
                             selected = ((manual,), manual)
-                        if selected is None and not (rule_changes and eligible):
+                        metadata = record.get("transcriptCorrection")
+                        legacy_correction = isinstance(metadata, dict) and not legacy_correction_fields.isdisjoint(metadata)
+                        if selected is None and not (eligible and (rule_changes or legacy_correction)):
                             continue
                         current_metadata = None
                         if eligible:
@@ -2456,6 +2460,12 @@ class ContentSyncPlanner:
                             if eligible else (candidate.published, None)
                             for candidate in expected_old
                         ]
+                        comparable_metadata = current_metadata
+                        if legacy_correction and current_metadata:
+                            comparable_metadata = {
+                                field: value for field, value in current_metadata.items()
+                                if field not in legacy_correction_fields
+                            }
                         plan.matched_records += 1
                         object_matches += 1
                         status: str
@@ -2468,7 +2478,7 @@ class ContentSyncPlanner:
                         elif baseline:
                             status = "baseline_update"
                             object_updates += 1
-                        elif (current, current_metadata) in expected_published:
+                        elif (current, comparable_metadata) in expected_published:
                             status = "update"
                             object_updates += 1
                         else:
