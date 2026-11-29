@@ -8,7 +8,10 @@
       ],
       "text": "死が私を止めることはできない。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "セブンスムーンはここで終わらん!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "ec276a629bcaef495016303b38133730ca424194c83a63c7364a5d5e37b00f25"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

@@ -8,7 +8,10 @@
       ],
       "text": "あなたは私を決して殺さないでしょう。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "私は勝つ!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "0ad733d983f4355907befbb46a6351140b65843ced4a642a52947ba60f6aefc3"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

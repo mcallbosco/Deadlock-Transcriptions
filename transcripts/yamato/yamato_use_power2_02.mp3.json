@@ -8,14 +8,20 @@
       ],
       "text": "隠れても無駄だ!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "5588aff57fadc093da784a5955fbb19faf6c245377d06876b75bbe5ad6483abd"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }

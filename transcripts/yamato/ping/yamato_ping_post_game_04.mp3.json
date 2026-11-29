@@ -8,14 +8,20 @@
       ],
       "text": "当然の結果だ。",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-japanese"
+      ]
     },
     {
       "sha256": [
         "f0898e597dac2697413ddba30a6d5a20c6aaed8e24e68948469a6c557cbfbd77"
       ],
       "text": "Speaks Japanese",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "spoken-japanese"
+      ]
     }
   ]
 }
