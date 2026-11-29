@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import http.client
 import io
 import json
@@ -316,6 +317,43 @@ class ContentSyncTests(unittest.TestCase):
         self.assertEqual(get_line()["transcription"], "old text")
         self.assertNotIn("transcriptCorrection", get_line())
         self.assertEqual(self.transcript_path.read_bytes(), raw)
+
+    def test_upstream_edit_stops_latest_correction_and_preserves_older_occurrence(self):
+        from tools.official_transcript_overrides import CATALOG_PATH
+        from test_official_transcript_overrides import rule
+
+        values = self.published()
+        manifest = values["deadlock/manifest.json"]
+        latest = {**manifest["versions"][0], "id": "v2", "label": "Version 2"}
+        for field, name in [("voiceLineUrl", "voicelines.json"), ("conversationUrl", "conversations.json")]:
+            latest[field] = f"{CDN}/deadlock/versions/v2/{name}"
+            values[f"deadlock/versions/v2/{name}"] = copy.deepcopy(values[f"deadlock/versions/v1/{name}"])
+        manifest.update(latestVersion="v2", versions=[*manifest["versions"], latest])
+        self.add_version_metadata(values, "v2")
+        store = MemoryStore(values)
+        self.write_json(self.repo / CATALOG_PATH, {
+            "schemaVersion": 1, "game": "deadlock",
+            "rules": [rule(matchText="old text", replacementText="corrected text")],
+        })
+        self.commit("approve correction")
+        approved = self.git("rev-parse", "HEAD").strip()
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        for write in plan.sorted_writes():
+            store.put_json(write)
+
+        self.write_transcript("new Valve text", "official")
+        self.commit("update official source")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        old = store.values["deadlock/versions/v1/voicelines.json"]["hero"]["lines"][0]
+        new = store.values["deadlock/versions/v2/voicelines.json"]["hero"]["lines"][0]
+        self.assertEqual(old["transcription"], "corrected text")
+        self.assertEqual(old["transcriptCorrection"]["originalText"], "old text")
+        self.assertEqual(new["transcription"], "new Valve text")
+        self.assertNotIn("transcriptCorrection", new)
 
     def test_update_minifies_unchanged_content_and_advances_revision_once(self) -> None:
         store = self.formatted_store()
