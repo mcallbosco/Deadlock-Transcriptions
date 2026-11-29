@@ -71,6 +71,15 @@ class OfficialTranscriptOverrideTests(unittest.TestCase):
             with self.subTest(occurrence=occurrence):
                 self.assertIsNone(resolve(corrections, **occurrence))
 
+    def test_wiki_credits_are_published_with_the_correction(self):
+        credits = {
+            "transcript": {"contributor": "Wiki editor", "revisionId": 123},
+            "translation": {"contributor": "Wiki translator"},
+        }
+        self.assertEqual(resolve(catalog(rule(wikiCredits=credits))).metadata()["wikiCredits"], credits)
+        with self.assertRaisesRegex(ValueError, "Invalid wiki credits"):
+            catalog(rule(wikiCredits={"transcript": {"contributor": "Wiki editor", "revisionId": True}}))
+
     def test_version_scope_and_disabled_rules(self):
         selected = {"kind": "recordings", "audioSha256": [SHA], "versionIds": ["release-a"]}
         corrections = catalog(rule(scope=selected), rule("disabled", enabled=False))
