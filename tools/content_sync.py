@@ -2421,6 +2421,10 @@ class ContentSyncPlanner:
                         else:
                             expected_old, desired = selected
                             matched_hashes.add(sha)
+                            if current_metadata and version_id != manifest.get("latestVersion"):
+                                archived = TranscriptState(underlying[0], "official", desired.tags)
+                                expected_old = (*expected_old, archived)
+                                desired = archived
                         old = expected_old[0] if len(expected_old) == 1 else None
                         desired_published, desired_metadata = (
                             correction_state(target_rules, desired.published, self.game, version_id, sha)
@@ -2457,7 +2461,7 @@ class ContentSyncPlanner:
                                 desired_text=desired_published[0],
                                 desired_official=desired_published[1],
                             )
-                            if approval in self.conflict_approvals:
+                            if current_metadata is None and desired_metadata is None and approval in self.conflict_approvals:
                                 status = "approved_update"
                                 reason = "Exact CDN conflict state explicitly approved for overwrite"
                                 object_updates += 1
