@@ -28071,6 +28071,81 @@
           "91b53d0c-1711-4773-a198-55ea1e59e514"
         ]
       }
+    },
+    {
+      "id": "otc-b799b650-16e5-41d5-aa30-ae2ef8fad8b3-cb31756c0b23f294c8421095cb4c5ea176054a046ac478ba64609b2ab03f9367",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "The ol' left hand won me a lot of purses.",
+      "action": "replace",
+      "replacementText": "The ol' left hand won me a lot of purses. Know what I mean?",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "cb31756c0b23f294c8421095cb4c5ea176054a046ac478ba64609b2ab03f9367"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "bebop/bebop_upgrade_power1_07.mp3",
+        "audioSha256": "cb31756c0b23f294c8421095cb4c5ea176054a046ac478ba64609b2ab03f9367",
+        "versionId": "cns-harrow",
+        "sourceCommit": "7785f315efd19cc6ee307802cab5301da2b588ff",
+        "submissionIds": [
+          "b799b650-16e5-41d5-aa30-ae2ef8fad8b3"
+        ]
+      }
+    },
+    {
+      "id": "otc-b799b650-16e5-41d5-aa30-ae2ef8fad8b3-8bd9139df2e19adc0f70fa8a141ebd0b0dd8b67bd088bfb39abc80949c83336a",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "The ol' left hand won me a lot of purses.",
+      "action": "replace",
+      "replacementText": "The ol' left hand won me a lot of purses. Know what I mean?",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "8bd9139df2e19adc0f70fa8a141ebd0b0dd8b67bd088bfb39abc80949c83336a"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "bebop/bebop_upgrade_power1_07.mp3",
+        "audioSha256": "8bd9139df2e19adc0f70fa8a141ebd0b0dd8b67bd088bfb39abc80949c83336a",
+        "versionId": "hero-labs-update",
+        "sourceCommit": "7785f315efd19cc6ee307802cab5301da2b588ff",
+        "submissionIds": [
+          "b799b650-16e5-41d5-aa30-ae2ef8fad8b3"
+        ]
+      }
+    },
+    {
+      "id": "otc-37574725-0e28-451b-b848-82625f775a2d",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Blah blah Macomb massacre blah blah.",
+      "action": "replace",
+      "replacementText": "Blah blah blah Macomb massacre blah blah.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "0c3889eecc9be203940318a2f2fe0267a224426b090b995ee8f337e41c96db0a"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "vampirebat/vampirebat_kill_astro_02.mp3",
+        "audioSha256": "0c3889eecc9be203940318a2f2fe0267a224426b090b995ee8f337e41c96db0a",
+        "versionId": "cns-harrow",
+        "sourceCommit": "7785f315efd19cc6ee307802cab5301da2b588ff",
+        "submissionIds": [
+          "37574725-0e28-451b-b848-82625f775a2d"
+        ]
+      }
     }
   ]
 }
