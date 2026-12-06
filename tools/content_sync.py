@@ -1156,6 +1156,17 @@ def _config_errors(path: Path, value: dict[str, Any], game: str) -> list[str]:
         except ValueError as exc:
             return [str(exc)]
         return []
+    if name == "silent-recordings.json":
+        hashes = value.get("sha256")
+        if (
+            type(value.get("schemaVersion")) is not int
+            or value["schemaVersion"] != 1
+            or not isinstance(hashes, list)
+            or any(not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha) for sha in hashes)
+            or len(set(hashes)) != len(hashes)
+        ):
+            return ["must contain schemaVersion 1 and unique lowercase SHA-256 hashes"]
+        return []
     if name in {"categories.json", "character-names.json"}:
         return []
     if name == "character-mappings.json":
@@ -1396,6 +1407,8 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
         return "generator", None, None
     if rest == Path(CATALOG_PATH).name:
         return "official_corrections", None, None
+    if rest == "silent-recordings.json":
+        return "silent_recordings", None, None
     if rest == "content-tags.json":
         return "content_tags", None, None
     if rest in VALIDATE_ONLY_CONFIG:
@@ -1424,19 +1437,33 @@ def key_from_url(url: str, expected_base_url: str) -> str:
     return key
 
 
-def walk_audio_records(value: Any, path: str = "$") -> Iterator[tuple[dict[str, Any], str, str]]:
+def walk_audio_records(
+    value: Any, path: str = "$", *, version_audio: dict[str, Any] | None = None,
+) -> Iterator[tuple[dict[str, Any], str, str]]:
     if isinstance(value, dict):
         audio_key = value.get("audioKey")
-        if isinstance(audio_key, str):
-            match = AUDIO_KEY_RE.search(audio_key.casefold())
-            if match:
-                yield value, path, match.group("sha")
+        override = value.get("audioUrl")
+        if version_audio is not None and isinstance(override, str) and re.match(r"https?://", override.strip(), re.I):
+            audio_key = re.split(r"[?#]", override.strip(), maxsplit=1)[0]
+        match = AUDIO_KEY_RE.search(audio_key.casefold()) if isinstance(audio_key, str) else None
+        digest = match.group("sha") if match else None
+        if version_audio is not None and not audio_key:
+            filename = value.get("filename")
+            if isinstance(filename, str) and filename.lower().endswith(".mp3"):
+                local_path = PurePosixPath(filename.strip().replace("\\", "/")).as_posix()
+                entry = version_audio.get(f"audio/{local_path}")
+                digest = entry.get("sha256") if isinstance(entry, dict) else None
+        if isinstance(digest, str) and TRANSCRIPT_SHA_RE.fullmatch(digest):
+            yield value, path, digest
+        elif version_audio is not None and "silent" in value and isinstance(value.get("filename"), str):
+            # An unkeyed replacement can still carry a flag from its old audio.
+            yield value, path, ""
         for key, child in value.items():
             escaped = key.replace("~", "~0").replace("/", "~1")
-            yield from walk_audio_records(child, f"{path}/{escaped}")
+            yield from walk_audio_records(child, f"{path}/{escaped}", version_audio=version_audio)
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            yield from walk_audio_records(child, f"{path}/{index}")
+            yield from walk_audio_records(child, f"{path}/{index}", version_audio=version_audio)
 
 
 def published_state(record: dict[str, Any]) -> tuple[Any, bool]:
@@ -2227,6 +2254,46 @@ class ContentSyncPlanner:
             "searchIndexChanged": search_changed,
         }
 
+    def _plan_silent_recordings(
+        self, plan: SyncPlan, manifest: dict[str, Any],
+        version_entries: dict[str, dict[str, Any]],
+        logical_version_keys: dict[str, set[str]],
+    ) -> None:
+        registry = read_worktree_json(self.repo, f"config/{self.game}/silent-recordings.json")
+        if registry is None and "silentRecordingHashes" not in manifest:
+            return
+        hashes = set(registry["sha256"]) if registry is not None else set()
+        # History and other secondary indexes can resolve a hash without a version row.
+        manifest["silentRecordingHashes"] = sorted(hashes)
+        for version_id, entry in version_entries.items():
+            inventory = self.load(f"{self.game}/versions/{version_id}/publish-inventory.json").value or {}
+            files = inventory.get("files")
+            version_audio = files if isinstance(files, dict) else {}
+            for field in ("voiceLineUrl", "conversationUrl"):
+                url = entry.get(field)
+                if not isinstance(url, str) or not url:
+                    plan.errors.append(f"Version {version_id} has no {field}.")
+                    continue
+                key = key_from_url(url, self.cdn_base_url)
+                pending = next((write for write in plan.writes if write.key == key), None)
+                current = pending.value if pending else self.load(key).value
+                if current is None:
+                    plan.errors.append(f"Published recording object does not exist: {key}")
+                    continue
+                desired = json_copy(current)
+                changed = False
+                for record, _, sha in walk_audio_records(desired, version_audio=version_audio):
+                    if sha in hashes:
+                        if record.get("silent") is not True:
+                            record["silent"] = True
+                            changed = True
+                    elif "silent" in record:
+                        del record["silent"]
+                        changed = True
+                if changed:
+                    self.add_write(plan, key, desired, "content", f"Project silent recordings for {version_id}")
+                    logical_version_keys.setdefault(version_id, set()).add(key)
+
     def _plan_content_tags(
         self, plan: SyncPlan, manifest: dict[str, Any],
         version_entries: dict[str, dict[str, Any]],
@@ -2625,6 +2692,7 @@ class ContentSyncPlanner:
                 else:
                     manifest["characterNamesUrl"] = f"{self.cdn_base_url}/{key}"
 
+        self._plan_silent_recordings(plan, manifest, version_entries, logical_version_keys)
         self._plan_content_tags(plan, manifest, version_entries, logical_version_keys)
         self._plan_json_minification(plan, manifest, version_entries, logical_version_keys)
 

@@ -29,6 +29,7 @@ from tools.content_sync import (
     load_regeneration_approvals,
     sha256_bytes,
     validate_repository,
+    walk_audio_records,
     verify_public_writes,
 )
 
@@ -998,6 +999,53 @@ class ContentSyncTests(unittest.TestCase):
         self.assertTrue(
             any("duplicates a filename" in error for error in report.errors)
         )
+
+    def test_silent_projection_can_match_version_local_audio(self) -> None:
+        record = {"filename": "hero/line.mp3"}
+        inventory = {"audio/hero/line.mp3": {"sha256": SHA}}
+        self.assertEqual(list(walk_audio_records({"rows": [record]}, version_audio=inventory)),
+                         [(record, "$/rows/0", SHA)])
+        self.assertEqual(list(walk_audio_records({"rows": [record]})), [])
+        record["audioKey"] = f"sha256/{SHA[:2]}/{SHA}.mp3"
+        record["audioUrl"] = "https://cdn.example/replacement.mp3"
+        self.assertEqual(list(walk_audio_records(record, version_audio=inventory)), [])
+        record["audioUrl"] = f"https://cdn.example/audio/{record['audioKey']}?revision=2"
+        self.assertEqual(list(walk_audio_records(record, version_audio=inventory)), [(record, "$", SHA)])
+
+    def test_silent_registry_projects_inline_and_clears_removed_hashes(self) -> None:
+        registry = {"schemaVersion": 1, "sha256": [SHA]}
+        path = self.repo / "config" / "deadlock" / "silent-recordings.json"
+        self.write_json(path, registry)
+        self.commit("register silent recording")
+        plan = ContentSyncPlanner(
+            self.repo, MemoryStore(self.published()), cdn_base_url=CDN
+        ).build(base=self.base)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        self.assertEqual(plan.affected_versions, ["v1"])
+        writes = {write.key: write.value for write in plan.writes}
+        self.assertNotIn("deadlock/silent-recordings.json", writes)
+        self.assertEqual(writes["deadlock/manifest.json"]["silentRecordingHashes"], [SHA])
+        entry = writes["deadlock/manifest.json"]["versions"][0]
+        for field in ("voiceLineUrl", "conversationUrl"):
+            item = writes[entry[field].removeprefix(f"{CDN}/")]
+            self.assertTrue(all(record.get("silent") is True for record, _, _ in walk_audio_records(item)))
+        registered = self.git("rev-parse", "HEAD").strip()
+        self.write_json(path, {"schemaVersion": 1, "sha256": []})
+        self.commit("clear the registry")
+        cleared = ContentSyncPlanner(
+            self.repo, MemoryStore({**self.published(), **writes}), cdn_base_url=CDN
+        ).build(base=registered)
+        self.assertTrue(cleared.deployable, cleared.to_markdown())
+        cleared_writes = {write.key: write.value for write in cleared.writes}
+        self.assertEqual(cleared_writes["deadlock/manifest.json"]["silentRecordingHashes"], [])
+        for field in ("voiceLineUrl", "conversationUrl"):
+            item = cleared_writes[entry[field].removeprefix(f"{CDN}/")]
+            self.assertTrue(all("silent" not in record for record, _, _ in walk_audio_records(item)))
+
+        self.write_json(path, {"schemaVersion": 1, "sha256": [SHA, SHA]})
+        report = validate_repository(self.repo)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("silent-recordings.json" in error for error in report.errors))
 
     def test_formatting_only_direct_config_change_is_source_noop(self) -> None:
         path = self.repo / "config" / "deadlock" / "versions" / "v1" / "character-names.json"
