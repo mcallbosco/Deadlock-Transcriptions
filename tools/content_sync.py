@@ -1442,18 +1442,22 @@ def walk_audio_records(
 ) -> Iterator[tuple[dict[str, Any], str, str]]:
     if isinstance(value, dict):
         audio_key = value.get("audioKey")
-        if isinstance(audio_key, str):
-            match = AUDIO_KEY_RE.search(audio_key.casefold())
-            if match:
-                yield value, path, match.group("sha")
-        if version_audio is not None and not audio_key and not value.get("audioUrl"):
+        override = value.get("audioUrl")
+        if version_audio is not None and isinstance(override, str) and re.match(r"https?://", override.strip(), re.I):
+            audio_key = re.split(r"[?#]", override.strip(), maxsplit=1)[0]
+        match = AUDIO_KEY_RE.search(audio_key.casefold()) if isinstance(audio_key, str) else None
+        digest = match.group("sha") if match else None
+        if version_audio is not None and not audio_key:
             filename = value.get("filename")
             if isinstance(filename, str) and filename.lower().endswith(".mp3"):
                 local_path = PurePosixPath(filename.strip().replace("\\", "/")).as_posix()
                 entry = version_audio.get(f"audio/{local_path}")
                 digest = entry.get("sha256") if isinstance(entry, dict) else None
-                if isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest):
-                    yield value, path, digest
+        if isinstance(digest, str) and TRANSCRIPT_SHA_RE.fullmatch(digest):
+            yield value, path, digest
+        elif version_audio is not None and "silent" in value and isinstance(value.get("filename"), str):
+            # An unkeyed replacement can still carry a flag from its old audio.
+            yield value, path, ""
         for key, child in value.items():
             escaped = key.replace("~", "~0").replace("/", "~1")
             yield from walk_audio_records(child, f"{path}/{escaped}", version_audio=version_audio)
@@ -2264,7 +2268,7 @@ class ContentSyncPlanner:
         for version_id, entry in version_entries.items():
             inventory = self.load(f"{self.game}/versions/{version_id}/publish-inventory.json").value or {}
             files = inventory.get("files")
-            version_audio = files if isinstance(files, dict) else None
+            version_audio = files if isinstance(files, dict) else {}
             for field in ("voiceLineUrl", "conversationUrl"):
                 url = entry.get(field)
                 if not isinstance(url, str) or not url:

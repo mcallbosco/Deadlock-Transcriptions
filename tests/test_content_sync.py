@@ -1006,6 +1006,11 @@ class ContentSyncTests(unittest.TestCase):
         self.assertEqual(list(walk_audio_records({"rows": [record]}, version_audio=inventory)),
                          [(record, "$/rows/0", SHA)])
         self.assertEqual(list(walk_audio_records({"rows": [record]})), [])
+        record["audioKey"] = f"sha256/{SHA[:2]}/{SHA}.mp3"
+        record["audioUrl"] = "https://cdn.example/replacement.mp3"
+        self.assertEqual(list(walk_audio_records(record, version_audio=inventory)), [])
+        record["audioUrl"] = f"https://cdn.example/audio/{record['audioKey']}?revision=2"
+        self.assertEqual(list(walk_audio_records(record, version_audio=inventory)), [(record, "$", SHA)])
 
     def test_silent_registry_projects_inline_and_clears_removed_hashes(self) -> None:
         registry = {"schemaVersion": 1, "sha256": [SHA]}
