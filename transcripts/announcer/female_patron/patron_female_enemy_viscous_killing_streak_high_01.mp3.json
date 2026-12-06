@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "212294ed91dd8de23b7cd214ad1fe4eea3b2d03cd35b5433571f229be72c7cfa",
         "ed82d5ba6e87f279524adcb1cc114cb44194535d62cc88ae6632d422daf7de38"
       ],
       "text": "Send that wretched ball of goo back to the deep.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "insults"
+      ]
+    },
+    {
+      "sha256": [
+        "212294ed91dd8de23b7cd214ad1fe4eea3b2d03cd35b5433571f229be72c7cfa"
+      ],
+      "text": "Send that wretched ball of goo back to the deep.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "insults"
       ]

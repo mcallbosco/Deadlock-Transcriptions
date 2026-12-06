@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "b808d571b908e15c7910edd61089b57687f767d3e0d8708aa786271abc5f7058",
         "d78bcf05824221a4d7e2734999076e2f373d4b0d1237a05121dae337413d4486"
       ],
       "text": "There's nowhere to run.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "b808d571b908e15c7910edd61089b57687f767d3e0d8708aa786271abc5f7058"
+      ],
+      "text": "There's nowhere to run.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "4e2bb657411c494ca590a00ae4598133ebcbb0099f38f06f8f6885286a86f55d",
         "61c0d6eae566e4092577fa95ad193a838daef29885d2ae522845345ec0dcd3e1"
       ],
       "text": "Careful, Atlas.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "4e2bb657411c494ca590a00ae4598133ebcbb0099f38f06f8f6885286a86f55d"
+      ],
+      "text": "Careful, Atlas.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

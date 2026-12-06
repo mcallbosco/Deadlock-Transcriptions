@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "9fe652e1d5e33ab936705b3fe4e5f0dde7eba93823f8e95dbcc847859a9049fc",
         "a326e78ea69b79d40ef7190a8ae6057ef7066ec1208296cd063d5ebe6d805f15"
       ],
       "text": "Orion's on the roof.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "9fe652e1d5e33ab936705b3fe4e5f0dde7eba93823f8e95dbcc847859a9049fc"
+      ],
+      "text": "Orion's on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

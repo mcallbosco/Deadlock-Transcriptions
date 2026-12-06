@@ -8,6 +8,17 @@
       ],
       "text": "Nano is down.",
       "source": "generated",
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "fd34264ab825852982d66f8347b64e89938da884b4e0f8cccbd6c8be9bf3d518"
+      ],
+      "text": "Nano's down!",
+      "source": "generated",
       "model": "gpt-4o-mini-transcribe",
       "tags": [
         "prototype-names"
@@ -15,12 +26,11 @@
     },
     {
       "sha256": [
-        "7d1172df138fcb12208f861774bd0e7ee79039ed845e448e0c59835f3cebd7c8",
-        "fd34264ab825852982d66f8347b64e89938da884b4e0f8cccbd6c8be9bf3d518"
+        "7d1172df138fcb12208f861774bd0e7ee79039ed845e448e0c59835f3cebd7c8"
       ],
       "text": "Nano's down!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

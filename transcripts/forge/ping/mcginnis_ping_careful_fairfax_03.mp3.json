@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "1e49ab6cd0f53a0e36062c7531c2e7bc2b81767f633f7e4cdccb87800d33d8fb",
         "e161aab6b90804f96007706459e461678aa2483e0d546de81281c115ae8c2176"
       ],
       "text": "Careful, Fairfax!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "1e49ab6cd0f53a0e36062c7531c2e7bc2b81767f633f7e4cdccb87800d33d8fb"
+      ],
+      "text": "Careful, Fairfax!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

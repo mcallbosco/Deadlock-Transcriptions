@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "13e4799ab052f0ba40c03fb710ff438c8e35360b21119ea532ddd468d9633474",
         "868685c81532cbd5b4b68f390280ad8d96970520e07f01bddf94a7bf68b8169f"
       ],
       "text": "I am so sick of that lady!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "insults"
+      ]
+    },
+    {
+      "sha256": [
+        "13e4799ab052f0ba40c03fb710ff438c8e35360b21119ea532ddd468d9633474"
+      ],
+      "text": "I am so sick of that lady!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "insults"
       ]

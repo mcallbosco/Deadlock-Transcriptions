@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "18d54507b3235cd5d3d926000e27f043f67f80111e42da13a29db54d04d5c78b",
-        "7b0f06beabb15b5b8e45913d4e0ffd17f5f276070ce61d0464be077e122f00d0"
+        "18d54507b3235cd5d3d926000e27f043f67f80111e42da13a29db54d04d5c78b"
       ],
       "text": "I saw Calico.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "7b0f06beabb15b5b8e45913d4e0ffd17f5f276070ce61d0464be077e122f00d0"
+      ],
+      "text": "I saw Calico.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

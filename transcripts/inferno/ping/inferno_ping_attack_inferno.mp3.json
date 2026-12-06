@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "2b210fefe824494bde7414057d6ba8ef5d9895645f5491adc2c5d0623db1a652",
         "d65fa9130f621deec50d83836cbd612caceabe9853cd8afbcc66e46306284043"
       ],
       "text": "Let's take out Inferno.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "2b210fefe824494bde7414057d6ba8ef5d9895645f5491adc2c5d0623db1a652"
+      ],
+      "text": "Let's take out Inferno.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

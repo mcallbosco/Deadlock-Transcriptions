@@ -12,12 +12,22 @@
     },
     {
       "sha256": [
-        "281f5a9349a70805c2eb7e85461dc9cb44d5a3d881ca92ad5c9b6d8d91fe522d",
         "e5d038d6e376dd623ef3f1643616ae8f0c2f0aa16fbdb3b53aa70df66b37c45b"
       ],
       "text": "Thanks, Astro.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "281f5a9349a70805c2eb7e85461dc9cb44d5a3d881ca92ad5c9b6d8d91fe522d"
+      ],
+      "text": "Thanks, Astro.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

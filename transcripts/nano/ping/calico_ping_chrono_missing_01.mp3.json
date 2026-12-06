@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "df532ba5c325cc14e0d50c87568a3464935435e92c64df008354cf5cf50c15c2",
         "ff3b3e6a87ddab7a7ceeeb791bd8454a6131803fe5c061fce664b562bfa2e8e2"
       ],
       "text": "Chrono is missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "df532ba5c325cc14e0d50c87568a3464935435e92c64df008354cf5cf50c15c2"
+      ],
+      "text": "Chrono is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

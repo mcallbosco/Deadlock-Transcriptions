@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "8c4b918a1d1fad5fa4ff34381114c889b9551840de30c8774d2c19996cf8f88a",
         "d79fe6d5792b42a15e23cee3fe3673e3aa0f575de0237ea7bcbe319f78323368"
       ],
       "text": "Good job, Inferno!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "8c4b918a1d1fad5fa4ff34381114c889b9551840de30c8774d2c19996cf8f88a"
+      ],
+      "text": "Good job, Inferno!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

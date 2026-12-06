@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "b850268534f7c456e3ab218b257e35c4f81dc2bfceeef1f28a5dbaacd7e603b9",
         "ec0ffe27bd7e1a1ab88d9ee53219769fb7c03c422f67ef8601180c33ca10775b"
       ],
       "text": "Calico was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "b850268534f7c456e3ab218b257e35c4f81dc2bfceeef1f28a5dbaacd7e603b9"
+      ],
+      "text": "Calico was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

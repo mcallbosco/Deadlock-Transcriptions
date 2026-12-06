@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "54965e9a23c43dcfc045641ea8bcec0f5f65a3ec52ea483d380442fef5c9e14c",
         "858b85eccccf7b2da6d44ba196113a2e47f68a44afb72e86ff0a9c1cb11f3d5d",
         "c44f7f897719ff30ad780939050724adee9e401a6a12bddd8e43f8b7930b2d27"
       ],
       "text": "Orion, your hunt is ended.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "54965e9a23c43dcfc045641ea8bcec0f5f65a3ec52ea483d380442fef5c9e14c"
+      ],
+      "text": "Orion, your hunt is ended.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

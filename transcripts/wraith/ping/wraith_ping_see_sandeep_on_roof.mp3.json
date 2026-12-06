@@ -12,12 +12,22 @@
     },
     {
       "sha256": [
-        "88013287777f4cabcbd49a4358d9d9bb4bbf5a647bb7d3ad8808f985960898c7",
         "a0d3d0727b714b7cbe9bbf4f7cb1585e272aafb97af2677ad794711497f53993"
       ],
       "text": "Sandeep is on the roof.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "88013287777f4cabcbd49a4358d9d9bb4bbf5a647bb7d3ad8808f985960898c7"
+      ],
+      "text": "Sandeep is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

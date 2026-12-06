@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "91f38fe3f63be9b76cdf1b0bfba762e7e282e75c3c36f60db2ce4fb29cfdce0e",
         "c5ce9c43eb7789c22b16f0fe89a8d9dfb12aafd4e9f1b528a0f644213dccb012"
       ],
       "text": "The Troubadour eludes you, Holliday, but with my help he will get what he deserves.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "troubadour"
+      ]
+    },
+    {
+      "sha256": [
+        "91f38fe3f63be9b76cdf1b0bfba762e7e282e75c3c36f60db2ce4fb29cfdce0e"
+      ],
+      "text": "The Troubadour eludes you, Holliday, but with my help he will get what he deserves.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "troubadour"
       ]

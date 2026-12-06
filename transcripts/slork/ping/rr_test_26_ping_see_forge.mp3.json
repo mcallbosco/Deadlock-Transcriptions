@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "41743cb5a22a45342604e65d0a7fbfc3b1a7281c98d94e8d417ebac2da148738",
         "9dbf5810c2abb67d33e3c969eb0daf88c68dace17afa964563afc3b7cdd96820"
       ],
       "text": "I see Forge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "41743cb5a22a45342604e65d0a7fbfc3b1a7281c98d94e8d417ebac2da148738"
+      ],
+      "text": "I see Forge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

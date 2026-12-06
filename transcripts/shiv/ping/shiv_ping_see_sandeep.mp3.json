@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "08fd54115d78bd6a7d5199527e5abd871b3b28cb508a9b83a74e5ab0dc88fcc4",
         "4e6a294015ead5da88f5a6bba6c9d42b62e71dda2f6f2b7f12324acb4fc3f474"
       ],
       "text": "I see Sandeep.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "08fd54115d78bd6a7d5199527e5abd871b3b28cb508a9b83a74e5ab0dc88fcc4"
+      ],
+      "text": "I see Sandeep.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

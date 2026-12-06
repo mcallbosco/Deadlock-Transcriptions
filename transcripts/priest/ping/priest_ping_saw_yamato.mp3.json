@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "6d6a24353a5ffb6ee8fb26dd7469caaf7b5952379d8dd26635c4fb541ed2a7d1",
         "c7ee01ca04d69d2c212b13d4cdec86a79e8e5e8c0f7e9b8080857853c162a265"
       ],
       "text": "I saw Yamato.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "6d6a24353a5ffb6ee8fb26dd7469caaf7b5952379d8dd26635c4fb541ed2a7d1"
+      ],
+      "text": "I saw Yamato.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

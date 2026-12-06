@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "6555a4a684610a5bcd78083cfb885e3f2584f718db9ef0f5f5c141c84883db55",
         "777b64a1d1db6bcd4f340addd4b141f74b6c37b5dfd937ea1432d9ee4e2fa6de",
         "909b6ff9b54504f02bca95263411bd74c6680d69891c6ed0630fa3e3cc1c04b1",
         "db553abcf30ece19dc63afcfce61e420ad78fecf1b3b5ee9b3a338bfb0b4cede",
@@ -13,6 +12,14 @@
       "text": "I see the singer.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "6555a4a684610a5bcd78083cfb885e3f2584f718db9ef0f5f5c141c84883db55"
+      ],
+      "text": "I see the singer.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

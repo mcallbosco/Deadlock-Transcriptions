@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "218448b4c23adbbe030f947c3e8462cf7b80551b64e009b396dc0933a901e3dc",
         "d7413ba57f68176c48ae215872ca141e161c02df14372feb64cb0587c4139874"
       ],
       "text": "Stun Nano.",
@@ -16,11 +15,22 @@
     },
     {
       "sha256": [
+        "218448b4c23adbbe030f947c3e8462cf7b80551b64e009b396dc0933a901e3dc"
+      ],
+      "text": "Stun Nano.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
         "19ab7cefe7e56bdf0b871d8f5f243f54c3b5ea5d81409bbf4b96564ba6fb861d"
       ],
       "text": "Stun, Calico!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

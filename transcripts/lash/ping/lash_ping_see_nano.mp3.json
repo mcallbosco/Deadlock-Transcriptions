@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "0e4803829474a5ccc74ce1f1008daab900bcf72501458b9fd1ce7d126052e003",
         "5d58b586b78e9f4e6567c2e6225dee366093fe10513b0462207966a621454642"
       ],
       "text": "I see nano.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "0e4803829474a5ccc74ce1f1008daab900bcf72501458b9fd1ce7d126052e003"
+      ],
+      "text": "I see nano.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "22b23a3da41d29e8469b0bcaa20eb7f1c8f6a168bc32e1500d0e890bc1a4265c",
         "2f7ea81ef27662f3b8b23b96645302b5d7faeeb1d0b8be1afe5e947c80e427ad"
       ],
       "text": "Careful, Gigawatt.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "22b23a3da41d29e8469b0bcaa20eb7f1c8f6a168bc32e1500d0e890bc1a4265c"
+      ],
+      "text": "Careful, Gigawatt.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

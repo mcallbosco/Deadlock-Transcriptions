@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "26c8a0301892dc450e946dfbfb5b99d869a07b019e9ab7daae89d0dfda7a5d27",
         "c1b18d5472fe37e995de7618f52dd407fbda8ea47c7c526dc67f01bd0cde55da",
         "d12aec7dcf1fcc5d65a466ccdd2be0008bc4bf27d0a9221e78408226a19cbf69",
         "ef110a4f9de9a06b922d33aaffa8c84be6b9a8a1ea0724ee415a262fe1f166b8",
@@ -13,6 +12,14 @@
       "text": "Let's go to park.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "26c8a0301892dc450e946dfbfb5b99d869a07b019e9ab7daae89d0dfda7a5d27"
+      ],
+      "text": "Let's go to park.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

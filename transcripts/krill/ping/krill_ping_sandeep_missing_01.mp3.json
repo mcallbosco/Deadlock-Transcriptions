@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "c67e19215242219f0f305afdd60d02ab3ed20d374404274e6bc46ed9e2413440",
         "d6ea3aa50a74f7460ff19d4c608c2328a5eac96b791b4c22cc99ce182586d4ee"
       ],
       "text": "Sandeep is missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "c67e19215242219f0f305afdd60d02ab3ed20d374404274e6bc46ed9e2413440"
+      ],
+      "text": "Sandeep is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "901f532d6d5582bcc82d15eabd723e45965d788c5721d173406c79659f7389d0",
         "90a3ba91f0897fd485c8dda9531d9e952eed1852e5edf39a99a065066b97d05a",
         "cdaf7c4c0c9bcbb3645f94333614aabbf0017fbb8665432f4b7f2278fcd09121"
       ],
       "text": "Put an end to the sapphire flame.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "901f532d6d5582bcc82d15eabd723e45965d788c5721d173406c79659f7389d0"
+      ],
+      "text": "Put an end to the sapphire flame.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

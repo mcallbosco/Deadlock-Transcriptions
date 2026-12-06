@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "1f86dbd7823690c169d7d2cd323ea5f50aaf22f2f95c02b9e1f7bce9cd901075",
         "59e9a42262940da04cda9110284ce09ba54b2ff1221049169b9daf735771352d"
       ],
       "text": "Fairfax is on the roof!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "1f86dbd7823690c169d7d2cd323ea5f50aaf22f2f95c02b9e1f7bce9cd901075"
+      ],
+      "text": "Fairfax is on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

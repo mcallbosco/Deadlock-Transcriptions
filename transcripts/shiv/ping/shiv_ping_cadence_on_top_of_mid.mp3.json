@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9093a5708d590a74b89054cdff4bee202c601139db443d97a75ad286fd5319e6",
         "9bed47601977e1763b5c0135f28b9a76e893f5bdac7221a7c6d96c93cf6a36c2"
       ],
       "text": "Cadence's on top of mid.",
@@ -13,11 +12,19 @@
     },
     {
       "sha256": [
+        "9093a5708d590a74b89054cdff4bee202c601139db443d97a75ad286fd5319e6"
+      ],
+      "text": "Cadence's on top of mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
         "a6c9a789e8c1c8677a514113755a8d58d632e0a2a963eadec3a801e853277df5"
       ],
       "text": "Cadence is on top of mid!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

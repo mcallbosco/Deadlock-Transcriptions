@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2f0f73f0ca066a044fb574a86295cf66f6b14a12bc917f543611c27f8f9c2a79",
         "3069b903489ab2edbe06bc9295e81aafa42abb41486f4d2fbfe5102e0afa2855"
       ],
       "text": "Abrams was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2f0f73f0ca066a044fb574a86295cf66f6b14a12bc917f543611c27f8f9c2a79"
+      ],
+      "text": "Abrams was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

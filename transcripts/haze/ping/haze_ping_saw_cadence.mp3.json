@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "20207ca3dc1c804f7b68160f1f17a1c0f25203f5bf074b29fded97fb2794b17e",
         "223942a7084644b712de8e58c1d6289b9d55a91ffb9b77a220045db69adf95e8",
         "8de4f5f59db15094dedae54d8051c27bc1287c08ade08eb249a36d743be976dc",
         "ac969b198b592ca46d5dd0556f5e353148e1a792faad9403477b11443bc187ff",
@@ -13,6 +12,14 @@
       "text": "I saw Cadence.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "20207ca3dc1c804f7b68160f1f17a1c0f25203f5bf074b29fded97fb2794b17e"
+      ],
+      "text": "I saw Cadence.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

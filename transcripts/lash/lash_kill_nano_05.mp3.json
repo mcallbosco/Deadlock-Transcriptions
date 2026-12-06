@@ -15,12 +15,23 @@
     },
     {
       "sha256": [
-        "3d6f0923e85133f3db3931509727115e60047cc35a90c1609680b6ee9fcee700",
         "9f3bf593d499ac2f8c16abe3b06e38bd4705d24ed8a96d520b6cf0274a67194a"
       ],
       "text": "You aren't ready to fight someone like me, Nano.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "insults",
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "3d6f0923e85133f3db3931509727115e60047cc35a90c1609680b6ee9fcee700"
+      ],
+      "text": "You aren't ready to fight someone like me, Nano.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "insults",
         "prototype-names"

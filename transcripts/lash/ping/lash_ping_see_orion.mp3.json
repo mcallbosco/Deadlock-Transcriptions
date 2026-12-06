@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "0534a304d60211698e00806e3e08ab1c569e090bea2b1553ebe8b341a72d08b9",
         "126a8383812e1d4089d2a5b4520966e74bc73a5e6739686f2e03f39150f79120"
       ],
       "text": "I see Orion.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "0534a304d60211698e00806e3e08ab1c569e090bea2b1553ebe8b341a72d08b9"
+      ],
+      "text": "I see Orion.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

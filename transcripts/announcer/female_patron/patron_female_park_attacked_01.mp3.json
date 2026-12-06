@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "372d354ee6684676c5ef4a00d00793af6b8f485136eb6cfa6927c6c20786114c",
         "b2482eee9b70987979e90fe6691b898d97a372f72396db12ccd404042c31b3c4"
       ],
       "text": "Park is under attack.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "372d354ee6684676c5ef4a00d00793af6b8f485136eb6cfa6927c6c20786114c"
+      ],
+      "text": "Park is under attack.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

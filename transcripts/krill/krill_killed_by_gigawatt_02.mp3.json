@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "0ebfb1e5c77045b918585abafaaf257531ab97a355ff62302595fa089af3c4eb",
         "498278050415c8818da1a4559a36b93eda6778a7060ee641bd1423ca0293f83d",
         "80ac30a33bfc9558b025b513e6b37a451c77a4790e13d9af79e9ba42a0245e66"
       ],
       "text": "We won't let Gigawatt have the last laugh.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "0ebfb1e5c77045b918585abafaaf257531ab97a355ff62302595fa089af3c4eb"
+      ],
+      "text": "We won't let Gigawatt have the last laugh.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

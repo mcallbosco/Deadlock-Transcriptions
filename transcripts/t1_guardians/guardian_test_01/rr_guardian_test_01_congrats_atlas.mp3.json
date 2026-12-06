@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "35df8a7a84da638f9f0a6823be1b7ebd0556560e1a91ebb5ae1c92908d3b00f1",
         "495a548a75d899b0ff10818c0c58370e98ec75f67ec9c8bbf2d05df4d975eff4",
         "d8b4758976d577e7683421193064fc6c23a87e80b4fcf6aacf2daadcd8e6ac65"
       ],
       "text": "Good job, Atlas!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "35df8a7a84da638f9f0a6823be1b7ebd0556560e1a91ebb5ae1c92908d3b00f1"
+      ],
+      "text": "Good job, Atlas!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

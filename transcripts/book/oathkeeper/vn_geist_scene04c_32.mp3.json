@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "369f3dfa4435a78a8a1f925808f094f2d7148b19fc52a4e810a022262709512d",
         "e5e20da7e0324a29bf01ede8195e5af412b36e1a7f80cbff77bb74476512a0b6"
       ],
       "text": "Children.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "insults"
+      ]
+    },
+    {
+      "sha256": [
+        "369f3dfa4435a78a8a1f925808f094f2d7148b19fc52a4e810a022262709512d"
+      ],
+      "text": "Children.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "insults"
       ]

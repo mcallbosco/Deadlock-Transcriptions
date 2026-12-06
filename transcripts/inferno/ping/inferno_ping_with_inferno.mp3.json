@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "32ca1e671f723c020c67b6380446d0d11e6b8d76a5e9bc23f264205d98696adb",
         "6a3c463e8005d5326589189c09410f53cc07b8fa51e4b559d1dfed360f84ee24"
       ],
       "text": "I'm with you, Inferno.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "32ca1e671f723c020c67b6380446d0d11e6b8d76a5e9bc23f264205d98696adb"
+      ],
+      "text": "I'm with you, Inferno.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

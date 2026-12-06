@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "59dd7f9c7c4b2ba0e49f8c206d678a3b4582f2a631f8e05912bc69c5d757862a",
         "a711333c1cac637f36d78346699404293dcf1e236689309c1e4d15f4b1492f42"
       ],
       "text": "Careful, Engineer.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "59dd7f9c7c4b2ba0e49f8c206d678a3b4582f2a631f8e05912bc69c5d757862a"
+      ],
+      "text": "Careful, Engineer.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

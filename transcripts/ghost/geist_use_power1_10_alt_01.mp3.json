@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "4912307785ffd0002ca1fbf45580dbe30cb130e0accd5f38c4e2655baad3fcfb",
         "d5acf49cafc4564880bc168ccaab8b60f06ef864832111f5ee407d2bcc358bd7"
       ],
       "text": "The end comes.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "4912307785ffd0002ca1fbf45580dbe30cb130e0accd5f38c4e2655baad3fcfb"
+      ],
+      "text": "The end comes.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

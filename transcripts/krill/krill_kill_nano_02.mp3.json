@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "070844c4c08687dfa725d1d6fb3b79753127a60db5322d8b29eb8ad420ecb3c3",
         "e70a37dd091d66b875cb63d812b81a92d357f492ed6f3657591eb2f54290d83b",
         "ff62fe780d6450c35ca1c2da1632246c1ca4fe38b3794541f6a8418cf63c5b7c"
       ],
       "text": "We took out Nano.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "070844c4c08687dfa725d1d6fb3b79753127a60db5322d8b29eb8ad420ecb3c3"
+      ],
+      "text": "We took out Nano.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

@@ -15,12 +15,22 @@
     },
     {
       "sha256": [
-        "571dbec69927d18927348bd15012183a474ad97e163210d45861efe7036a6cdd",
         "8997f97784c97dc1cd548861e743b535f95cffa99ee6d61a3ecf3cbed28ef2e3"
       ],
       "text": "¡Dios, me encanta volar!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "spoken-spanish"
+      ]
+    },
+    {
+      "sha256": [
+        "571dbec69927d18927348bd15012183a474ad97e163210d45861efe7036a6cdd"
+      ],
+      "text": "¡Dios, me encanta volar!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "spoken-spanish"
       ]

@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "2bfae13b1ab394305e6bbcd552bafbceda0c43435f7d2d8ccb17f290471570f2",
         "31e871fb0b7a4417ce8a8fea3b4fca16cbaa29b36cf4e04e6e166e0398540ee1"
       ],
       "text": "I'm with you, Orion.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "2bfae13b1ab394305e6bbcd552bafbceda0c43435f7d2d8ccb17f290471570f2"
+      ],
+      "text": "I'm with you, Orion.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

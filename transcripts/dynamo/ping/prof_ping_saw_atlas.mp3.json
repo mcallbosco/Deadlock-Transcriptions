@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "a386a3f92f860876b59cdc5e40b5da76035cda52d84ed2b57e8b11347f2e9a07",
         "bb46ab2a3741eb66ef14ac8f233a7d30e643d7c7fa0ab5525da7c4f696ba7e61"
       ],
       "text": "I saw Abrams.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "a386a3f92f860876b59cdc5e40b5da76035cda52d84ed2b57e8b11347f2e9a07"
+      ],
+      "text": "I saw Abrams.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

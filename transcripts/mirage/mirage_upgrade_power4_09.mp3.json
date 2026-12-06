@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "cf0deefa02755eb3afbef3bd712032e8077991b31012f96d94cc1e47eae369a6",
         "e275c2a73ddade36d3b47b565410865301d5f576b2d65661fef33f04781e8b23"
       ],
       "text": "They will taste the wrath of the Djinn.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "djinn"
+      ]
+    },
+    {
+      "sha256": [
+        "cf0deefa02755eb3afbef3bd712032e8077991b31012f96d94cc1e47eae369a6"
+      ],
+      "text": "They will taste the wrath of the Djinn.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "djinn"
       ]

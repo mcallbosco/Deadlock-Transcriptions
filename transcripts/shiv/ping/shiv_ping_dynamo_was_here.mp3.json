@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "38809a13228b60fe811a095a01845c2741132162bf7f6955fe43d9324e534525",
         "876814191a0f04cfff37e2d17f3fbf9dc64e17a24fabf4e6cd2f138f35bcc4d7"
       ],
       "text": "Dynamo was here.",
@@ -13,11 +12,19 @@
     },
     {
       "sha256": [
+        "38809a13228b60fe811a095a01845c2741132162bf7f6955fe43d9324e534525"
+      ],
+      "text": "Dynamo was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
         "31e47fd85e540d369a7f5ef8e7c8085136802c6c8b313ff339d2efda4cef5058"
       ],
       "text": "Dynamo is here!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

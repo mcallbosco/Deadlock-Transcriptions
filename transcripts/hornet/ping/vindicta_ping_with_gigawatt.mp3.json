@@ -12,12 +12,22 @@
     },
     {
       "sha256": [
-        "5c7e057992b99f8f2af35467fdda6d0e22731983d5a8d82b46a6cfeea50a00d2",
         "a52130fbfb3fd3ab8d124823e683c96f40966bfa9e2d0009062a5d02741bce8f"
       ],
       "text": "I'm with you, Gigawatt.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "5c7e057992b99f8f2af35467fdda6d0e22731983d5a8d82b46a6cfeea50a00d2"
+      ],
+      "text": "I'm with you, Gigawatt.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

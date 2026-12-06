@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "03568ce35d18f9f993579540b582417a4b0d7cab6d6a09061e4c1457b45ef0e5",
         "69316a14f29355f74c440aa8ccd7a57a5db63d8df4f6b85f515c553ed1db0b57",
         "b4ea9866c7996592ad4826e66d801883e8c4304da78e542a400e66543b344534",
         "c3c946f221f6f8b93d4ae0f8f9f385cf391e78c781d142217414f1c9b8721f74",
@@ -13,6 +12,14 @@
       "text": "Cadence is on top of the garage.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "03568ce35d18f9f993579540b582417a4b0d7cab6d6a09061e4c1457b45ef0e5"
+      ],
+      "text": "Cadence is on top of the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

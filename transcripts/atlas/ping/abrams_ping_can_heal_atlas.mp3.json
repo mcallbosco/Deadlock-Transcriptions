@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "03ccc1479c57f5c62bcd04f4868cf50c999c32c59f79bbe773e82bb8a5a4adc6",
         "7ea2a1efb601575ae7f9faffbe3ac503038d594708c8b15ed9f9aa1c11e34603"
       ],
       "text": "Atlas, I can heal you.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "03ccc1479c57f5c62bcd04f4868cf50c999c32c59f79bbe773e82bb8a5a4adc6"
+      ],
+      "text": "Atlas, I can heal you.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

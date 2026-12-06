@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "4383db02407a63efd194ef479604e282fca8817a14aa4219e27a655d196e097b",
         "c1825ac9d693e085f936c026d1b6493cf8629436872433a4f8ff270ba33a3f1c"
       ],
       "text": "McGinnis is on the bridge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "4383db02407a63efd194ef479604e282fca8817a14aa4219e27a655d196e097b"
+      ],
+      "text": "McGinnis is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

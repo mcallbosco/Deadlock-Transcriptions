@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "50b0a1d053e19243cd48d983e8feb64189bcc10483ff7da1eeb3f248d2df42cf",
         "81524c13b071c653216553c5d5cbbf010f1d511fd3b3335a4022a750f6156ef3"
       ],
       "text": "The Baxter Society has given you purpose, but there is something still missing, yes? Free me, and I will help you.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "baxter-society"
+      ]
+    },
+    {
+      "sha256": [
+        "50b0a1d053e19243cd48d983e8feb64189bcc10483ff7da1eeb3f248d2df42cf"
+      ],
+      "text": "The Baxter Society has given you purpose, but there is something still missing, yes? Free me, and I will help you.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "baxter-society"
       ]

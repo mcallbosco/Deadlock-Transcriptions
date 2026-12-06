@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "0530ca8afabc0f91aee427d2d0f591230b9f581cf1606877000e39b6fa0e714e",
         "734c1760bd2a4c0ff20e0ce3997a3bf595cacb3ec606c92d6c2f69b6f36ed03c",
         "9087d547ad842f5af2b02c25f90467a87e70a1ff6b856596b0cc3dd4753ce43e"
       ],
       "text": "Cadence was here!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0530ca8afabc0f91aee427d2d0f591230b9f581cf1606877000e39b6fa0e714e"
+      ],
+      "text": "Cadence was here!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

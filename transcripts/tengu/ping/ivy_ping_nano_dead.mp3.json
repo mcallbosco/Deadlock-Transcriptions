@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "70465f843e1ad9a202ae6a944b054b733489d0338de86a9de0aa8323a2fdb65e",
         "896e94ec8e0fe9b0b51721766073258893112e37cfd917108170c9a8d65515b3"
       ],
       "text": "Calico is dead.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "70465f843e1ad9a202ae6a944b054b733489d0338de86a9de0aa8323a2fdb65e"
+      ],
+      "text": "Calico is dead.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

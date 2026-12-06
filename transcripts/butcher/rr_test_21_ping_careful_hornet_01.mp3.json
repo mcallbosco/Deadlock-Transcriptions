@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "b247e8c2b09472c2143f26df555c9ddb047921bc86db81187c76019a0a0e9b17",
         "b4b44c22da9617c264454486c387de12d6333889d4c00d7637b4349ab51bce1b",
         "fe5a5e013d1a53b849b66871bf36bab4b2e9c62ddcb69167a888e63bd16c18fc"
       ],
       "text": "Careful, Hornet!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "b247e8c2b09472c2143f26df555c9ddb047921bc86db81187c76019a0a0e9b17"
+      ],
+      "text": "Careful, Hornet!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

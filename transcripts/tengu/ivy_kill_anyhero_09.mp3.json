@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "45f3ca56a13fdb29b50656de790da8aef85617313a557583788222a7efbe869e",
         "59eb345b3d3a59b544cba856f0e4a51885f0f100fb853847a20ea608dd46ba96",
         "f9e4cbc8a50e144a730fc00330da553bd2ad0896f72c27cf64e8ba4d0bf12ca7"
       ],
       "text": "Not your day.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "45f3ca56a13fdb29b50656de790da8aef85617313a557583788222a7efbe869e"
+      ],
+      "text": "Not your day.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

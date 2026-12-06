@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "1d0e7d57fd63ed5234511f56442e9a1c7280f2984b801c320dba3f2ab3e36c6d",
         "ac67930d354acab488ada32f11dbbd9c3a4196e31b9cfa5b633390d064f39aa5",
         "aebdbc750e30023bb75ed44cd75d77e75bcecf1abc3d5690eed695cde1d5db3e"
       ],
       "text": "Good job, Ghost.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "1d0e7d57fd63ed5234511f56442e9a1c7280f2984b801c320dba3f2ab3e36c6d"
+      ],
+      "text": "Good job, Ghost.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

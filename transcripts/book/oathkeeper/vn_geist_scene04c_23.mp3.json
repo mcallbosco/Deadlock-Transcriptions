@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "079add2013b7d019ae0f48930378994f530a23b86b0535d885aa876cbf936dbe",
         "277724fc573afa7dca2add99dde6a0fb39832ceaffea31aee8591d194ea4dabc"
       ],
       "text": "Leave her alone.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "ms-shelly"
+      ]
+    },
+    {
+      "sha256": [
+        "079add2013b7d019ae0f48930378994f530a23b86b0535d885aa876cbf936dbe"
+      ],
+      "text": "Leave her alone.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "ms-shelly"
       ]

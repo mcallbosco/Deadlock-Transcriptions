@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "0751e0310dacc610f6b7d2332f0a8d554e9f30b4e63894987dbc3e4b77e7ffac",
         "94a55c000c16f4396ac34715526456c09552332069eea9754af7db3093ceda96"
       ],
       "text": "Careful, Orion.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "0751e0310dacc610f6b7d2332f0a8d554e9f30b4e63894987dbc3e4b77e7ffac"
+      ],
+      "text": "Careful, Orion.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

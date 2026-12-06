@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "c3fa2fb168ef921a0bb6a7d1f8e530ddc98defb1814eebbcadf6e7a00dfa0e27",
         "d00a84f18a9c2b24db782e7d4c26044d0c9d27bc289c00b4cfd1ee38ba965eb3"
       ],
       "text": "I see gigawatt!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "c3fa2fb168ef921a0bb6a7d1f8e530ddc98defb1814eebbcadf6e7a00dfa0e27"
+      ],
+      "text": "I see gigawatt!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

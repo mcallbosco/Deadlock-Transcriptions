@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "3db71125cf2ebde50cc4451be2aa48079cc864499ad6062fb5213e246635f818",
         "8fd27e4164cb8a99e5c962ff62ba2da0a3ea6a3b0fa6ac026d6567eb508e2b5c"
       ],
       "text": "Fairfax was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "3db71125cf2ebde50cc4451be2aa48079cc864499ad6062fb5213e246635f818"
+      ],
+      "text": "Fairfax was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

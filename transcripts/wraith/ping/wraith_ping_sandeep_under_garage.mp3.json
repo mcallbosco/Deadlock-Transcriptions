@@ -12,12 +12,22 @@
     },
     {
       "sha256": [
-        "38dfb8c901d824781ddeb7343c71dea4eb66b97fdd60c8c71d59f2fa525a14cd",
         "530e09fd89f22c6c42465f7fee800b987896d2bbd142bb5489366a245ebb8d10"
       ],
       "text": "Sandeep is under the garage.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "38dfb8c901d824781ddeb7343c71dea4eb66b97fdd60c8c71d59f2fa525a14cd"
+      ],
+      "text": "Sandeep is under the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

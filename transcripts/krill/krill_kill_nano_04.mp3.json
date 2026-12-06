@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "75b52872515fc78076db8c8c5f167e6b12aecaad7c69c64805226a9393de172c",
         "bb7467065f786bf6ee050690055e7b0c9f5c6e2f015c881bad2d7b546b552bd8",
         "bdbc979209bee1e3adadad4e2f01818f69a9486855cdcfc8214153c70cd2882b"
       ],
       "text": "We don't need to worry about Nano anymore.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "75b52872515fc78076db8c8c5f167e6b12aecaad7c69c64805226a9393de172c"
+      ],
+      "text": "We don't need to worry about Nano anymore.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

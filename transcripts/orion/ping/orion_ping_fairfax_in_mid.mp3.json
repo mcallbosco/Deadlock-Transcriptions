@@ -4,12 +4,22 @@
   "revisions": [
     {
       "sha256": [
-        "643e5ab4e4d46fb09b7af844177e3b48affc89db141e87dbfbeb009d4ba0a5f5",
         "f3ee6f2743b9452142bdac7d38200ffdfe815b927d211896373d6437379e0dd4"
       ],
       "text": "Fairfax is in mid!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "643e5ab4e4d46fb09b7af844177e3b48affc89db141e87dbfbeb009d4ba0a5f5"
+      ],
+      "text": "Fairfax is in mid!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]

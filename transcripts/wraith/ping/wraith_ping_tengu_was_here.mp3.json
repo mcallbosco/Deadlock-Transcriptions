@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "22bbdfec0ed785abf6b876d25332f23db1a6817e4b1adcb895a4eafc84bdc94e",
         "27581f55838f68bbae8eb465517aa99ba0a64d12b4457ec1f6051a712555c271",
         "29ed60f5ed2c56c8d6e26c87f980c8ad5d1ea653ed2dd15b511b1ff2fb3424b9",
         "feeafb217057ba80e5bf2937db78f646b8a28eb4ac26a492811ed336f94cd1a5"
@@ -12,6 +11,14 @@
       "text": "Ivy was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "22bbdfec0ed785abf6b876d25332f23db1a6817e4b1adcb895a4eafc84bdc94e"
+      ],
+      "text": "Ivy was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

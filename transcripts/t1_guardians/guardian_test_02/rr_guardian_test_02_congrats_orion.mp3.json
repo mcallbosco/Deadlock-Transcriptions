@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "0d50c5ae653ddd524034e74197761fc63d4ca33f8a66dc2a13ceb260df6a4175",
         "1cca9780d50bcfb40da36126aca52ae2ab667019796decbbddbad5ce5ff71d22",
         "c7fc65a11c5a3aeadfaf5f7377306225f202bd51dab783c72844b26192a93205"
       ],
       "text": "Good job, Orion!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "prototype-names"
+      ]
+    },
+    {
+      "sha256": [
+        "0d50c5ae653ddd524034e74197761fc63d4ca33f8a66dc2a13ceb260df6a4175"
+      ],
+      "text": "Good job, Orion!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "prototype-names"
       ]
