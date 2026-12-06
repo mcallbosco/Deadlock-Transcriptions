@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1fd416a8f35405844babbe48bff4dc960cf72c0ef35ecddda9fdb89b1b567105",
         "f209b774891092bbb4c72e78f286a270fd2a28af6446fdf47865723c8f39d774"
       ],
       "text": "The base is on the bridge!",
@@ -17,6 +16,14 @@
       ],
       "text": "McGinnis's on the bridge!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "1fd416a8f35405844babbe48bff4dc960cf72c0ef35ecddda9fdb89b1b567105"
+      ],
+      "text": "McGinnis is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

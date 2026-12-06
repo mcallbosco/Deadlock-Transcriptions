@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9c8f8f3f2040f1271a651664d82a4a7a6b93d2aad4544da8592af066f8197128",
         "e3cda153d356ace591ae834a3e9cb0d8cf94c0cffd0d3b51ee45e3c7d409ce1f"
       ],
       "text": "The Sorceress.",
@@ -18,6 +17,14 @@
       "text": "I saw a Wraith!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "9c8f8f3f2040f1271a651664d82a4a7a6b93d2aad4544da8592af066f8197128"
+      ],
+      "text": "I saw Wraith.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

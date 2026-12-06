@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "25f8cbed5ae176ad9d9c7eb2ad13c5fdc87319605a6965a9ea08fec97475b822",
         "d8ae9eab3e53db078d06ab9837378b9f1618b7fecadd49aba6f04be894fcb38b"
       ],
       "text": "I saw the furnace.",
@@ -19,6 +18,14 @@
       ],
       "text": "I saw Infernus.",
       "source": "generated"
+    },
+    {
+      "sha256": [
+        "25f8cbed5ae176ad9d9c7eb2ad13c5fdc87319605a6965a9ea08fec97475b822"
+      ],
+      "text": "I saw Infernus.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

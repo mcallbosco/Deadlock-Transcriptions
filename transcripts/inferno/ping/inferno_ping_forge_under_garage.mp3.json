@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1203dda9723820dbc39ff9c2386506961b3026405402e33adeb03f49df7c4142",
         "bf523cc95bb142f015f924365b350bddf93c837cb3013194a0be945a7d7422b7"
       ],
       "text": "My guess is under the garage.",
@@ -17,6 +16,14 @@
       ],
       "text": "McGinnis's under the garage!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "1203dda9723820dbc39ff9c2386506961b3026405402e33adeb03f49df7c4142"
+      ],
+      "text": "McGinnis is under the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

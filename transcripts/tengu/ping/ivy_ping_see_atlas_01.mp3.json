@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "8e123f96cabdac02a239e20f6b6bb17ce7b7c562aedf860c0485fb8d348f0e93"
-      ],
-      "text": "Let's see those.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2e508414f1593bfeeaa1cd9a881702d1c12bf9614cea29297b047056af747d3c",
         "95100267ae848bce76e51968b8231dca3aea804574a17652e1e8c2dc42ca0874"
       ],
       "text": "I see Abrams.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "8e123f96cabdac02a239e20f6b6bb17ce7b7c562aedf860c0485fb8d348f0e93"
+      ],
+      "text": "I see Abrams.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

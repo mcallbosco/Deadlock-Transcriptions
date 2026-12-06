@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "0d95e05725c11caa76de743b72555f5032509b0fe06584955ab04675f29ff719",
         "f0a5cf80ea1bb54121f8c7450c3996053622c3e1fab50fbaffaf41538271e890"
       ],
       "text": "I was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0d95e05725c11caa76de743b72555f5032509b0fe06584955ab04675f29ff719"
+      ],
+      "text": "Ivy was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

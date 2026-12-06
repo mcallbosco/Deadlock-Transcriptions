@@ -12,12 +12,19 @@
     },
     {
       "sha256": [
-        "2be15c9d24e2856e4a62119e9c5bcd208d8d4544b2f5124124b3c9cb3a06a749",
         "a02a03c93fd7240a3a004a673ffe7f3f9118b7f8edc1b8a1ead159746ff8fbe2"
       ],
       "text": "Hey, this is missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2be15c9d24e2856e4a62119e9c5bcd208d8d4544b2f5124124b3c9cb3a06a749"
+      ],
+      "text": "Haze is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

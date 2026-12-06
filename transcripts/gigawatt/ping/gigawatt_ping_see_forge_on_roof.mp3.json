@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0dbc9db39ae16cb9ec15e409ad19e386c09a8b85fc51d56d4f1f52289f6c68ee",
         "e5bdc6031f2171640b2e09dcb54ee27f36e9c34cfccd90914270d5806088e09b"
       ],
       "text": "But Genesis is on the roof!",
@@ -17,6 +16,14 @@
       ],
       "text": "McGinnis's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0dbc9db39ae16cb9ec15e409ad19e386c09a8b85fc51d56d4f1f52289f6c68ee"
+      ],
+      "text": "McGinnis is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

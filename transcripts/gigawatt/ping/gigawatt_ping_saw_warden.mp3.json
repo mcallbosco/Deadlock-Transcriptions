@@ -12,7 +12,6 @@
     },
     {
       "sha256": [
-        "adb334f08ba91c5929d17dcac46d0715a1bd62b760fe234af3fa321d527f3c9e",
         "c2be85b360ed04e9ec4880d4dc346799073e9f179d206ecc4ddd3895c02bcc67"
       ],
       "text": "Control one.",
@@ -21,11 +20,19 @@
     },
     {
       "sha256": [
+        "adb334f08ba91c5929d17dcac46d0715a1bd62b760fe234af3fa321d527f3c9e"
+      ],
+      "text": "I saw a Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
         "589c4a9a0dad0f8f9e874fa9786640f64fd8a71090bcce6011291b86aaf46c44"
       ],
-      "text": "I saw warning!",
+      "text": "I saw Warden.",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

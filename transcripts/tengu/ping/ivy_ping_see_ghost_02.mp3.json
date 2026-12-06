@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "fa25cce222e3959a567ffbcef5339ed13ede906309a34641551ffbecc85b0b26"
-      ],
-      "text": "Let me guess here.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "ba9e9cbaee9b1945d0f7dfbceb453561251f0f2f58daf86a220f3b1708f597a2",
         "eeb67d4e71ed16e703d69fc213a5b91311cfec1bf78047abbcdf3642e1ae72cf"
       ],
       "text": "Lady Geist is here!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "fa25cce222e3959a567ffbcef5339ed13ede906309a34641551ffbecc85b0b26"
+      ],
+      "text": "Lady Geist is here!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2be417cbf8d8e3af5ea3061f640e030adfe7804041452d1529999ba2529cf8a2"
-      ],
-      "text": "Grave was here.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "374c463dfa97ba1f0b3d1731b93cce53985606f7146c7ea743255d6f5f494f81"
       ],
       "text": "Wraith was here.",
@@ -20,12 +12,20 @@
     },
     {
       "sha256": [
-        "8469f90cba5207ff420df96d64629c85ffa1161851f9616f8736adacdca0988c",
         "adfc72c8b2578c864ca6bb7c877bde41f5a8c38f72f20c6c772f90fddb6a56b4"
       ],
       "text": "Greg was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2be417cbf8d8e3af5ea3061f640e030adfe7804041452d1529999ba2529cf8a2",
+        "8469f90cba5207ff420df96d64629c85ffa1161851f9616f8736adacdca0988c"
+      ],
+      "text": "Wraith was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

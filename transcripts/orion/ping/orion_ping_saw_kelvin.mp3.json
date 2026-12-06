@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7ad903efa08dd10215a18cc2c581759fe473ffe8cfadab51a30d7f004901304a"
-      ],
-      "text": "I shall kill him.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "878fea8152fb3f244ecc1012bf5ad33643da6d79f9f139fa7277029823c35881",
         "9f912472f3f37fa7e67d346d8611b5a84c3eee1f22cfce2f5f8a56160285e8ad",
         "cfd4d4c3d02d3db1998ae7bfcfc5dcd0594fd7c6968301500384bed4b73e6504"
@@ -19,6 +11,14 @@
       "text": "I saw Kelvin!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "7ad903efa08dd10215a18cc2c581759fe473ffe8cfadab51a30d7f004901304a"
+      ],
+      "text": "I saw Kelvin.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

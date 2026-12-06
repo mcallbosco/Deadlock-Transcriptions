@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2293bc8cd5029b3f2389b403f9573b59febae6e87f4c0ec69e01313e2a9602da",
         "e481e0a56daee670052b2b685ab74230de32000162a4203de923f3c40919190a"
       ],
       "text": "This kiss is on the bridge.",
@@ -18,6 +17,14 @@
       ],
       "text": "Viscous's on the bridge!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2293bc8cd5029b3f2389b403f9573b59febae6e87f4c0ec69e01313e2a9602da"
+      ],
+      "text": "Viscous is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7b468da80c6e5e10558479e0b4bcd97400fdbd41267664f9ae1024d6cdbd23ca",
         "7ba0e9bfcceaf39b242ec0a76268580d70a26d76e4ecafdcaec61c4feb6d8981"
       ],
       "text": "Careful, Snork.",
@@ -17,6 +16,14 @@
       ],
       "text": "Careful, Fathom.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7b468da80c6e5e10558479e0b4bcd97400fdbd41267664f9ae1024d6cdbd23ca"
+      ],
+      "text": "Careful, Slork.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

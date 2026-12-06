@@ -12,12 +12,19 @@
     },
     {
       "sha256": [
-        "17b387d230d29b66d7d1dd8f8c2a76524d195b8551795c6e96735e0cb6ae3b74",
         "aedd3f7a48ed614cc11669686a51c1360155e512e753230f80e070c989237d27"
       ],
       "text": "My goodness, it's on the bridge!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "17b387d230d29b66d7d1dd8f8c2a76524d195b8551795c6e96735e0cb6ae3b74"
+      ],
+      "text": "McGinnis is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

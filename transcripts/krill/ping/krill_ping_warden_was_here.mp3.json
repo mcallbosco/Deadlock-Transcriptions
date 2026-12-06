@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "484fdc3275faf616e87f06bbaa3a34fbd07e1419a6ed72d886bd55a696b37e5a",
         "4d509061b9f4d83819b20f3cbb7304a810c354f6ecd21bb5793ff57d1d9e2ab4"
       ],
       "text": "Gordon was here.",
@@ -18,6 +17,14 @@
       "text": "Warden was here!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "484fdc3275faf616e87f06bbaa3a34fbd07e1419a6ed72d886bd55a696b37e5a"
+      ],
+      "text": "Warden was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

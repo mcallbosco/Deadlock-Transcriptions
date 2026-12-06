@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "39234182b6b8d96c1629f91b5b55ffdd3ffad23b22061d1daa6d0a461c5a4553",
         "c22c3b088dd32ea37ed1339ea3b777c6c74bbdfb6e5063a62a7862fa3033b26d"
       ],
       "text": "Again, it's is on the roof!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "39234182b6b8d96c1629f91b5b55ffdd3ffad23b22061d1daa6d0a461c5a4553"
+      ],
+      "text": "McGinnis is on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

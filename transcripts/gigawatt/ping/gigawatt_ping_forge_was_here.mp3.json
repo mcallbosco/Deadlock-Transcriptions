@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "93e15a924167bc7d14f030cf3726e5b69d0aa386dbcd21f04ea72e429bec1f7b",
         "c0c2dfe4865ed9efa3abdf397bd57fdff0cc6d9a5d57c108c831a21b27da7c64"
       ],
       "text": "A Guinness was here.",
@@ -18,6 +17,14 @@
       "text": "But guess what's here.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "93e15a924167bc7d14f030cf3726e5b69d0aa386dbcd21f04ea72e429bec1f7b"
+      ],
+      "text": "McGinnis was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "620bcfc8e81cb9bfee5195062f5e5de2641896f480301b91209f0e34f8fff786",
         "a3e16009954641b41595bda7f51d65424fd18d43c58ef432e350c1698908e995"
       ],
       "text": "I saw you walk.",
@@ -18,6 +17,14 @@
       "text": "I saw Seven.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "620bcfc8e81cb9bfee5195062f5e5de2641896f480301b91209f0e34f8fff786"
+      ],
+      "text": "I saw Gigawatt.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

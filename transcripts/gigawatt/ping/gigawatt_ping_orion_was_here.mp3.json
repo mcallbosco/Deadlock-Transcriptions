@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "12ca499153d54dac62117b382829789442cefeab1e00fd35c4b4df33fe2a8a99",
         "6221ef6765890b800c6120bc60e2fb14c34a39690304d7ea368e5042020f7035"
       ],
       "text": "Great telling was here.",
@@ -18,6 +17,14 @@
       "text": "Grey Talon was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "12ca499153d54dac62117b382829789442cefeab1e00fd35c4b4df33fe2a8a99"
+      ],
+      "text": "Grey Talon was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

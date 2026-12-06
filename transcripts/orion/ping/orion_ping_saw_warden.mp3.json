@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "04e75036e41f60f26496d526e1e75d80fb20ebdd57d11d4c078a4aba5d795a68"
-      ],
-      "text": "I shall warn.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "37e9810bc1b178baf5ca859d21fb6bae08a65661befcca19d63ac628b3b67e1b",
         "816caca36958b2da00cc3a1cc7242bf4624d8d56150a5764e044116bcaa467b7"
       ],
@@ -26,6 +18,14 @@
       "text": "I saw a Warden.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "04e75036e41f60f26496d526e1e75d80fb20ebdd57d11d4c078a4aba5d795a68"
+      ],
+      "text": "I saw Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

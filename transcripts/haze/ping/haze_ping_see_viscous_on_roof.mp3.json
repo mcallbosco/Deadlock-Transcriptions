@@ -13,12 +13,19 @@
     },
     {
       "sha256": [
-        "5f55decb53b5522d5aa9dc7a789107ce74187f811d95fdb0381fc8371094b75e",
         "e1fe2e519cce07d9061d432ede040359485f5579f5c3f9447aefece39762f3cb"
       ],
       "text": "This case is on the roof.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "5f55decb53b5522d5aa9dc7a789107ce74187f811d95fdb0381fc8371094b75e"
+      ],
+      "text": "Viscous is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

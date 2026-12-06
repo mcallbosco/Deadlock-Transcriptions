@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "41ff64168353d49a1c3571afb8f3dcb670aaef05efb8675a30dc9793d61623ce",
         "5493ba01373f27c1f0da34c05985d7949817ea21d52fa085fab9c52389ae7f6c"
       ],
       "text": "This is in mid.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "41ff64168353d49a1c3571afb8f3dcb670aaef05efb8675a30dc9793d61623ce"
+      ],
+      "text": "Viscous is in mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
