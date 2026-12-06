@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "ca8b96c34ddbbd1c649c1a6d704f1eb2ab835423b430cb02d42841e234d5d32f",
         "ff7763166cad6ea0114b002962ef92568975d4b333e48e549b86ec9b59f43258"
       ],
       "text": "And now we turn the tides.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "ca8b96c34ddbbd1c649c1a6d704f1eb2ab835423b430cb02d42841e234d5d32f"
+      ],
+      "text": "And now we turned the tides.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

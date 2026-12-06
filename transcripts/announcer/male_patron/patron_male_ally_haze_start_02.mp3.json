@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9cb6da6b5dbaa8a32beef7e3534bd0c2b775e981c132eb376ee99cfbdad8f840"
-      ],
-      "text": "Heed my wake, summon me, and I shall provide.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "89d620cce06b84d8b8a6bc305bb58ac608b4554b2fd216b03c0c5301a08dc754",
         "b423ed87569baf6b47244cde7f8641cfda65b661687e028b3f9966c772431d38"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "You are driven by duty, Haze.  I know you won't fail The Hidden King.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "9cb6da6b5dbaa8a32beef7e3534bd0c2b775e981c132eb376ee99cfbdad8f840"
+      ],
+      "text": "Haze, I know what you seek. Summon me, and I shall provide it.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

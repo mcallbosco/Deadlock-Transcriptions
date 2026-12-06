@@ -15,7 +15,6 @@
     },
     {
       "sha256": [
-        "4d0f73faae85ebfcfc2af9956b8706f2f15bac3ed4838cd64401dc5401e1fc32",
         "6d05d34936a6a275fb3fd9af6b5d057eef508002c5889fd40dfd1cdf177e5e0f"
       ],
       "text": "You escaped Lost Whisper. You killed your tormentors, but it is not enough. Complete the ritual, Seven.",
@@ -31,6 +30,17 @@
       ],
       "text": "You escaped Lost Whisper.  You killed your tormentors.  But it is not enough.  Complete the ritual, Seven.  And find yourself in the court of The Hidden King.",
       "source": "official",
+      "tags": [
+        "lost-whisper"
+      ]
+    },
+    {
+      "sha256": [
+        "4d0f73faae85ebfcfc2af9956b8706f2f15bac3ed4838cd64401dc5401e1fc32"
+      ],
+      "text": "You escaped loss, Whisper. You killed your tormentors, but it is not enough. Complete the ritual, Seven.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "lost-whisper"
       ]

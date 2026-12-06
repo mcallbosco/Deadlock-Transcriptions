@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "78843617492f32c16c20ff4c95324d2ec44aa8290d47124a990f914924168e50"
-      ],
-      "text": "Well done, Alice.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "4d8ac75379e9d6c988558f2e4474453604740eea1ef18fec860805e8df2b8a9f",
         "785184dbbcc1cdaad67638ce25408f65e374f934e672f837540c9e54be5461f5",
         "d4587f92c216a7c93a12b6a457e89424c55befea1e77e39133ec7665ca07b2cb"
       ],
       "text": "Well done, Detective Abrams.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "78843617492f32c16c20ff4c95324d2ec44aa8290d47124a990f914924168e50"
+      ],
+      "text": "Well done, Atlas.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

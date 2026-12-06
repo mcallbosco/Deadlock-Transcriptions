@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "da69e69323f3f8c792ee160b50cf1112f918f856bc40dff9bb6e99c007c23bba"
-      ],
-      "text": "The shadow man comes for them.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "3839835d96976c07a0786c7a5506fbcabb77573792fd0f1e330c34a3be853edf",
         "3a53d8ca90acbe8a9401de757abf611eec395972d22db42120a83d71352094ef",
         "924e543610079ce56953fd9dd0cf24e41543cfbda8febbdfb3ba9ab3e7252158"
@@ -21,6 +13,14 @@
       "tags": [
         "osic"
       ]
+    },
+    {
+      "sha256": [
+        "da69e69323f3f8c792ee160b50cf1112f918f856bc40dff9bb6e99c007c23bba"
+      ],
+      "text": "The Sandman comes for them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

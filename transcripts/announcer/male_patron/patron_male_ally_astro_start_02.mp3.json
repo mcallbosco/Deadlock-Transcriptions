@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c6e51da6ce71e5dbb3e5264ec22f56efc60bc68587b89b7cdbe09a1c349c9f67"
-      ],
-      "text": "I know what you seek, Estro, and I alone can provide it.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "91f38fe3f63be9b76cdf1b0bfba762e7e282e75c3c36f60db2ce4fb29cfdce0e",
         "c5ce9c43eb7789c22b16f0fe89a8d9dfb12aafd4e9f1b528a0f644213dccb012"
       ],
@@ -31,6 +23,14 @@
       "tags": [
         "troubadour"
       ]
+    },
+    {
+      "sha256": [
+        "c6e51da6ce71e5dbb3e5264ec22f56efc60bc68587b89b7cdbe09a1c349c9f67"
+      ],
+      "text": "I know what you seek, Astro, and I alone can provide it.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
