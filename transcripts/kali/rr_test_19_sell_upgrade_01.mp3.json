@@ -4,12 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "2719f1badd0f2bff3fd12bf83e132bf0def59769997f0ac4c3584ee9a52a41b1",
+        "2719f1badd0f2bff3fd12bf83e132bf0def59769997f0ac4c3584ee9a52a41b1"
+      ],
+      "text": "I'll need this.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
         "4503a70fb530ee51ac75bc7fbc60b6482f30f56d893ad619dde8004889c2e7bc",
         "e17b3ce700797ac7f824c9cca73bba6cb3e94e923a8d8bf368dfca48ecb5a1e6"
       ],
-      "text": "I don't need this.",
-      "source": "generated"
+      "text": "How new is?",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
