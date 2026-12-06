@@ -1156,6 +1156,17 @@ def _config_errors(path: Path, value: dict[str, Any], game: str) -> list[str]:
         except ValueError as exc:
             return [str(exc)]
         return []
+    if name == "silent-recordings.json":
+        hashes = value.get("sha256")
+        if (
+            type(value.get("schemaVersion")) is not int
+            or value["schemaVersion"] != 1
+            or not isinstance(hashes, list)
+            or any(not isinstance(sha, str) or not re.fullmatch(r"[a-f0-9]{64}", sha) for sha in hashes)
+            or len(set(hashes)) != len(hashes)
+        ):
+            return ["must contain schemaVersion 1 and unique lowercase SHA-256 hashes"]
+        return []
     if name in {"categories.json", "character-names.json"}:
         return []
     if name == "character-mappings.json":
@@ -1387,7 +1398,7 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
     if not normalized.startswith(root):
         return "unknown", None, None
     rest = normalized[len(root) :]
-    if rest in {"categories.json", "character-names.json"}:
+    if rest in {"categories.json", "character-names.json", "silent-recordings.json"}:
         return "direct", None, rest[:-len(".json")]
     version_match = VERSION_CONFIG_RE.fullmatch(normalized)
     if version_match and version_match.group("game") == game:
@@ -2622,6 +2633,8 @@ class ContentSyncPlanner:
             elif logical and not version_id:
                 if name == "categories":
                     manifest["defaultCategoriesUrl"] = f"{self.cdn_base_url}/{key}"
+                elif name == "silent-recordings":
+                    manifest["silentRecordingsUrl"] = f"{self.cdn_base_url}/{key}"
                 else:
                     manifest["characterNamesUrl"] = f"{self.cdn_base_url}/{key}"
 

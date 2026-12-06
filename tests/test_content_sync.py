@@ -999,6 +999,29 @@ class ContentSyncTests(unittest.TestCase):
             any("duplicates a filename" in error for error in report.errors)
         )
 
+    def test_silent_registry_publishes_without_rewriting_version_objects(self) -> None:
+        registry = {"schemaVersion": 1, "sha256": [SHA]}
+        path = self.repo / "config" / "deadlock" / "silent-recordings.json"
+        self.write_json(path, registry)
+        self.commit("register silent recording")
+        plan = ContentSyncPlanner(
+            self.repo, MemoryStore(self.published()), cdn_base_url=CDN
+        ).build(base=self.base)
+        self.assertTrue(plan.deployable, plan.to_markdown())
+        self.assertEqual(plan.affected_versions, [])
+        writes = {write.key: write.value for write in plan.writes}
+        self.assertEqual(writes["deadlock/silent-recordings.json"], registry)
+        self.assertEqual(
+            writes["deadlock/manifest.json"]["silentRecordingsUrl"],
+            f"{CDN}/deadlock/silent-recordings.json",
+        )
+        self.assertFalse(any(key.startswith("deadlock/versions/") for key in writes))
+
+        self.write_json(path, {"schemaVersion": 1, "sha256": [SHA, SHA]})
+        report = validate_repository(self.repo)
+        self.assertFalse(report.valid)
+        self.assertTrue(any("silent-recordings.json" in error for error in report.errors))
+
     def test_formatting_only_direct_config_change_is_source_noop(self) -> None:
         path = self.repo / "config" / "deadlock" / "versions" / "v1" / "character-names.json"
         value = {"schemaVersion": 1, "game": "deadlock", "names": {"hero": "Hero"}}
