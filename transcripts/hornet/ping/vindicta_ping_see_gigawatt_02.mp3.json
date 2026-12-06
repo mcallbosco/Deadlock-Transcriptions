@@ -12,14 +12,24 @@
     },
     {
       "sha256": [
-        "cccf197b4e76928db7218b2ad90d04c6f3cf397f6a7dd0c9f79b58f9ffa580af",
-        "d988694453651b5095fe302d7caf3d00c0a98c7472c0d38a135850172910a827"
+        "cccf197b4e76928db7218b2ad90d04c6f3cf397f6a7dd0c9f79b58f9ffa580af"
       ],
       "text": "There you are, Gigawatt.",
       "source": "manual",
       "tags": [
         "prototype-names"
       ]
+    },
+    {
+      "sha256": [
+        "d988694453651b5095fe302d7caf3d00c0a98c7472c0d38a135850172910a827"
+      ],
+      "text": "There you are, Gigawatt.",
+      "tags": [
+        "prototype-names"
+      ],
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

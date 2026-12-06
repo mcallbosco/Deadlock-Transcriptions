@@ -4,14 +4,24 @@
   "revisions": [
     {
       "sha256": [
-        "1b82f7cfc35a63a45f31ab61867180627eadefc79bb1496d601934a0c1ed2e44",
-        "81d05717364dc1a08862287c74a6eb3dce112c0770026e684f0bfded9b4aa8b9"
+        "1b82f7cfc35a63a45f31ab61867180627eadefc79bb1496d601934a0c1ed2e44"
       ],
       "text": "Killed that wretched creature…",
       "source": "official",
       "tags": [
         "insults"
       ]
+    },
+    {
+      "sha256": [
+        "81d05717364dc1a08862287c74a6eb3dce112c0770026e684f0bfded9b4aa8b9"
+      ],
+      "text": "Killed that wretched creature…",
+      "tags": [
+        "insults"
+      ],
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
