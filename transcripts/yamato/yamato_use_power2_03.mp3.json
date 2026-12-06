@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9d2713da5f5454268a511fee34a77d2dad02934c5ac0a9e48cd8cce2e765c128"
-      ],
-      "text": "Clear!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "6cfc15f41a324387fd4824730b17a6e18341ff081e311cdb34d6b39a2ace9465"
       ],
       "text": "Speaks Japanese",
@@ -19,6 +11,14 @@
       "tags": [
         "spoken-japanese"
       ]
+    },
+    {
+      "sha256": [
+        "9d2713da5f5454268a511fee34a77d2dad02934c5ac0a9e48cd8cce2e765c128"
+      ],
+      "text": "Cray!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

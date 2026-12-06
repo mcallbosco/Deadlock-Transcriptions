@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "04d54ecb4ab3996f13927c29a0ff6ca82acd005ddb7155d7c0451d901d8bf72a",
         "3b7aae948eeb444839ea1cc8c3f835e937623468865c7a0ff4e77245980b0cdc"
       ],
       "text": "Noona.",
@@ -18,6 +17,14 @@
       ],
       "text": "nonono",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "04d54ecb4ab3996f13927c29a0ff6ca82acd005ddb7155d7c0451d901d8bf72a"
+      ],
+      "text": "No, no, no, no, no.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

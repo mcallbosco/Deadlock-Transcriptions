@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "54e03739aa9d169abf89700210a83a2f7d6ba0d08b987a519e57cc6c61358f2e",
         "9262b4e3af51347dc77050fdd3e292a831c1445aea292a969be74da21a237066"
       ],
       "text": "That's Cadence!",
@@ -16,6 +15,14 @@
         "b0eb753a9c50181f3ffc76dccbcf44abed81d78e7c815037cca7659dcdcb53c7"
       ],
       "text": "I see Cadence!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
+        "54e03739aa9d169abf89700210a83a2f7d6ba0d08b987a519e57cc6c61358f2e"
+      ],
+      "text": "I see Cadence.",
       "source": "generated",
       "model": "mai-transcribe-2.5"
     }

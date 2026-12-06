@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "aaf6db449b38d2c5777155de0cb4ecb6ebd47625f909b72b2c99a44cb25e2643",
         "e191fe990b5f36a7b7b5494a1f6ab540a4437574a4d08857a10488aa09fefc1b"
       ],
       "text": "Those are gonna bounce off of me!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "aaf6db449b38d2c5777155de0cb4ecb6ebd47625f909b72b2c99a44cb25e2643"
+      ],
+      "text": "Bullets are gonna bounce off of me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -13,7 +13,6 @@
     },
     {
       "sha256": [
-        "8fc33c4e9b303f6599413bc3b0f0e32ac0dcd0ab6a9ff3012976efdde96c0ccc",
         "dd0b954d7acfd898f7f35fd76720a3ff418c5a00e6aa3f2e1df25ffac28d1428"
       ],
       "text": "We're taking mid!",
@@ -26,6 +25,14 @@
       ],
       "text": "They're going for the Rejuvenator.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "8fc33c4e9b303f6599413bc3b0f0e32ac0dcd0ab6a9ff3012976efdde96c0ccc"
+      ],
+      "text": "They're taking Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

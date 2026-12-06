@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2d25df50d636073c751fbb4d40ceb2f56b673927116ac6e8debdf9e41b85c654",
         "9e597e896674b9a84881dc245e1ac1b3d9474dba3ecb582c4976a8f32541b8ae"
       ],
       "text": "Slow down!",
@@ -17,6 +16,14 @@
       ],
       "text": "I'll slow 'em down!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2d25df50d636073c751fbb4d40ceb2f56b673927116ac6e8debdf9e41b85c654"
+      ],
+      "text": "I'll slow him down.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

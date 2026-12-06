@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "15f46457d28a2ebae37fba376a8ee06a72710d643eaa3fdeb697a7e16835dd17",
         "3fefd86cf13bd5df6010f1f55333797d8ab7fd633545223b63a70b262d1f5c26"
       ],
       "text": "Oh, no, no, no, no, no, no.",
@@ -17,6 +16,14 @@
       ],
       "text": "nonono…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "15f46457d28a2ebae37fba376a8ee06a72710d643eaa3fdeb697a7e16835dd17"
+      ],
+      "text": "Ah, no, no, no, no, no, no, no.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

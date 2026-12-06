@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "51afc315859dca4273299685a952b057a92a29f7dfd4068afe041d23ac53315c",
         "f93362a5af2a8331aa00394f399fb2f96e5fedfac5ae647a3a233b7bbc1e906c"
       ],
       "text": "That was my body.",
@@ -17,6 +16,14 @@
       ],
       "text": "They have a sniper here!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "51afc315859dca4273299685a952b057a92a29f7dfd4068afe041d23ac53315c"
+      ],
+      "text": "I have a sniper here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

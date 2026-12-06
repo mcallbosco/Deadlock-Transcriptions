@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "0e4b5387d89f954a2912cecae6114190b4360e4300e439dedb0df3965a311c52",
         "8b28604543c31ec18dea8ee3f54b96fac43a91e84a4d2ee536227cf885cd2c47"
       ],
       "text": "I got!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0e4b5387d89f954a2912cecae6114190b4360e4300e439dedb0df3965a311c52"
+      ],
+      "text": "I got it.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

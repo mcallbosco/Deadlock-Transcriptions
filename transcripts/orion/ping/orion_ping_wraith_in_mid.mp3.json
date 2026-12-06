@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7bc0685929b88b1b6be6c86f4dbec748c212386924939b44bf15b2eeeda968fa",
         "93e1e6fa91b9b4a0c4d3f4267073376166525417bad8511cc3fcd783a53dcf61",
         "974bcf4315371948ea802fc02402c5e41c5025f1eac1f36bf743ccf9c3a581cf"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Wraith's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7bc0685929b88b1b6be6c86f4dbec748c212386924939b44bf15b2eeeda968fa"
+      ],
+      "text": "Wraiths in Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

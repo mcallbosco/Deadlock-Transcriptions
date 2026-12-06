@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "04a0aa6b21ab1605356c336cce0e77f65e8348e3273fdb2065fec8dea4a32beb",
         "76ded7965a0f2367fc3d4ab3402fe18afc0745bab3f56d1cc1f80db0810759fb"
       ],
       "text": "Talk to you soon.",
@@ -18,6 +17,14 @@
       ],
       "text": "Spoke to soon.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "04a0aa6b21ab1605356c336cce0e77f65e8348e3273fdb2065fec8dea4a32beb"
+      ],
+      "text": "Spoke too soon.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

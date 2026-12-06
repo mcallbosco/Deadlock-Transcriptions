@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2027ed6f9d178efe2cff69fe1f218b8c7e664869d647d1687246d92154683fcf"
-      ],
-      "text": "Stabar gaï!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "75c5cc9e35f9d65005f98ecb74fe18e7f4fe6c9f9a82058129f4f9bc13c6e75a"
       ],
       "text": "Speaks Japanese",
@@ -19,6 +11,14 @@
       "tags": [
         "spoken-japanese"
       ]
+    },
+    {
+      "sha256": [
+        "2027ed6f9d178efe2cff69fe1f218b8c7e664869d647d1687246d92154683fcf"
+      ],
+      "text": "Croubble the",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

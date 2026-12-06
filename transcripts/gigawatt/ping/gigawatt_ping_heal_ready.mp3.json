@@ -12,7 +12,6 @@
     },
     {
       "sha256": [
-        "1926ab2addd5a30484b865736bed2436c8cf3fe4f4df90db8866f19bffd0acb5",
         "43567cb97ea7a3e9f1774f2fda1a0b64bd0a455d3c3206f768ccb982008d5baa",
         "e526470dba1c5b2d0d504aeb057fa798f56a7da21cee8199f15d1f14ac766d1d"
       ],
@@ -26,6 +25,14 @@
       ],
       "text": "Ready to heal!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "1926ab2addd5a30484b865736bed2436c8cf3fe4f4df90db8866f19bffd0acb5"
+      ],
+      "text": "He's ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

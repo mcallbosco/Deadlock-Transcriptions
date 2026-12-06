@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "481c71a969b13b1ff7c6e2431fa3e374b45ac239ea365d881e079286ca96302e",
         "4b0ea408b79a006110b46a39ee8959e7b781ec73b047122d69ad22d3bfbda026"
       ],
       "text": "Math is on top of a garage.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "481c71a969b13b1ff7c6e2431fa3e374b45ac239ea365d881e079286ca96302e"
+      ],
+      "text": "Murphy's on top of the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

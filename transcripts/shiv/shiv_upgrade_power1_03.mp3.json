@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "3f17ad42cdafbb6452e88ab9a2fb85aeee49a30beaf9f33cf55f62468063cdc6",
         "86840d78ba6fd7108940eaca37b99dd7ee1c5e6252a171a6da42ad68d2a3098b"
       ],
       "text": "I can't wait to see you.",
@@ -17,6 +16,14 @@
       ],
       "text": "I can't wait to stick 'em.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "3f17ad42cdafbb6452e88ab9a2fb85aeee49a30beaf9f33cf55f62468063cdc6"
+      ],
+      "text": "I can't wait to stick him.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

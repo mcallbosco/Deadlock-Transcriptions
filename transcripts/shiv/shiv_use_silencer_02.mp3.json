@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "892f56bc73707c9f3b79c22852ef73372a78759ab24be7c751f3b8335ee08833",
         "e6cfa44a2f3f69c5453df7fd49e266c4bdbe5de7c35ebf7f8fcbec0eb01d9310"
       ],
       "text": "Supernatural.",
@@ -17,6 +16,14 @@
       ],
       "text": "Pff, supernatural…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "892f56bc73707c9f3b79c22852ef73372a78759ab24be7c751f3b8335ee08833"
+      ],
+      "text": "Pah! Supernatural.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

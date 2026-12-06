@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2b59bce9a7b79c03b14df62cd8a67a08c1624e4d15f80c826ecd7608254060d3",
         "3be7dc018e19185cf2a8fc00b72f6f0027dbff9ed8f4787f53508d37050338cf"
       ],
       "text": "The soldiers here!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2b59bce9a7b79c03b14df62cd8a67a08c1624e4d15f80c826ecd7608254060d3"
+      ],
+      "text": "Soul Jar is here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "115589a7351ed6beddde996d67800753e962164e6647ae8d171ff3005909b672",
         "1899cbf32b29d78d1f55d689fe6c486391cd1927ee4f319c0dd16f03db9fac12"
       ],
       "text": "Stop racing!",
@@ -23,6 +22,14 @@
         "5a9625b5a385d1270d5280f5ccd51005fe2efbbdc9df0c863da44724264ca694"
       ],
       "text": "Stop Wraith!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
+        "115589a7351ed6beddde996d67800753e962164e6647ae8d171ff3005909b672"
+      ],
+      "text": "Stop Wraith.",
       "source": "generated",
       "model": "mai-transcribe-2.5"
     }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "a36f0a7ae8cbee97440cb990d147753bbddd5acf47925d238b3b58a02c21adea",
         "b2eb7cb24e45a032041bf2c62e922e0da2609db3fa85f7f8752a5b20bfad6d9f"
       ],
       "text": "See all those wounds.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "a36f0a7ae8cbee97440cb990d147753bbddd5acf47925d238b3b58a02c21adea"
+      ],
+      "text": "All right, let's take a look at those wounds.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

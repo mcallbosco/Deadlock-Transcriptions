@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ba81a9df3c7c1ab4dbbc3f39b19d462832348fdd1e5d8ce43da070ac46878668",
         "c9b0f9fb4b3e7d9d5bbb6b6f173b3ca66e2468c0e17f0251d9890a1207111e98"
       ],
       "text": "Great Hounds in mid.",
@@ -18,6 +17,14 @@
       ],
       "text": "Grey Talon's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "ba81a9df3c7c1ab4dbbc3f39b19d462832348fdd1e5d8ce43da070ac46878668"
+      ],
+      "text": "Great Talons in Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "16ffba8462983fb2facde624335c8b37603858d4c2d1bef27bc61a557274cd70",
         "25282d92ae8f9017967ccf80f5a8eebe827543206a78364378ae1064c6d6185b"
       ],
       "text": "I saw a Shiv!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "16ffba8462983fb2facde624335c8b37603858d4c2d1bef27bc61a557274cd70"
+      ],
+      "text": "I saw Shiv!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
