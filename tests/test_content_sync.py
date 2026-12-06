@@ -1000,6 +1000,13 @@ class ContentSyncTests(unittest.TestCase):
             any("duplicates a filename" in error for error in report.errors)
         )
 
+    def test_silent_projection_can_match_version_local_audio(self) -> None:
+        record = {"filename": "hero/line.mp3"}
+        inventory = {"audio/hero/line.mp3": {"sha256": SHA}}
+        self.assertEqual(list(walk_audio_records({"rows": [record]}, version_audio=inventory)),
+                         [(record, "$/rows/0", SHA)])
+        self.assertEqual(list(walk_audio_records({"rows": [record]})), [])
+
     def test_silent_registry_projects_inline_and_clears_removed_hashes(self) -> None:
         registry = {"schemaVersion": 1, "sha256": [SHA]}
         path = self.repo / "config" / "deadlock" / "silent-recordings.json"

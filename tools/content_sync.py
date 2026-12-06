@@ -1437,19 +1437,29 @@ def key_from_url(url: str, expected_base_url: str) -> str:
     return key
 
 
-def walk_audio_records(value: Any, path: str = "$") -> Iterator[tuple[dict[str, Any], str, str]]:
+def walk_audio_records(
+    value: Any, path: str = "$", *, version_audio: dict[str, Any] | None = None,
+) -> Iterator[tuple[dict[str, Any], str, str]]:
     if isinstance(value, dict):
         audio_key = value.get("audioKey")
         if isinstance(audio_key, str):
             match = AUDIO_KEY_RE.search(audio_key.casefold())
             if match:
                 yield value, path, match.group("sha")
+        if version_audio is not None and not audio_key and not value.get("audioUrl"):
+            filename = value.get("filename")
+            if isinstance(filename, str) and filename.lower().endswith(".mp3"):
+                local_path = PurePosixPath(filename.strip().replace("\\", "/")).as_posix()
+                entry = version_audio.get(f"audio/{local_path}")
+                digest = entry.get("sha256") if isinstance(entry, dict) else None
+                if isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest):
+                    yield value, path, digest
         for key, child in value.items():
             escaped = key.replace("~", "~0").replace("/", "~1")
-            yield from walk_audio_records(child, f"{path}/{escaped}")
+            yield from walk_audio_records(child, f"{path}/{escaped}", version_audio=version_audio)
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            yield from walk_audio_records(child, f"{path}/{index}")
+            yield from walk_audio_records(child, f"{path}/{index}", version_audio=version_audio)
 
 
 def published_state(record: dict[str, Any]) -> tuple[Any, bool]:
@@ -2252,6 +2262,9 @@ class ContentSyncPlanner:
         # History and other secondary indexes can resolve a hash without a version row.
         manifest["silentRecordingHashes"] = sorted(hashes)
         for version_id, entry in version_entries.items():
+            inventory = self.load(f"{self.game}/versions/{version_id}/publish-inventory.json").value or {}
+            files = inventory.get("files")
+            version_audio = files if isinstance(files, dict) else None
             for field in ("voiceLineUrl", "conversationUrl"):
                 url = entry.get(field)
                 if not isinstance(url, str) or not url:
@@ -2265,7 +2278,7 @@ class ContentSyncPlanner:
                     continue
                 desired = json_copy(current)
                 changed = False
-                for record, _, sha in walk_audio_records(desired):
+                for record, _, sha in walk_audio_records(desired, version_audio=version_audio):
                     if sha in hashes:
                         if record.get("silent") is not True:
                             record["silent"] = True
