@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "e3b00be4276c7422d77742dce03cdbd0fc3f85f3cc93b756f541b732ac54f58d"
-      ],
-      "text": "Take out that sniper!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "9d189027ef408630e585d69bf50d1c515c09e80b6199dc692d3f3df0f2cb8f9c",
         "d77261f30db9dd559b7bd0fcd408d10ae12402be0f0dc81c0393720d43202aa6",
         "ff63881927c39b0e9ad21514ba8846498d111ad7b46d70c298dffd80f251b3a6"
       ],
       "text": "Stop their sniper!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "e3b00be4276c7422d77742dce03cdbd0fc3f85f3cc93b756f541b732ac54f58d"
+      ],
+      "text": "Take out their sniper.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "e1a008ae2141220979ad1c6f85d3862273511e0848da9f8101b3332359032cae",
         "f3e2d614af5cd2604a35447e5f18e3b0a6fe6571030127bcab5d5ba62663c466"
       ],
       "text": "Sandy is a dangerous man.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "e1a008ae2141220979ad1c6f85d3862273511e0848da9f8101b3332359032cae"
+      ],
+      "text": "Sandeep is a dangerous man.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
