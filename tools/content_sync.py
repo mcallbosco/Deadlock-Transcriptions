@@ -1398,7 +1398,7 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
     if not normalized.startswith(root):
         return "unknown", None, None
     rest = normalized[len(root) :]
-    if rest in {"categories.json", "character-names.json", "silent-recordings.json"}:
+    if rest in {"categories.json", "character-names.json"}:
         return "direct", None, rest[:-len(".json")]
     version_match = VERSION_CONFIG_RE.fullmatch(normalized)
     if version_match and version_match.group("game") == game:
@@ -1407,6 +1407,8 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
         return "generator", None, None
     if rest == Path(CATALOG_PATH).name:
         return "official_corrections", None, None
+    if rest == "silent-recordings.json":
+        return "silent_recordings", None, None
     if rest == "content-tags.json":
         return "content_tags", None, None
     if rest in VALIDATE_ONLY_CONFIG:
@@ -2238,6 +2240,43 @@ class ContentSyncPlanner:
             "searchIndexChanged": search_changed,
         }
 
+    def _plan_silent_recordings(
+        self, plan: SyncPlan, manifest: dict[str, Any],
+        version_entries: dict[str, dict[str, Any]],
+        logical_version_keys: dict[str, set[str]],
+    ) -> None:
+        registry = read_worktree_json(self.repo, f"config/{self.game}/silent-recordings.json")
+        if registry is None and "silentRecordingHashes" not in manifest:
+            return
+        hashes = set(registry["sha256"]) if registry is not None else set()
+        # History and other secondary indexes can resolve a hash without a version row.
+        manifest["silentRecordingHashes"] = sorted(hashes)
+        for version_id, entry in version_entries.items():
+            for field in ("voiceLineUrl", "conversationUrl"):
+                url = entry.get(field)
+                if not isinstance(url, str) or not url:
+                    plan.errors.append(f"Version {version_id} has no {field}.")
+                    continue
+                key = key_from_url(url, self.cdn_base_url)
+                pending = next((write for write in plan.writes if write.key == key), None)
+                current = pending.value if pending else self.load(key).value
+                if current is None:
+                    plan.errors.append(f"Published recording object does not exist: {key}")
+                    continue
+                desired = json_copy(current)
+                changed = False
+                for record, _, sha in walk_audio_records(desired):
+                    if sha in hashes:
+                        if record.get("silent") is not True:
+                            record["silent"] = True
+                            changed = True
+                    elif "silent" in record:
+                        del record["silent"]
+                        changed = True
+                if changed:
+                    self.add_write(plan, key, desired, "content", f"Project silent recordings for {version_id}")
+                    logical_version_keys.setdefault(version_id, set()).add(key)
+
     def _plan_content_tags(
         self, plan: SyncPlan, manifest: dict[str, Any],
         version_entries: dict[str, dict[str, Any]],
@@ -2633,11 +2672,10 @@ class ContentSyncPlanner:
             elif logical and not version_id:
                 if name == "categories":
                     manifest["defaultCategoriesUrl"] = f"{self.cdn_base_url}/{key}"
-                elif name == "silent-recordings":
-                    manifest["silentRecordingsUrl"] = f"{self.cdn_base_url}/{key}"
                 else:
                     manifest["characterNamesUrl"] = f"{self.cdn_base_url}/{key}"
 
+        self._plan_silent_recordings(plan, manifest, version_entries, logical_version_keys)
         self._plan_content_tags(plan, manifest, version_entries, logical_version_keys)
         self._plan_json_minification(plan, manifest, version_entries, logical_version_keys)
 
