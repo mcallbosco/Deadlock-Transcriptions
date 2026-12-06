@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "263beca873174e723ec4906bfdb8563aed6a386c5e5e30d66fdfd25566a7e5ff",
         "d415f22496ea8ddf8e5f636b5117c17be587fb079f0ace57fc8fe45ea909ebf5"
       ],
       "text": "What is on the roof?",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "263beca873174e723ec4906bfdb8563aed6a386c5e5e30d66fdfd25566a7e5ff"
+      ],
+      "text": "Wardens on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

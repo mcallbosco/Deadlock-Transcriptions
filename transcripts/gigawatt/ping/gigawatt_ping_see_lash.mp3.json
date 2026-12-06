@@ -12,12 +12,19 @@
     },
     {
       "sha256": [
-        "162f1a12303ab1d50b612db4a56e5297db32ea4480a56142f6b5bf01f51fd6db",
         "330b050f6a285720bd81a84a164157847200797d2505de02cf3c620b2a4b4088"
       ],
       "text": "I see that.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "162f1a12303ab1d50b612db4a56e5297db32ea4480a56142f6b5bf01f51fd6db"
+      ],
+      "text": "I say Lash.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

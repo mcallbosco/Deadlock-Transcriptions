@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9422fd7b7a57ccda5203c4a0c9a24e45b920134fffdb7499f6a1581978ced5c9",
         "991334389afd59bd8b337e96bf9709434ce0cc69ef166924290ff2878c439c8e"
       ],
       "text": "Target's missing.",
@@ -18,6 +17,14 @@
       ],
       "text": "Pocket's missing.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "9422fd7b7a57ccda5203c4a0c9a24e45b920134fffdb7499f6a1581978ced5c9"
+      ],
+      "text": "Pockets missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

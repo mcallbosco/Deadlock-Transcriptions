@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "587d4026f93990c192515261e55dd31dc84db256090eb78471eda46e86b0adf3",
         "a8338028dad49b375d459dbaf8a684dd03f857e0a8c5d01e0bd401ed03a0e29b"
       ],
       "text": "Did you get the bus?",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "587d4026f93990c192515261e55dd31dc84db256090eb78471eda46e86b0adf3"
+      ],
+      "text": "They took out the boss.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

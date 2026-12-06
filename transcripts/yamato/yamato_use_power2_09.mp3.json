@@ -15,14 +15,6 @@
     },
     {
       "sha256": [
-        "8840971294a81fdb9678f52918be19453969c36f91f5ccc6dcd5362f06cfa73b"
-      ],
-      "text": "Could I use like...",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "3d8e86534d541f893b2a1635abb3ede298a25837cc85be2eccdc4ca7eb9e28a2"
       ],
       "text": "Speaks Japanese",
@@ -30,6 +22,14 @@
       "tags": [
         "spoken-japanese"
       ]
+    },
+    {
+      "sha256": [
+        "8840971294a81fdb9678f52918be19453969c36f91f5ccc6dcd5362f06cfa73b"
+      ],
+      "text": "Flying strike!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

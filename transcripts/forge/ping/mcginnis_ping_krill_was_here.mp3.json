@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2269501391cbc942d55ca8d7650116b1d41d61e22dea9ac19f71f11bc342bf7f",
         "f00221db306b68ea5e9a1896af3ce654a21de87e5eb762bd76e41af0293c0122"
       ],
       "text": "Crow is here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2269501391cbc942d55ca8d7650116b1d41d61e22dea9ac19f71f11bc342bf7f"
+      ],
+      "text": "Krill was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

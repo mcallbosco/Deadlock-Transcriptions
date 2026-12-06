@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "a94439a0aae6d530a6e828e356914ac65f7457c7b38c6860e5fd7b7050417792",
         "be6baeb526febe4dd3700557e839db4789c417f7442b0a7a3aa2613e40813abb"
       ],
       "text": "You know what's on the bridge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "a94439a0aae6d530a6e828e356914ac65f7457c7b38c6860e5fd7b7050417792"
+      ],
+      "text": "Gigawatts on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

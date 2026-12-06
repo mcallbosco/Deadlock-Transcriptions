@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "81f30e28d8081be1c37b6195c27ca6eab95acc26394858cd47c18be388c65f02",
         "cd0e41d83cce8a6fad69d2455f125e825a5a57f9d625ba99c0a5f42be94d717f",
         "f8b1f6e461089869458b8767b5a93271f85f231f88eef5ccecbd5fb9909d6d98"
       ],
       "text": "Good job, Kali!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "81f30e28d8081be1c37b6195c27ca6eab95acc26394858cd47c18be388c65f02"
+      ],
+      "text": "Good job, Callie.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

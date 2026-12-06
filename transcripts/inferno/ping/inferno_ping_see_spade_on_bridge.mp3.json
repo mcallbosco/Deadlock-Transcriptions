@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "382915ca4df0f1f43952f90e967f0f5f9867b964b5ec5ad215d170db6965b37a",
         "8b500587cbb00aced108c1477c6adb81e1375db899b0b81767e9502597a92d53"
       ],
       "text": "Phase on the bridge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "382915ca4df0f1f43952f90e967f0f5f9867b964b5ec5ad215d170db6965b37a"
+      ],
+      "text": "Spades on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

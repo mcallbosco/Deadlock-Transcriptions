@@ -15,14 +15,6 @@
     },
     {
       "sha256": [
-        "af1da86ffbf9f72b8075219b7796513ca40c1e532feafd454e7e08da3ee75fa9"
-      ],
-      "text": "Just ease up!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "102bdccfb0fe17eb394cdb4736fd126ca8cbfa4aa5d85b3698acab4c8a708988"
       ],
       "text": "Speaks Japanese",
@@ -30,6 +22,14 @@
       "tags": [
         "spoken-japanese"
       ]
+    },
+    {
+      "sha256": [
+        "af1da86ffbf9f72b8075219b7796513ca40c1e532feafd454e7e08da3ee75fa9"
+      ],
+      "text": "Yo shikuzo!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

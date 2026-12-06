@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "30fad7f57e88d953b101b352f10df2d3ff0b4e4c65f2aaf813a0ba1341925044",
         "53e467b5b1cc18ca96e7fc7729640c0c5ca3204a7e072a031e9252ac5d38921f",
         "eaebc08447cc6e6db2e41e55e42afe58376ee3fa6b95448b8f4d9e07e0482c39"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Wraith's on the bridge!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "30fad7f57e88d953b101b352f10df2d3ff0b4e4c65f2aaf813a0ba1341925044"
+      ],
+      "text": "Wraiths on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

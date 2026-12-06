@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "8dd0f15a150fe38eb129ed4d543205fc5c7db19e102580c99c096ed916e55ea9",
         "c34250c4d02e878219ce063dec27c1eb3ab8f0c967e254c5f2d0301a59f01ad3"
       ],
       "text": "That spirit might be worth a lot.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "8dd0f15a150fe38eb129ed4d543205fc5c7db19e102580c99c096ed916e55ea9"
+      ],
+      "text": "That spirit urn might be worth a lot.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

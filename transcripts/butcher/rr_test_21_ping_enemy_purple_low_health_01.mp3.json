@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "3238d8073772a4a0571c47357e9fdc045c919a847e4405dc7b1475fc891fe3ac",
         "95b956ed9e3438dfda655ae5a11cb35c964b03e51864acc65c68b2c4549826c6",
         "b1ab3ac887a716b2e026489aa8191bf6d9bcd205b5274fbbf9a4bd52bcb2e9ae"
       ],
       "text": "The purple guardian has low health.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "3238d8073772a4a0571c47357e9fdc045c919a847e4405dc7b1475fc891fe3ac"
+      ],
+      "text": "Their purple guardian has low health.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

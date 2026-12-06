@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0fd6c1af1dc41b4a96ffe480968d8b62e12873513d4a921fdff68ad9b6a75580",
         "a9ceac1265828192b28eaa23447dd2b0dddd3773c555d48e51bd8c325e9194bc"
       ],
       "text": "The beast is about to take you.",
@@ -17,6 +16,14 @@
       ],
       "text": "I'll show 'em the tricks of the trade.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0fd6c1af1dc41b4a96ffe480968d8b62e12873513d4a921fdff68ad9b6a75580"
+      ],
+      "text": "The beast is about to take the wheel.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

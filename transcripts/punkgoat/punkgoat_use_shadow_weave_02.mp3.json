@@ -4,18 +4,18 @@
   "revisions": [
     {
       "sha256": [
-        "38e083b985778f835f9fd7d6da25a455fb50a57420351c765a73f4c425afafa2"
-      ],
-      "text": "They didn't see me.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "a6a570b377ab5a958e06ec8987816c5464285e9af0f2c14740caa8f7b0d6a801"
       ],
       "text": "They ain't seein' me.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "38e083b985778f835f9fd7d6da25a455fb50a57420351c765a73f4c425afafa2"
+      ],
+      "text": "They ain't seeing me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

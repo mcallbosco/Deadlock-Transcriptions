@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "02fe9749e7f0770dcb4de5b9d0fbf2b12c930df831035781bb1e8580ccf4a392",
         "5144d5dbe28eca42794c59e576e370ef2e54890ab2d0f7d7e041de974825e00d"
       ],
       "text": "Pair up, switch them.",
@@ -17,6 +16,14 @@
       ],
       "text": "Paradox switched 'em!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "02fe9749e7f0770dcb4de5b9d0fbf2b12c930df831035781bb1e8580ccf4a392"
+      ],
+      "text": "Paradox switched them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

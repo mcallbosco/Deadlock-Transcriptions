@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2dc5db3a7c9c499447116bab89a9ae0fba1caff5874c71fb681a62493b99a103",
         "37da0c2c964d1b6aee58ecbf01363bf400a067f86253d446a5d3965320bf6822"
       ],
       "text": "I'm the boss.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2dc5db3a7c9c499447116bab89a9ae0fba1caff5874c71fb681a62493b99a103"
+      ],
+      "text": "Stun the boss.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9ef62c9041b7187c20936f324b17c245ca854977d693f1d986a78b511b71cbfd",
         "c8760114cc2271a37ec119befb265004c242cec6a47877ac3962df84c47e85cc",
         "da826b927422e11c8f8951e679f7cf68e21e5ec9a3d0038d4de312e547fcddef"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Whew!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "9ef62c9041b7187c20936f324b17c245ca854977d693f1d986a78b511b71cbfd"
+      ],
+      "text": "Phew!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

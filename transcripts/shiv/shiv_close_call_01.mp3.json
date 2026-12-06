@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "080b232c2a022c9ea9ddb1b5a3fdcfec4bd611010f4ee9da0888b2711c937716",
         "3c34b7d530df6a424c8e2f8b5cf3314f099638b2c84ac0ad6a1e0b91dc56b57f"
       ],
       "text": "I really made me work for it.",
@@ -17,6 +16,14 @@
       ],
       "text": "They're really makin' me work for it…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "080b232c2a022c9ea9ddb1b5a3fdcfec4bd611010f4ee9da0888b2711c937716"
+      ],
+      "text": "They're really making me work for it.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

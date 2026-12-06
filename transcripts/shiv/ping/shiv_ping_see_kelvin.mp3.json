@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "447e177a7feccc234da2af571706e7950dc34cfd6a7c314b75eb423f8a4b4f4d",
         "c13970af43405342512330ad3111c442c14b7947a9dd7b2ef2094175f6b46dda"
       ],
       "text": "That's Kelvin!",
@@ -13,11 +12,12 @@
     },
     {
       "sha256": [
+        "447e177a7feccc234da2af571706e7950dc34cfd6a7c314b75eb423f8a4b4f4d",
         "cc3bd8d6e018d5bfeebe0fa0ab4f3d9b1cc271ca022e6f63c8e4f7088b0dbb8a"
       ],
-      "text": "I seek Kelvin!",
+      "text": "I see Kelvin.",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

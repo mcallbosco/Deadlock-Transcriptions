@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "bffeb9ce76365ca0aeec802c151f6536b00765fd464f9799e092bc7b87b52e60",
         "d46d9235b73741ac9c30e67e86626996ac1091128c0c144d0e278963fdc1c3fc"
       ],
       "text": "Cursonum!",
@@ -17,6 +16,14 @@
       ],
       "text": "Cursing 'em!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "bffeb9ce76365ca0aeec802c151f6536b00765fd464f9799e092bc7b87b52e60"
+      ],
+      "text": "Cursing him!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

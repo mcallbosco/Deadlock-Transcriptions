@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "c0375aa879a9f94ff7661e933b6118d59bca43599afbb59b0f7446622f36d34a",
         "fd7f34d98183f1c8ea6829764a2da8d1c229fe249800eb55d75789029435582d"
       ],
       "text": "That's it, Krill!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "c0375aa879a9f94ff7661e933b6118d59bca43599afbb59b0f7446622f36d34a"
+      ],
+      "text": "I see Krill.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

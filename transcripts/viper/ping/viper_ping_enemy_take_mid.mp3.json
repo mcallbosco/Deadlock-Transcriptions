@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0f2b6b8e140999db8b9a1c4b2d3f9393bcb6da85204a6b5dbbba3da2193378a4",
         "29c5de5a7b7ae60c563146117ff7532c606e468bdeca53fd05ab44ca79c6a2fd",
         "43e25608def8a06146e428553efe8f64ae140764801d637ada1ad292fd6c6871"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "They're going for the Rejuvenator.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0f2b6b8e140999db8b9a1c4b2d3f9393bcb6da85204a6b5dbbba3da2193378a4"
+      ],
+      "text": "They're taking Med!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

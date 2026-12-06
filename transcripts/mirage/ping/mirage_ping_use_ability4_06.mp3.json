@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "73c01d5448c7902e45fb47cfd608b7031eeef9a66a7a274bd2277dafdf01b925",
         "ab86ce57a3dc209a9433650d387fb066a255e626bbfe2dcd1df340aa265fea70"
       ],
       "text": "This is one",
@@ -18,6 +17,14 @@
       ],
       "text": "I am ready to Travel.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "73c01d5448c7902e45fb47cfd608b7031eeef9a66a7a274bd2277dafdf01b925"
+      ],
+      "text": "Ready to impede them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

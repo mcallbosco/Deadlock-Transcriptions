@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "02e7c2dcc41e3ccf21cdeca667d3f2dd65649bc30b3fd1e735334ddeae309505",
         "2b10519054442885a81863d29f62477c7faa5369bba51ed6d8f016bd7a12b78c"
       ],
       "text": "Guys on the roof.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "02e7c2dcc41e3ccf21cdeca667d3f2dd65649bc30b3fd1e735334ddeae309505"
+      ],
+      "text": "Geists on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
