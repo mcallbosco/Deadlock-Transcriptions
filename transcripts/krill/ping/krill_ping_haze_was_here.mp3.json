@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0b4cd843e589cad07724e872513b8dec2b237926369e225f5a5521bff2029045",
         "9cdbd605b327350b58d6c77904ffb952094dc0ded7eac0257b10efe37451c07a"
       ],
       "text": "Taze was here!",
@@ -18,6 +17,14 @@
       "text": "Haze was here!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0b4cd843e589cad07724e872513b8dec2b237926369e225f5a5521bff2029045"
+      ],
+      "text": "Haze was here!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

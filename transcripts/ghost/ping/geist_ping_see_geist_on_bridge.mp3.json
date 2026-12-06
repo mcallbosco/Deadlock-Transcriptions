@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "76cda01b613f18dc72ce1c16225df47c074bfef049fc7e425c7907140d599511",
         "b11f68ba9118b320663695ca594e5f622906c17b82d3ea277cf46bf55feb9800"
       ],
       "text": "Cassie's on the bridge!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "76cda01b613f18dc72ce1c16225df47c074bfef049fc7e425c7907140d599511"
+      ],
+      "text": "Geist is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

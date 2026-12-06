@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "265ce22b343890985990a04a14260cf6e0b720d8578ba3b496f538a3e650424c",
         "6acac89a8e64d683791ec76b0b761eb2a9e980561940f6744674796d4197d280"
       ],
       "text": "Careful, buddy.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "265ce22b343890985990a04a14260cf6e0b720d8578ba3b496f538a3e650424c"
+      ],
+      "text": "Careful, Ivy.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

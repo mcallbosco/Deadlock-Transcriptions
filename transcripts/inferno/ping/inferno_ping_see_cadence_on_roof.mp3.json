@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1f5b940be9f2efcc07d768174357cd34f052ffed14f781fa54328986d0974059",
         "a20d78550587b74c05d07807c30029ac53efafecc3947c09ddff97056075d53c"
       ],
       "text": "Kid is on the roof.",
@@ -18,6 +17,14 @@
       "text": "Cadence is on the roof!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1f5b940be9f2efcc07d768174357cd34f052ffed14f781fa54328986d0974059"
+      ],
+      "text": "Cadence is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "eb7f06bc881b2f27adff88052da2b837263eec3233e066f0e7b8b7dd140c7ff6",
         "f921e04768615d4fdd212bb66145f84d679d2504871aeced14e2f419f9fcdec0"
       ],
       "text": "It was missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "eb7f06bc881b2f27adff88052da2b837263eec3233e066f0e7b8b7dd140c7ff6"
+      ],
+      "text": "Abrams is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

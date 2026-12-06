@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "780ecff0f26ffbf393b1309d144e8a988f9122c77af6c978f8bd2ca0cfda1b28",
         "ced0c61a344f52c2844814be6eab4378ab79b3a537a9958abf898711733eac29"
       ],
       "text": "Grudge is in mid.",
@@ -18,6 +17,14 @@
       ],
       "text": "Mirage's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "780ecff0f26ffbf393b1309d144e8a988f9122c77af6c978f8bd2ca0cfda1b28"
+      ],
+      "text": "Mirage is in Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

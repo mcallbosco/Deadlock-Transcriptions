@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "4ef1f9741031cfa346269f985faacbc1679739bf19dfc3db8eab1f7e6a2a1d10",
         "a97433b13b3b80d70eb2952f7e84c3417bb60346365e32b04d9ea611eedd5f8b"
       ],
       "text": "This is missing.",
@@ -18,6 +17,14 @@
       "text": "Cadence is missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "4ef1f9741031cfa346269f985faacbc1679739bf19dfc3db8eab1f7e6a2a1d10"
+      ],
+      "text": "Cadence is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

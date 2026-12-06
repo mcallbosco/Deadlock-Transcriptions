@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "257c7e4374fdb2eac52c17014c05ee15e808d0e6cab947a433a5f93dce48fd00",
         "d316b3ace4c5f8fcbe1b081fe6b19bd16516754ebfd0696fe971b10053c19c91"
       ],
       "text": "Let's take out cables.",
@@ -18,6 +17,14 @@
       "text": "Let's take out Cadence!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "257c7e4374fdb2eac52c17014c05ee15e808d0e6cab947a433a5f93dce48fd00"
+      ],
+      "text": "Let's take out Cadence.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

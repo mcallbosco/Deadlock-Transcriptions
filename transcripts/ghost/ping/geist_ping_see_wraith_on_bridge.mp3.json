@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "30a0d00d5805cd4b1d69c7a357847eb9b76917efcf2d5f06264e061f356a2eb5",
         "34ca196f4f0d07bcf0607b4bed7a2f3079f9e32571e6febe17a7d67d6503da5d"
       ],
       "text": "Great, he's on the bridge!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "30a0d00d5805cd4b1d69c7a357847eb9b76917efcf2d5f06264e061f356a2eb5"
+      ],
+      "text": "Wraith is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

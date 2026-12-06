@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "401e08c1876f6398c611e8273c4a469452a7a8ee81f3d178e4056fca642d60ac",
         "6e97501f49b5b206ed2e9556a8b6baa6d518f781d788d0e9b2807a2af445f638"
       ],
       "text": "The furnace is on the roof!",
@@ -17,6 +16,14 @@
       ],
       "text": "Infernus's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "401e08c1876f6398c611e8273c4a469452a7a8ee81f3d178e4056fca642d60ac"
+      ],
+      "text": "Infernus is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

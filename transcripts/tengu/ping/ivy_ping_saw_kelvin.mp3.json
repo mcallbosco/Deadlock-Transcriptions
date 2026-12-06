@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "525cf883340f9a0aa934b95afe2e91e313306ab1919f9ff88b87fdd5d08fa66f"
-      ],
-      "text": "It's so tempting!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "a214a1a0fde4120637d5882a4e8ee052f8fe21e9f3bcbcae3508b7e296fa0ef0"
       ],
       "text": "I see Kelvin!",
@@ -24,6 +16,14 @@
       "text": "Let's go, Kelvin!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "525cf883340f9a0aa934b95afe2e91e313306ab1919f9ff88b87fdd5d08fa66f"
+      ],
+      "text": "I saw Kelvin.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

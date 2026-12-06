@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "608f8e26d786aa6f56589311d2efb0559b2aa9afb5bd9367e84ac160551183f4",
         "9bb4add5f5794ef3c322974f36be80c7575ca5aed1120346d06f23e0973220c0"
       ],
       "text": "I saw this.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "608f8e26d786aa6f56589311d2efb0559b2aa9afb5bd9367e84ac160551183f4"
+      ],
+      "text": "I saw Infernus.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

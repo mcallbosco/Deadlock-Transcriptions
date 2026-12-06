@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "b70770566fc63ae4c680a41e4ce3528096d8b40c5cd900efce05f46bd9c358d6"
-      ],
-      "text": "Get this here!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "94678771eb2a597ddb0fbbed73c83bab5d3dc3a378d65933919f02d92c0a12f1",
         "e0fd9ba298e05bf9a063b25606945f5056ff88534c328e6b498422e54e6d8b5e"
       ],
       "text": "Kelvin is here!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "b70770566fc63ae4c680a41e4ce3528096d8b40c5cd900efce05f46bd9c358d6"
+      ],
+      "text": "Kelvin is here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

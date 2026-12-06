@@ -12,7 +12,6 @@
     },
     {
       "sha256": [
-        "409a0498c67635c3e547d1c24ae4c5aadd4afc0f0a7e60a7b723335b79ea13e9",
         "f800808bed4c63bff8ac5426ac68e9b03554107cd281dc54a8b57525a2f12763"
       ],
       "text": "I'm sorry!",
@@ -26,6 +25,14 @@
       "text": "I saw Wraith.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "409a0498c67635c3e547d1c24ae4c5aadd4afc0f0a7e60a7b723335b79ea13e9"
+      ],
+      "text": "I saw Wraith.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

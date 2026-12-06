@@ -12,12 +12,19 @@
     },
     {
       "sha256": [
-        "69f901844bab45b595d2e7f63a8424517b659bc53026d006e93315f52a7f9b71",
         "efed3c2adbc510b501b6f5260fcf143764ad51c2cd8cb7820def7c761eaf6377"
       ],
       "text": "The cockpit is under the garage.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "69f901844bab45b595d2e7f63a8424517b659bc53026d006e93315f52a7f9b71"
+      ],
+      "text": "Pocket is under the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

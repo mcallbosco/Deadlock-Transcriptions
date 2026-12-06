@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "fd5d6603f804656cd1b6fc298a3ca1cfda91564276b2b839053377c2c0241680"
-      ],
-      "text": "Gravop, I can heal you!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "ab3b1546efda1458bb4b37ba1026b38945b59a5fa582d1f46f7dd3419d0ef82f",
         "ab78e10973a6ac0973ddacd8b811070e0e5fbf8af3a9c3002b066b700e1e79a6"
       ],
       "text": "Bebop, I can heal you!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "fd5d6603f804656cd1b6fc298a3ca1cfda91564276b2b839053377c2c0241680"
+      ],
+      "text": "Bebop, I can heal you.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

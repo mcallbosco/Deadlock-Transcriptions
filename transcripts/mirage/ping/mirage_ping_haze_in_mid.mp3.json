@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "53a0dcf3586836389d3c6b41653d4cb13f4ad8f4b671c4419eab07906de27033"
-      ],
-      "text": "That's the mid.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "871722b0f197524ce21049e16cbea4b6b443270291a0c319bd2a0f4711ce9edb"
       ],
       "text": "Hey, is it mid?",
@@ -25,6 +17,14 @@
       ],
       "text": "Haze's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "53a0dcf3586836389d3c6b41653d4cb13f4ad8f4b671c4419eab07906de27033"
+      ],
+      "text": "Haze is in Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

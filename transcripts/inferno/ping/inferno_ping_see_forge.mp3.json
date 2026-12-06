@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "54047aa3eca22cd17d6ba64c8b75c833e0c97605c71e4eb4f1ef7348333dde2c",
         "ee8fcb8a56a28186567b6961c35b8a61ed5282f6fea7719dc4d679bebfb76e1d"
       ],
       "text": "I see my guess.",
@@ -18,6 +17,14 @@
       "text": "I see McGinnis.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "54047aa3eca22cd17d6ba64c8b75c833e0c97605c71e4eb4f1ef7348333dde2c"
+      ],
+      "text": "I see, McGinnis.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

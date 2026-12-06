@@ -4,18 +4,18 @@
   "revisions": [
     {
       "sha256": [
-        "ed70a350bae9019cc95a3e5ace06c6bbfd821868fec9c1d7ad5262e3aae5e848"
-      ],
-      "text": "Beginning is in mid.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "833ba6658e4bece119f99aa26ab130a1d63ee74914fcf5692a3e4af5473f5e1e"
       ],
       "text": "McGinnis's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "ed70a350bae9019cc95a3e5ace06c6bbfd821868fec9c1d7ad5262e3aae5e848"
+      ],
+      "text": "McGinnis is in mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

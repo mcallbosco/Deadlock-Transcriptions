@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "baa7cfc59178c72168415f587b7ec41f02a69d56042e44e017d2483341150363",
         "e8590e497da8756048a4024d622a2d3e1aad1d87a37060d40bd45faa31f2dd26"
       ],
       "text": "I saw gold.",
@@ -18,6 +17,14 @@
       "text": "I saw a Warden!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "baa7cfc59178c72168415f587b7ec41f02a69d56042e44e017d2483341150363"
+      ],
+      "text": "I saw Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

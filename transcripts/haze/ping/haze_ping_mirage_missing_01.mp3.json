@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "f27b09f8930db13cf76bb5fa66d9f113c3cd1036142902316507a38b06bb1fae"
-      ],
-      "text": "Rash is missing.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2400f2a4b12688a978da98272c1366874f7e5e1cf3a214d991fdebd0cc4e1805",
         "3f36697967a34beb82585325d895e7e8e3475f640a88a32a7b8d5fc71c18d33e",
         "7907564f2104e97bce8989e1afa62182033c69595597041d8f8c6f8c69eab8f7",
@@ -19,6 +11,14 @@
       ],
       "text": "Mirage's missing.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "f27b09f8930db13cf76bb5fa66d9f113c3cd1036142902316507a38b06bb1fae"
+      ],
+      "text": "Mirage is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

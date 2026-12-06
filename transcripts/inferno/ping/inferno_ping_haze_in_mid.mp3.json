@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c46570dee5ef4e98eb3c239c887abbaa06792029ee808fa0462e37c0890c2daa",
         "ea14c03b4ad733390b4320dfc5a801dc51c53c175d6a051faf1ecf0280c66d3f"
       ],
       "text": "Case is in mid.",
@@ -19,6 +18,14 @@
       ],
       "text": "Haze's in mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "c46570dee5ef4e98eb3c239c887abbaa06792029ee808fa0462e37c0890c2daa"
+      ],
+      "text": "Haze is in Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

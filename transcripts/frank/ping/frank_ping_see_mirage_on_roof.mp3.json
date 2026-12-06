@@ -4,18 +4,18 @@
   "revisions": [
     {
       "sha256": [
-        "916be4e9c390d52eb5fd0a44cb6943008fdb1f125ede190c80c1951c1431b97e"
-      ],
-      "text": "Rush is on the roof.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8e6302ecd427d824b260d72597fab001c5d1c4e42005e2a2ee3c59be0dd49620"
       ],
       "text": "Mirage's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "916be4e9c390d52eb5fd0a44cb6943008fdb1f125ede190c80c1951c1431b97e"
+      ],
+      "text": "Mirage is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

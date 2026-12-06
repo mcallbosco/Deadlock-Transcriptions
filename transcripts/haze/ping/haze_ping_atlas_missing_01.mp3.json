@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "a3794f87a94981db5cff7bd4edf29aaeb834d35117beb8c89b969ccd5d80829f"
-      ],
-      "text": "Aether is missing.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "09868fc81bdcf731a62400bd6b1533265808f7243a907629abd6c6ba4f03954c",
         "6a6cdeaee9f0cb1b2b709e094f9e037fcb7af79d0c977bcb1ec46f4bf85bbdc5",
         "6afaea79a56741ee32d893c1bc7366b186f68be987bd48ef2e3e75718fea04ab",
@@ -19,6 +11,14 @@
       ],
       "text": "Abrams's missing.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "a3794f87a94981db5cff7bd4edf29aaeb834d35117beb8c89b969ccd5d80829f"
+      ],
+      "text": "Abrams is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "068b686e1609985a23fa5ff75952a52035f8f3959c216ae7c9d62be19fcfd10c",
         "7a38231dda1241190fbc3c6cb16090f054c880f99a5eed5c669ccf30ebfe5bd1"
       ],
       "text": "Breaker was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "068b686e1609985a23fa5ff75952a52035f8f3959c216ae7c9d62be19fcfd10c"
+      ],
+      "text": "Wrecker was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

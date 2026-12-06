@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2ea1338ebcad584536a24167c1c09ac5b408686d6f2337577d7e7f41516de6ba",
         "4d643c9566fa0c36ea5b0901d00dc5cbece5236d0641f5253b2325ebde271103",
         "4fc008c221fb2361f202fd8c406ff778d0e9755ecb683f46913f30890a7dfb3b"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Viscous's missing.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2ea1338ebcad584536a24167c1c09ac5b408686d6f2337577d7e7f41516de6ba"
+      ],
+      "text": "Viscous is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

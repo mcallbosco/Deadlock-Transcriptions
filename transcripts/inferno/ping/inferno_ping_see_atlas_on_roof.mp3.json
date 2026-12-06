@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "bfbcf66fba9b7d951b32c41ac3353f8977394b4a6fe54e0bbc6fdf8c36d53e40"
-      ],
-      "text": "It was on the roof!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "83fbde83d79518bfccb5b4d7dc88f7546f59c249b95efeef906601c80e4d106a",
         "e72ae846a71719feb4ad58a3c657e1e49768d918b9ff5140aaa9fe06c4786e05"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Abrams's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "bfbcf66fba9b7d951b32c41ac3353f8977394b4a6fe54e0bbc6fdf8c36d53e40"
+      ],
+      "text": "Abrams is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

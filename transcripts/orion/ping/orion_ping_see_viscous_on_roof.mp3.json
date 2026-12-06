@@ -4,15 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "faadf1a37b05aae092dc6712157de10dd8306024a77cfa66fa8ef720e24d9e50"
-      ],
-      "text": "This guess is on the roof.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
-        "2c6a69d9321bd2a577c3f13a303dae20536e288a41e83527e5b5787d50e46a2a",
         "a05d7a1ba35113cf98d6e1b61c3e1ed56384a153bb507a713c7d471822f70424"
       ],
       "text": "This case is on the roof!",
@@ -25,6 +16,22 @@
       ],
       "text": "Viscous's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "faadf1a37b05aae092dc6712157de10dd8306024a77cfa66fa8ef720e24d9e50"
+      ],
+      "text": "Viscous is on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
+        "2c6a69d9321bd2a577c3f13a303dae20536e288a41e83527e5b5787d50e46a2a"
+      ],
+      "text": "Viscous is on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

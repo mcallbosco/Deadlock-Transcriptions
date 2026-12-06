@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "80f789235ef8ffb6c6603746a1692fceeb7b46f9cc586b178b81609c16484ea5"
-      ],
-      "text": "Battery's on the roof!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "ba93dd5a5e81747565c1aad543fe61d0903cd3b30dbe533b87c9a85adadc9bd5",
         "e6aece86448527a891eae75d8fdda5e87fa41877c810f93128a88d111670df1d"
       ],
       "text": "Haze is on the roof!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "80f789235ef8ffb6c6603746a1692fceeb7b46f9cc586b178b81609c16484ea5"
+      ],
+      "text": "Haze is on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

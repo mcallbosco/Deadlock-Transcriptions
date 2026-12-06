@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "68cb65d7893ab30b590fc813e85d4db1166a46ad6e88f0b9c4985d657c40438b"
-      ],
-      "text": "I see an itta!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "126700c43d41731940106039f87f0d740a70f666842ee4b724801b5258c71232",
         "cc6928522a5b0e2a7c4563eca050e1500d8459261f9a4b730c93b543f306893e"
       ],
       "text": "I see Vindicta.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "68cb65d7893ab30b590fc813e85d4db1166a46ad6e88f0b9c4985d657c40438b"
+      ],
+      "text": "I see Vindicta.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

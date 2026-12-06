@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1ce91db9265d8c1b452635ed3064ed171a1aff5bb0c1e070c457bf15a912b0f2",
         "37fb80fc043d7ff988ff67f3c0774328e692433189372753a3c5eba68d37c8ce"
       ],
       "text": "That's the one.",
@@ -18,6 +17,14 @@
       "text": "I see Warden!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1ce91db9265d8c1b452635ed3064ed171a1aff5bb0c1e070c457bf15a912b0f2"
+      ],
+      "text": "I see Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

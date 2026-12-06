@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c8765056189c6de6f63b24349e51c54248b651a5df327f258edc5e333f9b8bfd"
-      ],
-      "text": "Careful, boss.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "e13e6e3f4527e6495509d3747443ccf21251851c90087b46c353d2b6ac42306d"
       ],
       "text": "Careful, guys.",
@@ -25,6 +17,14 @@
       ],
       "text": "Careful, Geist!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "c8765056189c6de6f63b24349e51c54248b651a5df327f258edc5e333f9b8bfd"
+      ],
+      "text": "Careful, ghost!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

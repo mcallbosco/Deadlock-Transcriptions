@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ea72df0ea37b7b51023646aa32c4433484415284425f1dd278a611d6e5958dbc"
-      ],
-      "text": "I saw a word in it.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "5d4757bc19ab50d2c31ecd72598e72feddecf8648654bb48930aa3d1dd347d8b",
         "6c6ddb6685c5708843e160a77fa60ab5a6f2c75d085af67b38187485d1538b0b",
         "b9aa1a44412034b5365dbae4227fa09a9c136816c73c8bbd543d0a5c429a0d32",
@@ -20,6 +12,14 @@
       "text": "I saw Warden.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "ea72df0ea37b7b51023646aa32c4433484415284425f1dd278a611d6e5958dbc"
+      ],
+      "text": "I saw Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

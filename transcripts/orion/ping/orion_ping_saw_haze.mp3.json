@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1a8910efb544df260ec205ed2e6cd78775150add2d4de92fefe8197c701befb7",
         "41c458e9c556941d7ff1474dfd07060499fa0303813dde00362c75046e2be85b",
         "653b4e77abc21316f63c532102935e8ddb4220c094cf51d612dccdbb396fea82"
       ],
@@ -19,6 +18,14 @@
       "text": "I saw Haze!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1a8910efb544df260ec205ed2e6cd78775150add2d4de92fefe8197c701befb7"
+      ],
+      "text": "I saw Haze.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

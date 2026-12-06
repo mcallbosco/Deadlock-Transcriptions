@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "cb09db7bffc8ef147f05c7ff2efbe71535dee2a484f1904054b8e7b8720fb380"
-      ],
-      "text": "Careful, Austin!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "7970080b476f5c10a5c8e128da502f0959f26c0fde24ccede89071976bb0c257",
         "ee7f9c5c16ad8fb0f0a2f03901b3ff80d78efa20bdc406c1a9097f8885c1aa0b"
       ],
       "text": "Careful, Warden!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "cb09db7bffc8ef147f05c7ff2efbe71535dee2a484f1904054b8e7b8720fb380"
+      ],
+      "text": "Careful, Warden!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

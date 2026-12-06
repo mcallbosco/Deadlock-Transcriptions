@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "6ed5cdae1eec85619feac78ddef43b98f50a4b74886522140e6dea8e32fa4dd0",
         "90ce1d5ea00a93445f83c90a1a5bdf743c5081625df9ce2eeabe040775c96d14"
       ],
       "text": "I see him!",
@@ -19,6 +18,14 @@
       "text": "I see Shiv!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "6ed5cdae1eec85619feac78ddef43b98f50a4b74886522140e6dea8e32fa4dd0"
+      ],
+      "text": "I see Shiv.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

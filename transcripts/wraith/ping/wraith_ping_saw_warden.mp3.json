@@ -13,12 +13,19 @@
     },
     {
       "sha256": [
-        "316fd9d5ebf22017200e01ec25c9d90166cbf52e4452b46785417c9ee7bcdcb7",
         "b8f010738c6ea32bc889dbbcb38d7ff99dcbdf01895aad95d35fcee7e8faf88e"
       ],
       "text": "I saw one.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "316fd9d5ebf22017200e01ec25c9d90166cbf52e4452b46785417c9ee7bcdcb7"
+      ],
+      "text": "I saw Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

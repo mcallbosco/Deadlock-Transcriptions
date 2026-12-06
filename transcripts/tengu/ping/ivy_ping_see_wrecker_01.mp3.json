@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "2dad7c4eb477d6c83a88ad86fe35332ae8d21625c728540e1b14d7cd95c96948"
-      ],
-      "text": "I see everything.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "002097ff814720ebf82ad2ac2fc0680ca42c1a6979a50648bb71c816f1de6468",
         "38caada1309ffa4ae87c65a3dea72ee0dd523fad8afb645525d3f259ce7b7c9d"
       ],
       "text": "I see Wrecker.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "2dad7c4eb477d6c83a88ad86fe35332ae8d21625c728540e1b14d7cd95c96948"
+      ],
+      "text": "I see Wrecker.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
