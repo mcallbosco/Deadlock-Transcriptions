@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "658a27480ee0efffd7ad0b4fef4fa45fe4f5636433de1e10fb14de211a09c57f"
-      ],
-      "text": "Kill Friday.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "572d1bb00bae7a2b6af16603d5d786a65f6441d1381e1155bfaa46cbef6c3f34"
       ],
       "text": "Deal's ready.",
@@ -33,6 +25,14 @@
       ],
       "text": "Ready to heal!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "658a27480ee0efffd7ad0b4fef4fa45fe4f5636433de1e10fb14de211a09c57f"
+      ],
+      "text": "Heels ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

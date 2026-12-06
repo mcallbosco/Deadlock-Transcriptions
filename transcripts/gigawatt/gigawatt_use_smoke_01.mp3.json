@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "e2deb19d2ede70a8eddfb27488500a98ea694587eabb4b03c8a272028d636053"
-      ],
-      "text": "Drop his milk!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "6b58a1628b00937ffdcef58bfefd63947ee0840e8c237cfcabf080855b3922d0",
         "f8b5fa7e23887caad93433731a49a237e92fb24fd7afae824f6e3d27676157fb"
       ],
       "text": "Heavy smoke.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "e2deb19d2ede70a8eddfb27488500a98ea694587eabb4b03c8a272028d636053"
+      ],
+      "text": "Dropping smoke.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "166fd5d9d919b8b8db40e9f8fa2032a8ee5a2419efba17a589fa8e8ab469dbdd"
-      ],
-      "text": "OK.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "5366694773d14301c88a61b5b1e6307510cc9ad4de499a5157190ca92e39776d",
         "8bfcecd497c9c44fd44664733b0d1f92e6a26c02305c51f33dcc346bd62a2aaf"
       ],
@@ -28,6 +20,14 @@
       "tags": [
         "laughter"
       ]
+    },
+    {
+      "sha256": [
+        "166fd5d9d919b8b8db40e9f8fa2032a8ee5a2419efba17a589fa8e8ab469dbdd"
+      ],
+      "text": "Okay.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2051ad6f3bb77ca816884f5ec9bfda1948ccc230641acf3488a359c8f6084252",
         "bf1af3d8c1208edb95492bf04b7ebd1cbb56951636b81ae25a1d107bfcae9291",
         "d65924eb9249cf8937af82ca25085e9fd6a614c503a833516531265e3c91e948"
       ],
@@ -19,6 +18,14 @@
       "text": "Let's go, buddies!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2051ad6f3bb77ca816884f5ec9bfda1948ccc230641acf3488a359c8f6084252"
+      ],
+      "text": "Let's go, Maurice!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "8e02ee28115ea45e673055716b325f35c193484f8312106280807802de7afffd"
-      ],
-      "text": "Good night, everybody.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "233d52e97ce2f90b9b6243cdd3ba3536bc9ddcff15d31cfe98c91af69d669632",
         "895984f5622393d78f630ec85d5a8a7081e6566731a3f90788ed71ebea9a397f",
         "b50cd19afa578eb8e8a91ae202416a2d92e133f4d98a8bd2dafe56da618bdaf2"
       ],
       "text": "Didn't have to go down this way, Mirage…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "8e02ee28115ea45e673055716b325f35c193484f8312106280807802de7afffd"
+      ],
+      "text": "It didn't have to go down this way, Mirage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

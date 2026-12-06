@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7b28bbfdc2ee948bca554076d2d3bb100e49337661d182fa8cb2fd17c7f343f5"
-      ],
-      "text": "Crash on top of mid!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "744c976607f3b9f36f02b534417bc5c6f25b8c9441bd8da0e7ff5f11f3fff7ba",
         "e6ef4570f96a9c8fffcb7397211cb86844d0bab5f792db823672f642918c3b46"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Geist's on top of mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7b28bbfdc2ee948bca554076d2d3bb100e49337661d182fa8cb2fd17c7f343f5"
+      ],
+      "text": "Geist on top of Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

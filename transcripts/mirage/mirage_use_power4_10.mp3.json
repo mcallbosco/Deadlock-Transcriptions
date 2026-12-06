@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "4b968684098d28eec09f394a4c418a17723f055ae73917e7da8c452cb7ff5aad"
-      ],
-      "text": "I am self-fighting.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "7142b8edc28b7a6e3a5a22844f35b85258d02b9e95c50944aff1bcf8e3cdf1f8",
         "ffe3e72abaf6f1f1a7a05fb6347dd487db4535a53dc3de9328cc21bc458e8574"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "I must go.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "4b968684098d28eec09f394a4c418a17723f055ae73917e7da8c452cb7ff5aad"
+      ],
+      "text": "I won't stop fighting.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

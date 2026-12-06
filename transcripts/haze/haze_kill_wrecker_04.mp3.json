@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "fb85d5abb0818f4c1032d246abcf5f46e0c29c5c3c2d8f70f86657f5844c5255"
-      ],
-      "text": "You asked for this, Ripper.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "3745a33f4f42bac584cbd3fc55ee02e19804970c02a2728e01f9a3781bbf2500"
       ],
       "text": "You have pressed record.",
@@ -26,6 +18,14 @@
       "text": "You asked for this, Wrecker.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "fb85d5abb0818f4c1032d246abcf5f46e0c29c5c3c2d8f70f86657f5844c5255"
+      ],
+      "text": "You asked for this, Wrecker.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

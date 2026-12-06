@@ -12,12 +12,19 @@
     },
     {
       "sha256": [
-        "26f72911043595771263d3cd481ca57cb5a8e4fc1658a519b272e428379842c2",
         "a3284241c077346098a68b1d62709cd5fc16b81eee56e9f068087f0c4533647e"
       ],
       "text": "They're headed to Orange.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "26f72911043595771263d3cd481ca57cb5a8e4fc1658a519b272e428379842c2"
+      ],
+      "text": "Headed to Orange.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

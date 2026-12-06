@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "bf92a09ca22524c1648f3742ece91c30db863d221f5fb6b54992179ea5541dc4"
-      ],
-      "text": "I don't make this.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "7568b223a52ffb9cb4799f6a4e27d77ee2be6978894782c154b5d6196e41bd2e",
         "eb30f94f5ac2b486af71af87160977d5485f25537403487140c2b355b09f0f05"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Ready to go where I'm needed.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "bf92a09ca22524c1648f3742ece91c30db863d221f5fb6b54992179ea5541dc4"
+      ],
+      "text": "I will be fearless.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

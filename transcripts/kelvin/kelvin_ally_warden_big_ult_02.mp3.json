@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "41120d4d2f28dddf44c88a93876698efaedcb5731f3a63d1b4903c90fbf0d390"
-      ],
-      "text": "I see that was all of them.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2d3764fa42546371a328fa6206c3e127b5e1a555bf6611ca20cd6e412ed3382c"
       ],
       "text": "Murphy walked through all of them!",
@@ -24,6 +16,14 @@
       ],
       "text": "He's a one man army.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "41120d4d2f28dddf44c88a93876698efaedcb5731f3a63d1b4903c90fbf0d390"
+      ],
+      "text": "Murphy walked through all of them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

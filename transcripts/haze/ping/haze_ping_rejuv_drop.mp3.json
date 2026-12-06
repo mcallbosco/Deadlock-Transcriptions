@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "a2131027c1037b87b4e0ec68011f3b1f92758fc8a92ac245574c985b26131afe"
-      ],
-      "text": "Meat is dropping.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "4c7d67c847c3be86680808c9e7609ea60886e2675f30d43668423e1a0af3b916",
         "8dd8872991ea95b06f2ee811ca872c7b990c13dd32a09ad4b88ee02ed5e66071"
       ],
@@ -26,6 +18,14 @@
       ],
       "text": "Rejuv's dropping!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "a2131027c1037b87b4e0ec68011f3b1f92758fc8a92ac245574c985b26131afe"
+      ],
+      "text": "Rejuvs dropping.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

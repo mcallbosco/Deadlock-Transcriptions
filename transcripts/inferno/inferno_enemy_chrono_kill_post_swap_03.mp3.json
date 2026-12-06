@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "80b565023b15315c910207ab936edaa9aacbeb62bd22a2d55a3557196de63722"
-      ],
-      "text": "Cut the best you got, come on.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "c9529f6d715b75ba611bf9f21aa577d05299b312fc33b61950141272fdd7f484"
       ],
       "text": "Got the best you got, Paradox?",
@@ -25,6 +17,14 @@
       ],
       "text": "That the best you got, Paradox?",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "80b565023b15315c910207ab936edaa9aacbeb62bd22a2d55a3557196de63722"
+      ],
+      "text": "That the best you got, Crono?",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

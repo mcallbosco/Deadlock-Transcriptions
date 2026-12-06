@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "79f519d4a262123514e8a85e732d3af3ecd8f330634ac699057368ee1a028900"
-      ],
-      "text": "Across on top of mid.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "553f96812dd31e56614b61b17323100ab58f828b8aa7202e25b21c40b91f17c4",
         "79dcbc8c9af4125916c5c34d3ff2e6c6ae495c252a900db57a5d897598cff622"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Mirage's on top of mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "79f519d4a262123514e8a85e732d3af3ecd8f330634ac699057368ee1a028900"
+      ],
+      "text": "Mirage is on top of Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

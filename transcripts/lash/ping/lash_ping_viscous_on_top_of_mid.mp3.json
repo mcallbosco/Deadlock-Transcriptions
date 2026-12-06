@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "8bb726205081d481a846510c35ae0f808bf67151f7be251947ada1f75321216c"
-      ],
-      "text": "This goes on top of mid.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "43daa4aa34dea51ff4cb9fc89c20c9df072807102c47e0de40b65dd72961a924",
         "c36b523348edc08d0fdffbb7d13bf95aa7bdb890d57685abad056cf5844c614b"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Viscous's on top of mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "8bb726205081d481a846510c35ae0f808bf67151f7be251947ada1f75321216c"
+      ],
+      "text": "Viscous on top of Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0b4d75179e912a1d702a8b4c781a2e55b885f95abd4a93dd5daee2eba69dd7c2"
-      ],
-      "text": "Tell it to purple.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "4c66726a0625543ed850ad7630157c00ea7c26525b6a16c3faf3cfb445eea739",
         "69100886538a4ddef1bf3b59488bed206536a09b7895e83da04d8611b2a4cbf7"
       ],
@@ -26,6 +18,14 @@
       "text": "Head to purple.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0b4d75179e912a1d702a8b4c781a2e55b885f95abd4a93dd5daee2eba69dd7c2"
+      ],
+      "text": "Headed to purple.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

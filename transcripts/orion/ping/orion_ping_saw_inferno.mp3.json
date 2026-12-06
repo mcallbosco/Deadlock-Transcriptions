@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "3258412300da8f47bb3ca3879b097c43f834ea8088455f814364039753faeff4"
-      ],
-      "text": "Press on, Infernus!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "1de6363166ade0369adb8028d3c387f3d3deec4f576cf42180d4bc3cfadfc376",
         "431ce5d671b8223dce01737d9962570fd43322365ae1983a1a686b2ab633a415",
         "667805239c28a76f8e187a2370dcc6ce454043353ce05b46b0ca7d82d8a0e2d1"
@@ -19,6 +11,14 @@
       "text": "I saw Infernus!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "3258412300da8f47bb3ca3879b097c43f834ea8088455f814364039753faeff4"
+      ],
+      "text": "I saw Infernus.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "a8ced073c6ca226974f834df832a986162094627bbb1e69ac8d851b7fe86f017"
-      ],
-      "text": "I set my back to you.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "0849fdd66cd60f5e144be65be2ef94b2f7ea0e8964c36f37a733d663650142b3",
         "2bc388aae46b6cf5a175f1eae2779413777374014deb4c3d5801396227e52c09",
         "3c70bc3d9037d378eaa56f9b2d5f5eec1fb63c3b996201358408d94bd1b57267"
       ],
       "text": "Thanks for having my back, Ivy.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "a8ced073c6ca226974f834df832a986162094627bbb1e69ac8d851b7fe86f017"
+      ],
+      "text": "Thanks for having my back, Deku.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

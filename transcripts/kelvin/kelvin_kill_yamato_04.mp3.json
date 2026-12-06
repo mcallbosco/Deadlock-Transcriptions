@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "677c0eded73f2a04c8eab8b86ef3b83a1002a6e82648727064a20f81bc7a36f1"
-      ],
-      "text": "This is a good movie.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "1feff46e123c3d16f0fd8c310d1fe24d44d5f7b7a54308314802fa6b5be97638"
       ],
       "text": "This can't be the life you want for your family, Abaddon.",
@@ -24,6 +16,14 @@
       ],
       "text": "Yamato is a menace.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "677c0eded73f2a04c8eab8b86ef3b83a1002a6e82648727064a20f81bc7a36f1"
+      ],
+      "text": "This can't be the life you want for your family, Yamato.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

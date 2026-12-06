@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2c27aea306de0dacb6729682d15dec284875705ff4cbbc6ed68c43b254b927a5"
-      ],
-      "text": "Race on the bridge.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "329abab2198cbe13e1d044ed9cb3d5b9eaf94fc7b21b3c92251a80dde05f84db",
         "8e0ba11703abbd4606994e22ae346a2be7e13ebfd576fb5f19e72711c944b898",
         "999758ee563629b6d86f36b8baa8f3a0f17a9de13c4877287b05d42540501247",
@@ -19,6 +11,14 @@
       ],
       "text": "Wraith's on the bridge!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2c27aea306de0dacb6729682d15dec284875705ff4cbbc6ed68c43b254b927a5"
+      ],
+      "text": "Wraiths on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2921e0cfc2b440e9942d8925c6847ab764a609ed4258e482ab119c466711e54a",
         "4ad83fbf6ef93944198a74a544cd8ed3c9129c2f7067f78217edf80c77d6c078"
       ],
       "text": "Guys, he's over there!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2921e0cfc2b440e9942d8925c6847ab764a609ed4258e482ab119c466711e54a"
+      ],
+      "text": "Geist, he's over there.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

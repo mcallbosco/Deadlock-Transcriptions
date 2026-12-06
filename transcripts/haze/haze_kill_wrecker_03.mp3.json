@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "37f5aabb8566b8eb3179a16af4814ff3888bae78c26ab722746574be1fb0ba3c",
         "f4dd99b1318535249862141c42fcf1b8248d5fdecbaf3322a683993a185f4bb2"
       ],
       "text": "You force my hand, Wrecker.",
@@ -19,6 +18,14 @@
       "text": "You forced my hand, Wrecker.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "37f5aabb8566b8eb3179a16af4814ff3888bae78c26ab722746574be1fb0ba3c"
+      ],
+      "text": "You forced my hand, Wrecker.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

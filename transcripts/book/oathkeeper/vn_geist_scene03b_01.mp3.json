@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "035402533b69a5e801584aaf1aae71087659cd3aeb13dde16184ffa39cbcd230",
         "4c7d82ec80c1586883a82928719b888c944a24cd5fc33e5c8056c2c7cf92283b"
       ],
       "text": "Hello, phone.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "035402533b69a5e801584aaf1aae71087659cd3aeb13dde16184ffa39cbcd230"
+      ],
+      "text": "Hello, Fern.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

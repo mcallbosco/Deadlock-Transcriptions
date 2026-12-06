@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "b36b24d5feb24223669682d01c83d960b08851a1e71e4c9dc2a9c82077b92a46",
         "e6786861937e5054b733e6ac93aeb6779b4ef3415d68220ed70fa1118f900bb2"
       ],
       "text": "Do what was missing.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "b36b24d5feb24223669682d01c83d960b08851a1e71e4c9dc2a9c82077b92a46"
+      ],
+      "text": "duo is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

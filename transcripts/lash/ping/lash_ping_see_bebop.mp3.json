@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "65fd832c207015c2a2f9c4334e873d4852cfe9fac342a374059fb628238f08f2"
-      ],
-      "text": "Let's see Bebop.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2c18f643bcf7d8e6167ba9c13ccf6b9ff5747f11966aadb3a30e331ed2a3822a"
       ],
       "text": "I see Bebop!",
@@ -26,6 +18,14 @@
       "text": "See Bebop.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "65fd832c207015c2a2f9c4334e873d4852cfe9fac342a374059fb628238f08f2"
+      ],
+      "text": "I see Bebop.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "1784444613af2ca23ebe5267ea71a9f65474112453b85f777884f14ea9351213",
         "7c60117407cdb176c96926facf98ff58074861e7e67691031003b2a4d40e827a"
       ],
       "text": "Teleport ready.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1784444613af2ca23ebe5267ea71a9f65474112453b85f777884f14ea9351213"
+      ],
+      "text": "Teleports ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

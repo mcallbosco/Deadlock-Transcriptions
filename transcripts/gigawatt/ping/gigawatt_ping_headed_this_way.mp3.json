@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c88dc005fd1ef0615ef0aee82dc738810cb428615f3ecbb8da44d1e9d044527f"
-      ],
-      "text": "Hello, this is",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "178e9cbc0d276769babdb760dad1da5913038049637c6b79b7c1cdf512382add",
         "181f33de750292040436bbb88bcd991f8f1feb7f465e69106ce43e165c635377"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Headed this way",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "c88dc005fd1ef0615ef0aee82dc738810cb428615f3ecbb8da44d1e9d044527f"
+      ],
+      "text": "Head this way.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0ccefa77651105514203fce8f948412a9aa9e1bfb282efbde59bdc2086b5ac6c",
         "791f7659784d6aff81ef38985fdc8383a985799ee099d5ab80ec46574fcabb48"
       ],
       "text": "This car is the one I screwed up.",
@@ -17,6 +16,14 @@
       ],
       "text": "Takes a lot more than that, friend.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0ccefa77651105514203fce8f948412a9aa9e1bfb282efbde59bdc2086b5ac6c"
+      ],
+      "text": "There's gotta be someone else I can stab.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

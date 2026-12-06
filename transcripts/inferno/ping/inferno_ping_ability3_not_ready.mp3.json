@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ff83242f5ff398a68c34a096cb48f1f3e15b27dd9f9a28f2df658805277340e2"
-      ],
-      "text": "I'm aware of the cool.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8511258fe1c6a80a82e2a2f9332ee196a249a90158fa326a1876819b53e2bc54",
         "ca505d4e89ab5d6c2b9d0d6ed265b8ce7804c6a37b84bb5cfe394491976d6dc6"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Don't know why Afterburn's on cooldown.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "ff83242f5ff398a68c34a096cb48f1f3e15b27dd9f9a28f2df658805277340e2"
+      ],
+      "text": "I don't know why afterburn's on cooldown.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

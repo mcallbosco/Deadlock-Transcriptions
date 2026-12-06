@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c23f1a3b188c672fb5c74ac5df8f6de10cd34c4654364354f8e02e64d82331ad"
-      ],
-      "text": "Get with the program, Morning. If you wanna win, we should be working together.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "c564a92bc9e35045dcce6b08bddfee6e3dbfcd98ae492f74280c8fdadce09ab2",
         "fd8b084291feba9677654d359b8658c54546edb756b502597e8c68bb1659bc71"
       ],
@@ -28,6 +20,14 @@
       "tags": [
         "insults"
       ]
+    },
+    {
+      "sha256": [
+        "c23f1a3b188c672fb5c74ac5df8f6de10cd34c4654364354f8e02e64d82331ad"
+      ],
+      "text": "Get with the program, Warden. If you want to win, we should be working together.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

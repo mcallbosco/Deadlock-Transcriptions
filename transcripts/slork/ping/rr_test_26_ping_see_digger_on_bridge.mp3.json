@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "2a607a48963a5d509fd2e2152534a9bd973dc0f063c58459985ddf9de0e2b983",
         "b26771cebd98c21e195968865a3c6f1efe5487edcf431a37cc89dd035f67fc77"
       ],
       "text": "Tiggers on the bridge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2a607a48963a5d509fd2e2152534a9bd973dc0f063c58459985ddf9de0e2b983"
+      ],
+      "text": "Diggers on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

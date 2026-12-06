@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "92440371aa63fb12b6fdc041f479c327748b04ebec2c9dd80ff404918a91f51e"
-      ],
-      "text": "IMPUSTER!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "3000496f240ee606cf70d63e28c8a2c2eb1926420d14a5bb1956ceb8fc574ae0",
         "884e40202354430abd8b640c8603c92565a4c0c8647acb651442312fe65523e2"
       ],
@@ -21,6 +13,14 @@
       "tags": [
         "insults"
       ]
+    },
+    {
+      "sha256": [
+        "92440371aa63fb12b6fdc041f479c327748b04ebec2c9dd80ff404918a91f51e"
+      ],
+      "text": "Imposter!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

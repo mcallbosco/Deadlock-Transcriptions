@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "de5610f7eab1e39086aed27949daf7601b686f879d215232f359e6baa534726d"
-      ],
-      "text": "Brian's looking for us.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "b397a588fe7f3e6eaa3135727a544ff8fc082f38eb3adfc10240a2a9c43b79f2"
       ],
       "text": "All right, it's looking good.",
@@ -29,6 +21,14 @@
       "tags": [
         "nicknames"
       ]
+    },
+    {
+      "sha256": [
+        "de5610f7eab1e39086aed27949daf7601b686f879d215232f359e6baa534726d"
+      ],
+      "text": "Orion's looking for us.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

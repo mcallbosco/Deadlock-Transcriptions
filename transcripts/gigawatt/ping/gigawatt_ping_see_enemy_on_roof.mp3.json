@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "545430ebba511b148537ae4ea09fafb7031b2920ac9417a9d80ceed36674fd3a",
         "5d216429095a4d2fb2c086f18048bcf9568b2ed83b00d5eed4bb3d6373d4439f"
       ],
       "text": "Enemy on the roof!",
@@ -19,6 +18,14 @@
       "text": "Enemies on the roof!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "545430ebba511b148537ae4ea09fafb7031b2920ac9417a9d80ceed36674fd3a"
+      ],
+      "text": "Enemies on the roof!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

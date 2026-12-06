@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "537d8145e8ab41a17862d9077b336a6cf43e6d4a3e9b7623bda0111f20d2661d",
         "e2fb81c20e69a90d6a1434f8bacee5783cb5ddb43b955437ff226431f187da50",
         "feb0bab69ba06d285e61b31c51fccb510ebd7dbd5392f003d52aac951ba0b49f"
       ],
@@ -21,6 +20,14 @@
       "tags": [
         "laughter"
       ]
+    },
+    {
+      "sha256": [
+        "537d8145e8ab41a17862d9077b336a6cf43e6d4a3e9b7623bda0111f20d2661d"
+      ],
+      "text": "Woo!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -5,7 +5,6 @@
     {
       "sha256": [
         "3d157a0a603204504f5cc14260e58f3007b3cd9b4d2c5c84f9afc83a25d76ba2",
-        "4d44f7319d710702a92448d683d0729770eecf338675f5bff48aa37c2aca6b5e",
         "f75c695537f13439517919f2840386d171dadac8ed25f471ddcdbbbab9de0a9c"
       ],
       "text": "guys on the roof.",
@@ -18,6 +17,14 @@
       ],
       "text": "Geist's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "4d44f7319d710702a92448d683d0729770eecf338675f5bff48aa37c2aca6b5e"
+      ],
+      "text": "Geists on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

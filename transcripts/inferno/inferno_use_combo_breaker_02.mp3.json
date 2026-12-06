@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "15df2ded0ffb8359f413d70a3c892dbfb846c03b6ab6210deb97bf3f43522074"
-      ],
-      "text": "Hey, come meet me.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "15a4f736f7cb1863c03ffc04202cbb935c6838e14b6dda9b56753a36b1e88dea",
         "1ae4ff2c28777bc684f20f679f1febb5470ab642ce0ec4e6fb329f5b5d34190c"
       ],
       "text": "That ain't gonna work on me.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "15df2ded0ffb8359f413d70a3c892dbfb846c03b6ab6210deb97bf3f43522074"
+      ],
+      "text": "It ain't gonna work on me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

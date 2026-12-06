@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "49576a489b972a56a8cfb9b43ededc3d586a9343411bb272af9df0545eac4212"
-      ],
-      "text": "Stop the flow.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "07befc0e032472d1278688c53b3ec687041c597f45fe2ccebba9cd7998a426e0",
         "389c7b793075e35d2a635f464ed0235ce62fdf5e44a7359deaac64faa2125b91"
       ],
@@ -28,6 +20,14 @@
       ],
       "text": "I need to get out of here…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "49576a489b972a56a8cfb9b43ededc3d586a9343411bb272af9df0545eac4212"
+      ],
+      "text": "I won't stop until they're dead.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

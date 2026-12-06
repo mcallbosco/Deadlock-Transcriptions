@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "8d68e550aaa5902424ab491337bbd74d33463b13bea442c2b062ad257b405ead"
-      ],
-      "text": "That's what's got me!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "e6f036fa55c8f1a7a20fa3c962739eb3f05b46f2a26c6d41e6e55392ad1a6fa6"
       ],
       "text": "Tali's got me!",
@@ -25,6 +17,14 @@
       ],
       "text": "Holliday's got me!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "8d68e550aaa5902424ab491337bbd74d33463b13bea442c2b062ad257b405ead"
+      ],
+      "text": "Astros got me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

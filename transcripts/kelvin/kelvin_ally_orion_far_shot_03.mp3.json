@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "eae9d51a62e2cae0d083034bc3819ab36d7b7c4ae8b187739e5ccd9a19000cc2"
-      ],
-      "text": "All right, I have no idea how to handle that bit.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "9d28618b361de2347f6af71befd1102eb08be440087da8e0ab26b7aa7c374d3f"
       ],
       "text": "Orion, I have no idea how you landed it.",
@@ -27,6 +19,14 @@
       ],
       "text": "Well done, Grey Talon.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "eae9d51a62e2cae0d083034bc3819ab36d7b7c4ae8b187739e5ccd9a19000cc2"
+      ],
+      "text": "Orion, I have no idea how you landed that.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

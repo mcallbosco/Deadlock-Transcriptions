@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "5b0ca3654dc1221dac553d00da09548a391a67a5e0c51cb63994ee6ecd2413bb",
         "aef4c09d499b016e2fd146560a6903bb4129d31c0c37190e668634d9c25531d0"
       ],
       "text": "This is fused.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "5b0ca3654dc1221dac553d00da09548a391a67a5e0c51cb63994ee6ecd2413bb"
+      ],
+      "text": "Set his field!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "d0cb5cf75183a88c191d6e7b88ab5dd6400e9b7607bfdeefdb20919cbdc8f559"
-      ],
-      "text": "To conquer the food!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "6efd3a09d6975033014c7792235e9c2c8caed9956b5391b97e9e119e14efe8db"
       ],
       "text": "He's going to explode!",
@@ -24,6 +16,14 @@
       ],
       "text": "Back away from Yamato!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "d0cb5cf75183a88c191d6e7b88ab5dd6400e9b7607bfdeefdb20919cbdc8f559"
+      ],
+      "text": "She's going to explode!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

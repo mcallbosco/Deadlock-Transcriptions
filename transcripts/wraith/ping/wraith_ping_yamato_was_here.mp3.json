@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "26dfd6f4e68e275915d899264e66fa14a46640d8f799f843ca217ad3ab001624",
         "56945647b1545ea0a8784c321b73cab69c05177a53b1bf3be1f3fa6e428af53f",
         "cb7b7a5ea76b9d7d993b74d2e84198d91bc9599e01fc92ba0987b8d08180a80f"
       ],
@@ -19,6 +18,14 @@
       "text": "Yamato was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "26dfd6f4e68e275915d899264e66fa14a46640d8f799f843ca217ad3ab001624"
+      ],
+      "text": "Yamato was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

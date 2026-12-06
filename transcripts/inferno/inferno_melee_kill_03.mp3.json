@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "b14053541729cce273647f94345cc1de04f3c481955364f8e348603b519278b7"
-      ],
-      "text": "Go get her.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8c3255fcdf01c801fd5ec1cf7b6896367db5d015125549625c946c9344698443",
         "ddc0eb475ce6b109a37a3b45cde51ec8d8260983542b27288a1917c41d4995f0"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "You're done.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "b14053541729cce273647f94345cc1de04f3c481955364f8e348603b519278b7"
+      ],
+      "text": "Oh, you're done.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

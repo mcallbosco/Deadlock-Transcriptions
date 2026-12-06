@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "c64231c1e376515e00a3514c4c12b80b1d7952f037eff5cb717478375fdfbad2"
-      ],
-      "text": "We shouldn't leave Ederon sitting there.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8d9a9f77f6d24a7bda4fa683770f70f2732c802173584bb778183d25c75ba689",
         "94abe049566555871b4da8af4e6ebcf2c2b0321e9f3a0a3fe2f7cb13d4fff953"
       ],
       "text": "We shouldn't leave that urn sitting there.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "c64231c1e376515e00a3514c4c12b80b1d7952f037eff5cb717478375fdfbad2"
+      ],
+      "text": "We shouldn't leave that urn sitting there.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

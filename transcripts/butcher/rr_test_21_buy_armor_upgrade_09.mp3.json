@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "959c6d0799aea7b6d910f0353070fd3a84222df11fbc1e6e83be487583be5e83",
         "ad948754d4ffdf4fa54494e8fc074f5a1266bee3faff246fbc83abdf406254ad"
       ],
       "text": "I'll wear 'em out.",
@@ -18,6 +17,14 @@
       "text": "I'll wear him out.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "959c6d0799aea7b6d910f0353070fd3a84222df11fbc1e6e83be487583be5e83"
+      ],
+      "text": "I'll wear 'em out.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

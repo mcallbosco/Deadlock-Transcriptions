@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "83bccfd3ed29da10906e1a6ea73cc551ba7a97546cd19f31c31e7b1aed00b490",
         "e807cdd02bc221f07a9a75bd72d43fb1d1efe10c6f998c98641acf80d23c6363"
       ],
       "text": "Dispatch the neighbor.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "83bccfd3ed29da10906e1a6ea73cc551ba7a97546cd19f31c31e7b1aed00b490"
+      ],
+      "text": "Dispatch the Mava.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

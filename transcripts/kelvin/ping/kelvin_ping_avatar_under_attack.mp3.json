@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7a9c49b04e05833ff816221c75c10d4f24fd08a47038cb9ec7b146ca20363f49"
-      ],
-      "text": "I'm taking out of the time!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "561875710e42e66cb9933e6b17c71c65930282022ea528161fa7cb7a95322cb9"
       ],
       "text": "They're taking our avatar!",
@@ -24,6 +16,14 @@
       ],
       "text": "They're taking our Patron!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7a9c49b04e05833ff816221c75c10d4f24fd08a47038cb9ec7b146ca20363f49"
+      ],
+      "text": "They're taking our avatar!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

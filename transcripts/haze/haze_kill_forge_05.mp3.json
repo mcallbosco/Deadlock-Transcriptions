@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "19595e26fb28c84719831e49bdcf634edbfa67250c897664c62be2909ac1975a"
-      ],
-      "text": "You picked a side for it. That was your first and last mistake.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "42ea6b550ccea6fc3e03afbe2148e3008a572c7ab6b0db8b2c3adfb048937d62",
         "5b7e4c7dba2d5710930cb352f446250d3e875e5113a1c1bed86a6e633e8ea372",
         "6f7db2ccc9f4745a12f1f447fab6c1ad3179a8aa56302694cbaea395a3445a62",
@@ -20,6 +12,14 @@
       ],
       "text": "Today you reap what you sowed, McGinnis.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "19595e26fb28c84719831e49bdcf634edbfa67250c897664c62be2909ac1975a"
+      ],
+      "text": "You picked a side, Forge. That was your first and last mistake.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

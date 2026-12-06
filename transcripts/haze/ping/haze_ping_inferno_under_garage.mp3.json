@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ea8d6d4fa78e3e731c52cff4f546fd3d77434d241cb4f09e3a8706014bad2ae5"
-      ],
-      "text": "Access is through the garage.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2553756df743c869d165e26295daa05aa1f349d1d2f0f15ecc99425ae8de0bee",
         "2d7215b4fa0e93f5b9ef7c069219aa622887ad002bdea2c482f9e1750ed4cd37",
         "a57b9f8fb8ba0083144472cabb711fd31a488f629abc692034f3547cade7b434",
@@ -19,6 +11,14 @@
       ],
       "text": "Infernus's under the garage!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "ea8d6d4fa78e3e731c52cff4f546fd3d77434d241cb4f09e3a8706014bad2ae5"
+      ],
+      "text": "And furnaces under the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
