@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ab6c2ce35ec3375e6c25671afc1f6c780301c8368335a4fa15ad5a24f950bce3",
         "d292c8875006f60a0e83a0033a0474bf406ac93a4a6d7db9cb24769bf1245466"
       ],
       "text": "Hello, love.",
@@ -17,6 +16,14 @@
       ],
       "text": "There's a lot of 'em…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "ab6c2ce35ec3375e6c25671afc1f6c780301c8368335a4fa15ad5a24f950bce3"
+      ],
+      "text": "There's a lot of them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

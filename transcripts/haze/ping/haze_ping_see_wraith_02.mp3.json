@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "46d6c63b59d0202d3f822c602ea0184866a499aa1934da0ee52b8d556a7cc71b"
-      ],
-      "text": "Grace is approaching.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "4ed178887cb1acda06b9e104ebc6257b169ddab5bff76bde0695ea76fc8ef711"
       ],
       "text": "We are is about.",
@@ -33,6 +25,14 @@
       ],
       "text": "There's the gambler",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "46d6c63b59d0202d3f822c602ea0184866a499aa1934da0ee52b8d556a7cc71b"
+      ],
+      "text": "Wraith is about.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

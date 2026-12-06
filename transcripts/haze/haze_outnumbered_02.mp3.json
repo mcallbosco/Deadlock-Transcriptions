@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "fb7334e8ce258fec54bb0e9f999da2555a1eb348ade271c7a9c0e34d52e17686"
-      ],
-      "text": "Ah, there's lots of",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "03199e47c0533628b0a7c99fc7b7f238112b7a2b782b87f508c45655d936db2d"
       ],
       "text": "Now, let's move.",
@@ -33,6 +25,14 @@
       ],
       "text": "Hmmm, there's a lot of them.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "fb7334e8ce258fec54bb0e9f999da2555a1eb348ade271c7a9c0e34d52e17686"
+      ],
+      "text": "Ah, there's a lot of them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

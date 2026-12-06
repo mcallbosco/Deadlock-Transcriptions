@@ -4,13 +4,23 @@
   "revisions": [
     {
       "sha256": [
-        "a0e6ad81dd5c99c5c639035ced785dc82a9d6f0edce361f3cec22750a69fb66a",
         "ce4a82cd22e5b6459febe31582e758defa8029356fb01210af7e13de64f097ee",
         "f38a94ddda26105ff60360bf2d16bf93fb8cd9bd91b0eb8fc107eb014335f2cb"
       ],
       "text": "I wonder what the Arroyos are up to.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "arroyo-family"
+      ]
+    },
+    {
+      "sha256": [
+        "a0e6ad81dd5c99c5c639035ced785dc82a9d6f0edce361f3cec22750a69fb66a"
+      ],
+      "text": "Wonder what the Arroyos are up to.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "arroyo-family"
       ]

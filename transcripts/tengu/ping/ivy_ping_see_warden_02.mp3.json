@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "edbbf3a02d5de5798ad02fc166b5a24742d12e87e523728fe56fcd49ca105d5c"
-      ],
-      "text": "Look out, Marlin!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8c648195d1c885a477aa7626e84c85deef37f4033cec2a11dea4f637a627102a",
         "cef1b8076dc8d44f4247c5739137bb52c4e946baff33303b042fa042f002afb5"
       ],
       "text": "Look out for Warden!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "edbbf3a02d5de5798ad02fc166b5a24742d12e87e523728fe56fcd49ca105d5c"
+      ],
+      "text": "Look out for Warden!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

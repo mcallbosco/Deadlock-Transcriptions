@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "56ff6c9d6052a31ad2557304f6122d1c48447c92cba6a52eff19afd647196c39",
         "7210d8257d3a15ce864f749e24d81d8167237ea997372f2591d404a774868b6c"
       ],
       "text": "Stop Murphy!",
@@ -18,6 +17,14 @@
       "text": "Stop the Murphy!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "56ff6c9d6052a31ad2557304f6122d1c48447c92cba6a52eff19afd647196c39"
+      ],
+      "text": "Stopped Murphy.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

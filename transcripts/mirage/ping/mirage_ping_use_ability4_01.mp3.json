@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "bc549ca84e94179d6904f01ea9d5516c91c1507fef9eb211165d5228a441d28b"
-      ],
-      "text": "Good night.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "041d1c37ddf92f49b469b89f4fa786b70bb0433cc4f3fcb9461b6f15c3941d05",
         "52f79bf3c831d76c7527927b8191df450182726ca0539d23b58f15945a5f2094"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Ready to Travel.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "bc549ca84e94179d6904f01ea9d5516c91c1507fef9eb211165d5228a441d28b"
+      ],
+      "text": "Whirling dervish is ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

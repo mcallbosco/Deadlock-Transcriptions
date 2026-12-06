@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "b76740ec1ae7c22807ddd8fbb2184277fe7adcc6eee205960fea8096aebe5a1d",
         "caa40730a160fa0b3cdb1ee4162258ab6f809977a71e61179c03c02bd65dfd2a"
       ],
       "text": "Contextual.",
@@ -17,6 +16,14 @@
       ],
       "text": "don't think so",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "b76740ec1ae7c22807ddd8fbb2184277fe7adcc6eee205960fea8096aebe5a1d"
+      ],
+      "text": "Don't think so.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

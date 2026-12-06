@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "3782b2a0853d1c6c4917f98ad7e5878e8e709efd353340fe8e061924f06b7559",
         "6af4df39ce55d4eae61335b38345da5391b3e97c87dc74d47d6cdfd907fb54f4",
         "7f6f50658226abe137070b5981eb785212da56ebcfe324202933b466478b75ad"
       ],
       "text": "Yamato's on the roof!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "3782b2a0853d1c6c4917f98ad7e5878e8e709efd353340fe8e061924f06b7559"
+      ],
+      "text": "Your model's on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2ac48397778f082e86058916d6af311f16cd64be2df52f914c63d49ad8280459"
-      ],
-      "text": "Great job, Marine.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "a441695f0e69e29cc9f4543065569eb68562d045c6612bd01d7f95b896c4367c"
       ],
       "text": "Great job, Murphy.",
@@ -26,6 +18,14 @@
       ],
       "text": "All that training paid off, Warden.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2ac48397778f082e86058916d6af311f16cd64be2df52f914c63d49ad8280459"
+      ],
+      "text": "Great job, Murphy.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

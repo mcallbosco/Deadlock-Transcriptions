@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "08298e1e4be60b783fffb09970c47d5ec480c71bd38ac0cf4fd8cf23c0222dd8"
-      ],
-      "text": "Good morning.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "1d9f9f8385f6873fe1a5d9a10261ffe4649db9c8d19802c9dc6fda0cc5b134bf",
         "f812d3e05f8c0c9f88c38ca0b40085661a4c6019075a06528f0fb0e12bf0a574"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Delightful..",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "08298e1e4be60b783fffb09970c47d5ec480c71bd38ac0cf4fd8cf23c0222dd8"
+      ],
+      "text": "Delightful.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

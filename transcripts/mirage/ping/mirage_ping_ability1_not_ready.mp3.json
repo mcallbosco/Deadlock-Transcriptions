@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0f96c4479b91f50bc3a16bb3d24b0c3d8ec9d3e2b4e63a85a6e239032a8a1ddc"
-      ],
-      "text": "Skies up, sun goes down.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "61585b58515f6ada1704686294c8fd2e3801c02daeb4f114b761dc3bdf34e756",
         "f7e5b923e9003c774e6898778ea31e9221c32f2ffef186b85404d69c2a488276"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Scarab's on cooldown.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0f96c4479b91f50bc3a16bb3d24b0c3d8ec9d3e2b4e63a85a6e239032a8a1ddc"
+      ],
+      "text": "Scouring Sands is on cooldown.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

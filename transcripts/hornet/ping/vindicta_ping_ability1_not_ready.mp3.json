@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "e49b1d889596e1cb83720cfac78109be1ae3cd1f03d409925391aa11ee240b4d"
-      ],
-      "text": "Spinning down.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "b99fb6eb47899d534339e1dc3a0cda0598a8ab8c557dea8e715319d7ceb525a7",
         "bad3fc4a24e86a45a9160e65f4f1353525fb44639d46c3926f6b984bd5f04640",
         "e8321ada297fcf38706d9383ba62524b2af1ee759c5ef98cc2169157f2e2f06c"
       ],
       "text": "Stake's on cooldown.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "e49b1d889596e1cb83720cfac78109be1ae3cd1f03d409925391aa11ee240b4d"
+      ],
+      "text": "Stakes on cooldown.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

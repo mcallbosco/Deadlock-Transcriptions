@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "4fa2ea7c6bb3cee6d2d51b676779dbed717bd1c0cfe41259fb6c87e7dd1a06cc"
-      ],
-      "text": "This creature is",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "73aaef07ff4a7b3fcb523f81a00f0c5f04baa44b34dfc5531bfa29f2db1bdec1"
       ],
       "text": "This race is over.",
@@ -25,6 +17,14 @@
       ],
       "text": "Their streak's over…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "4fa2ea7c6bb3cee6d2d51b676779dbed717bd1c0cfe41259fb6c87e7dd1a06cc"
+      ],
+      "text": "District's over.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

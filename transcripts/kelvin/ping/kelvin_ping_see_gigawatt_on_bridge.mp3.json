@@ -4,18 +4,18 @@
   "revisions": [
     {
       "sha256": [
-        "eda1da6b84ca8478f9dd2713e9cc68cff8d6d714c205fe6f1b3b0875ee416ee4"
-      ],
-      "text": "I don't know the bridge.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "ce78fda311e65455a756609eae7e68c0a6f284ad86d2d8bc8355dbdc4553e1a6"
       ],
       "text": "Seven's on the bridge!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "eda1da6b84ca8478f9dd2713e9cc68cff8d6d714c205fe6f1b3b0875ee416ee4"
+      ],
+      "text": "Seven's on the bridge!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

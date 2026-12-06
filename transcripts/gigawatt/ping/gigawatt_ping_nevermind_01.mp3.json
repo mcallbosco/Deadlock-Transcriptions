@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "5ba126b11b5065d3bdcfbd2a11c82484f030c070265fe0aa6c6d5793f5e35529"
-      ],
-      "text": "Deadlock.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "1386a530ee27c540bded9049390b7e830d2c349592a2a0261f5d724440b1f5ba",
         "69db6d4e2c5bee4e2d0fd10ea8bf5e46a79f0834880b34d330375c056e64ee26",
         "6b9a635707e46bc1e490a3fad38eb86b709a5670002fefecf548e1c9ad88109d",
@@ -19,6 +11,14 @@
       ],
       "text": "Never mind.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "5ba126b11b5065d3bdcfbd2a11c82484f030c070265fe0aa6c6d5793f5e35529"
+      ],
+      "text": "Never mind.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

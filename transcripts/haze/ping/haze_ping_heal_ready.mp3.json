@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "9f389954f14a71d99a037c06a85b9405c643ebe7539a812f39728000b026f5a5",
         "b11130d4fb2d695052565c2dd379ab4c232effde750e9f79f9ce40b4a48ce4bb"
       ],
       "text": "Heal's ready.",
@@ -27,6 +26,14 @@
       ],
       "text": "Ready to heal!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "9f389954f14a71d99a037c06a85b9405c643ebe7539a812f39728000b026f5a5"
+      ],
+      "text": "Heels ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

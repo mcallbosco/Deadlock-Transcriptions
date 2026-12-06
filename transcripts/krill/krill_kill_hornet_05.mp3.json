@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "5ec0df972091fbc61507b24b6ab5c8db410eb9e9f04f205092837a6d857ed97d",
         "ba5f2a9e21d1886ad118880d1757927e212eaae7788c3da02d13815d582ad3da",
         "d55cf96843c0b061e5da8bb3c96edea9c46452369ed8eb7444da76ebed90280c"
       ],
@@ -20,6 +19,14 @@
       ],
       "text": "Should have flown away when you had the chance, Vindicta…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "5ec0df972091fbc61507b24b6ab5c8db410eb9e9f04f205092837a6d857ed97d"
+      ],
+      "text": "Their sniper's down.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

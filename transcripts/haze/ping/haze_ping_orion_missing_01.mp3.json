@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "269681ecbea8b5aef1f3550c2dbb125da8ddec25d27d05635d8b1acd17aa1aea"
-      ],
-      "text": "Brian's missing.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "0d2e2560c41235627c93625fb6dcaa4a603295935093f1696eff59f5af82c70d",
         "8d7bc6d78e86c5bd59495cf285cd2273fe48890fa5d1aa42c35e40780966140d",
         "bcdad2e557eb0fa0ce216495c97042568c9be462eefde09d0f960a531eb2656a",
@@ -20,6 +12,14 @@
       ],
       "text": "Grey Talon's missing",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "269681ecbea8b5aef1f3550c2dbb125da8ddec25d27d05635d8b1acd17aa1aea"
+      ],
+      "text": "Orion's missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

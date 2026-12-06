@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ed02d727dac4dbfe6cdf7ee6d8eb901592b0d3234d53ec2a63f9dcff0836094f"
-      ],
-      "text": "Chamamo noak hitza mora.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "821543a17344ee97b77ad17713d55699c71cc8170c4d8af50c1a0f981d2beeee"
       ],
       "text": "立ち下がるものは誰であれ、切り捨てる。",
@@ -30,6 +22,14 @@
       "tags": [
         "spoken-japanese"
       ]
+    },
+    {
+      "sha256": [
+        "ed02d727dac4dbfe6cdf7ee6d8eb901592b0d3234d53ec2a63f9dcff0836094f"
+      ],
+      "text": "Jama mono ha kiete morou.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

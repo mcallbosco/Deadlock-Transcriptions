@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "4644c48680af527055d27ae50a570480e8521e5a3c17583136aa55ded1411755",
         "8031400056acc883646e5dce4203821a2e9887e2449689e094a3f711aa396366"
       ],
       "text": "That could have gone poorly.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "4644c48680af527055d27ae50a570480e8521e5a3c17583136aa55ded1411755"
+      ],
+      "text": "Phew, that could have gone poorly.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

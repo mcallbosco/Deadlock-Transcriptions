@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "e9cdfdf268d97a5f921289ee99cb6ad1a5e9f99939235ca2511f520554759678"
-      ],
-      "text": "Power!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "14030bb3f771b098c3fa09a8da0d5fc2588f10670e50fd57f565c8b55c958b41"
       ],
       "text": "Ugh!",
@@ -25,6 +17,14 @@
       "text": "",
       "source": "skippednonspeech",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "e9cdfdf268d97a5f921289ee99cb6ad1a5e9f99939235ca2511f520554759678"
+      ],
+      "text": "Cut.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

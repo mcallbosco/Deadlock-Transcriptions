@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "3bef3ef785105b3849f02c7992f352737b0f0bc3b39f494bffa8ee2c38a1dbc3"
-      ],
-      "text": "Of course she stole the rune.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "cf962a4c7df664ce88294319ba3e41256739158ffcbe2e974758f509125137df",
         "d6585b7209f92ddfe37563ca67a2a63b41f75a818b94c86cacd8490dcd989514"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "Of course she stole the rejuv…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "3bef3ef785105b3849f02c7992f352737b0f0bc3b39f494bffa8ee2c38a1dbc3"
+      ],
+      "text": "Of course she stole the region.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

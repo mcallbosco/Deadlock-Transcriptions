@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ca4d759d4dfe0353071039b2cd62e43a585f43859e1b4a54e0b11a1c01d748b6"
-      ],
-      "text": "I see them now.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "e0ec265f0cf2046dc2e6eedb26e932d5e7758f18c809fa62e628a4b8d4980530",
         "ebe4af6e511ab1651f82d5c62d29be7e9f2a5c2d8d596c0bb3a80a7d78585346"
       ],
@@ -28,6 +20,14 @@
       "tags": [
         "djinn"
       ]
+    },
+    {
+      "sha256": [
+        "ca4d759d4dfe0353071039b2cd62e43a585f43859e1b4a54e0b11a1c01d748b6"
+      ],
+      "text": "I see them.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

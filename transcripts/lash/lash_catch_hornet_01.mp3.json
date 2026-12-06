@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "a9be4ec764b46ca0a0ef249dd3da7bb724dfa156f2c3349e3109c684dddf81b4"
-      ],
-      "text": "Come on, Warren. You don't think you were safe out here.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "13ddf3dc81801457dcdb888423184ac7dd0f525186f9e977ebd184160275ed7d",
         "34084c0f5f7850ab8b4c59877ed960cb2b505c1f20be6aace17a38fb249b8d7c",
         "71c1d7f4fee94c22891a060829321ce1a90f82208f6565743737dce8b14d1597"
@@ -19,6 +11,14 @@
       "text": "Come on down, Vindicta!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "a9be4ec764b46ca0a0ef249dd3da7bb724dfa156f2c3349e3109c684dddf81b4"
+      ],
+      "text": "Come on, Hornet. You didn't think you were safe up here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

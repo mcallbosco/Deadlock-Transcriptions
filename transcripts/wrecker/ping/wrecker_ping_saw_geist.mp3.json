@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "d1f0496c1d839ba1a48368d87ef08ae588e7ec8f447b62843bc59953644ca452",
         "e05a4b64c18df41f5382a437fe59ae0afc70d18e048866fa774201e13dcb15c4"
       ],
       "text": "I saw Geist.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "d1f0496c1d839ba1a48368d87ef08ae588e7ec8f447b62843bc59953644ca452"
+      ],
+      "text": "I saw a Geist!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

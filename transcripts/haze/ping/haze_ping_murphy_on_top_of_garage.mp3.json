@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "a296d1e8a7b8befe233100a0611546f56f049214e5bfc9b1a5d0ab636688f4df"
-      ],
-      "text": "Crash on top the garage.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "48692e4928fcdbcec924cee22cda39f0a5a1aa331771c6757248e5453a3b1f3d"
       ],
       "text": "Mercy's on top of the garage.",
@@ -26,6 +18,14 @@
       "text": "Murphy's on top of the garage.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "a296d1e8a7b8befe233100a0611546f56f049214e5bfc9b1a5d0ab636688f4df"
+      ],
+      "text": "Murphy's on top the garage.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

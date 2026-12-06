@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "005c40e924fa5686f91e245ab303c93158e8194522acd4289a94b31dbe8d2501",
         "810353333cab6f82666230472aacf3282052db5bab3bdab8ad3a4d47fcc89da6",
         "88122a03c811a49203adf97b36bd5a611b4ec868502e7a5f5c6a7a8e5dfe7744",
         "e89272ad5b993c9be94bdaa3f06d8ddb475d885b6b4ee34b16dc57c8f637ec02"
@@ -19,6 +18,14 @@
       ],
       "text": "I could use the souls.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "005c40e924fa5686f91e245ab303c93158e8194522acd4289a94b31dbe8d2501"
+      ],
+      "text": "I claim them as my own.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

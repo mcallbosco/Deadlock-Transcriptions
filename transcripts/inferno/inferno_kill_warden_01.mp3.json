@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "246b17a92111b457dd72af477e449db8107dd67cff5d536291682d8ae01f8e9a"
-      ],
-      "text": "Stop roaming.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "07881f76c0886672c68f102b78869936092b6e42af7408af346ff9595b45c0ad",
         "8908a47868919d086dce0270aadf0735fba095873b93670cdbdaa3e60fb3cc9a",
         "89b5c3d847e0293f1f91322ff8efcce9b16500d005ecea3e6370205283a2501f"
       ],
       "text": "Stopped Warden.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "246b17a92111b457dd72af477e449db8107dd67cff5d536291682d8ae01f8e9a"
+      ],
+      "text": "Stop Warden.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

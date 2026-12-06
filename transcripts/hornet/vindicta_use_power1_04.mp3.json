@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0ed169824f45550747e9538c0d341c16335784c7100cdda47000fa16f43a7961"
-      ],
-      "text": "Shutdown.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "13fa86ccaba949ee436ed0215c9b031cc2536fe95339eb4165ec002776ef2d3f",
         "1a8610b6d14cae3d29a959df1c6728016a93698cb43f5e82e616257a425f6a7e",
         "fc983fb2c6c24d1bffa2aceced56b49a9a5830e9532cbb6286299545e02150b3"
@@ -19,6 +11,14 @@
       "text": "Tying them down.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "0ed169824f45550747e9538c0d341c16335784c7100cdda47000fa16f43a7961"
+      ],
+      "text": "Tying them down.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

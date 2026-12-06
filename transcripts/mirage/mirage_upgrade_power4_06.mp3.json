@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "be5a2b7883fd6638e35802274896ca789fcccb3347a940b2ee4bd0c4a05e6fa3"
-      ],
-      "text": "I will take my last meal and way out.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2614702874fab0d132d5d50d63f01ce45505d2e1fc840019020e87577d73abd4",
         "3f802df617d22a9f06b22289183046936911c102dd05ba5317d7a71478f4e5dd"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "My enemies will not outrun me.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "be5a2b7883fd6638e35802274896ca789fcccb3347a940b2ee4bd0c4a05e6fa3"
+      ],
+      "text": "I will protect my allies the only way I know how.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

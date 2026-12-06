@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0e76322a7f30165c169082e6d5eba4b0f534e2e000f0b224164d05f3bff82dae",
         "b01febc83f97d8c411025d2260cd8f06e9b1613f57300d9e68252d54a3b07297",
         "d1d599e67394a85f0b741feef27709223146c1257e5b85f56a5576077cdc1812"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Stopped 'em!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0e76322a7f30165c169082e6d5eba4b0f534e2e000f0b224164d05f3bff82dae"
+      ],
+      "text": "Stop, Dom.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

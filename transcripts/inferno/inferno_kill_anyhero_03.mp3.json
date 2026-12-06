@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "325bade5edd34c309c968ade459e164f326649e685382798db936ff776400d0f"
-      ],
-      "text": "Give that shrub to me.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "349138ba4a3c4d14bb1f256690605c39628a1207f9527143b555b81976fb6848",
         "410d835b725cadffa3e1c6c7e0b855e96e5d03a3147113bffc645edc563dea9e",
         "936bbc41dccb57dbc458a8b35bf23fc23e20539b51cc2ef2851c20821e6d2af8"
       ],
       "text": "You never shoulda messed with me.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "325bade5edd34c309c968ade459e164f326649e685382798db936ff776400d0f"
+      ],
+      "text": "You never should have messed with me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

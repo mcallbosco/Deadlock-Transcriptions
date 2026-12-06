@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "1ba858b0654bc69aa91579989b73e72fb226e8416b95f715c67666d219c18a25",
         "9abb618b34c9d4ad203c6fd5d26ec177d4c76b99db1b8161d8c659fe40c6a461"
       ],
       "text": "This is not Murphy!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1ba858b0654bc69aa91579989b73e72fb226e8416b95f715c67666d219c18a25"
+      ],
+      "text": "He took out Murphy!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

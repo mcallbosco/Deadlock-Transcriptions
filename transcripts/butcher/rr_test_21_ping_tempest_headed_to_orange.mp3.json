@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "0decb524a4d114f042ea950a4c9b248ca9daa6f915be3a6078a0cd1f57f0690b",
         "d4db9e09e62b2ff714ae91a33f29013e1d26169ea33824d027dc8c22b03470a9",
         "d8fd8eb7983cf455544b5eddd195e8a9d6ac6989712841536322e9cc6de1ff0a"
       ],
       "text": "Tempest headed to orange!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "0decb524a4d114f042ea950a4c9b248ca9daa6f915be3a6078a0cd1f57f0690b"
+      ],
+      "text": "Tempest's headed to orange.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

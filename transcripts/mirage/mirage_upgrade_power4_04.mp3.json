@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "b78c96bd59e15c9e670400bbc6a7f81de7e8aa6ae0b35f5a72ef69d34ef9deb2"
-      ],
-      "text": "I'm a faction.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "1269c7bfbc9ca3d8e0b7bdf4cf7d5d772211eb02352092970ee59f88aa402fe4",
         "298bca7fba119764818dcc5bf909ef6d26c507fda4de8436577888c278ea8f15"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "I'll get to my allies when needed.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "b78c96bd59e15c9e670400bbc6a7f81de7e8aa6ae0b35f5a72ef69d34ef9deb2"
+      ],
+      "text": "I am a man of action.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

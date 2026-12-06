@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "5a5b66fe425284e6e09073bc58ab715eaa4b0fb2905edd94d25c3465511c1c46"
-      ],
-      "text": "I quite frankly!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "f2f9bb281e82a81eccc2183248b5035654525c0fe17e4faccb59ae43e62147f7"
       ],
       "text": "Get away from Murphy!",
@@ -24,6 +16,14 @@
       ],
       "text": "Stay away from Warden.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "5a5b66fe425284e6e09073bc58ab715eaa4b0fb2905edd94d25c3465511c1c46"
+      ],
+      "text": "Get away from Murphy!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

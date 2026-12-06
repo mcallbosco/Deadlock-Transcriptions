@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "93a6231b678fbbe0df5125e88c7b0edde90860cb4f0fd70287356f6cb3bbe178",
         "c6a4fd8a0242fadadabc4b2b236a1d2296ef05b76de37bc1224208b401ed49d7"
       ],
       "text": "Ready to use Stimpack.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "93a6231b678fbbe0df5125e88c7b0edde90860cb4f0fd70287356f6cb3bbe178"
+      ],
+      "text": "Ready to use Stimpak.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

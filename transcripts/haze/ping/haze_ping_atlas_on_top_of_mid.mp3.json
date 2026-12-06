@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "e17ab10e84a639eb477203cb4cfb9c1eadb21db0d34e85dd8554ff7dd541171a"
-      ],
-      "text": "Keepers on top of mid.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "269f13c8e07a0e5d21726709ef3bbf8cbf891be054ac9f4977f63707c3d64fc9",
         "40ae8736532b5182f569d131ad37bae322af85df99936efee2979357abcd0e14",
         "60baa0464d7d4847063989ee20e39b9d055a458c6989f56df156dc65b45f48e8",
@@ -19,6 +11,14 @@
       ],
       "text": "Abrams's on top of mid!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "e17ab10e84a639eb477203cb4cfb9c1eadb21db0d34e85dd8554ff7dd541171a"
+      ],
+      "text": "Abrams is on top of Mid.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

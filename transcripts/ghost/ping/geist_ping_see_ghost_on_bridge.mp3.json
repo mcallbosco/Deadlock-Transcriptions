@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "346318d6daaa78e07b931d64775d3110c4aff9995ebfc584cd129699a148ed79",
         "e36034b57c85ae5e4d9fbe286b3373edb066944fb58f50cf1cd7d7ed3251fe36"
       ],
       "text": "Cross is on the bridge!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "346318d6daaa78e07b931d64775d3110c4aff9995ebfc584cd129699a148ed79"
+      ],
+      "text": "Ghost is on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

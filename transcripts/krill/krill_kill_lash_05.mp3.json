@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7cfff0f05b44b022e3b94d41240ca28a5032a42b17902c3d13c331368015a1eb",
         "abd1203afa7c2ee674e03952bc923d31ed46374b7d2615a5512a7c641210e7d0",
         "fc0d0694f835c2c09a3029169c0f7d86c164fa1b0c4522d5123ebbfb2caee5d0"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Lash's down!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7cfff0f05b44b022e3b94d41240ca28a5032a42b17902c3d13c331368015a1eb"
+      ],
+      "text": "Lash is down.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

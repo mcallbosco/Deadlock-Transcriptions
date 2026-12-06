@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "b4ea294fbf4dc247c19bbb01f5c06dfa776f75cb30b0b0fa318d06f30de40a25"
-      ],
-      "text": "This is your going.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "144f831282ba91969de86329f958c778789c7d7c736ecbc3502a4d676be2c4d3",
         "7dbe3ad1280199d3b7ce0fb9f6651ce7e7df243064bd623b2fb24507fa034b7d"
       ],
       "text": "They're glitched.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "b4ea294fbf4dc247c19bbb01f5c06dfa776f75cb30b0b0fa318d06f30de40a25"
+      ],
+      "text": "They're glitched.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

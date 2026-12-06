@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "ffce22207dafb2a5dc7c17f1f245628c2af929cfd2cd73806dce3cfe17d7df49"
-      ],
-      "text": "She's spotted!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "30a6980c1dd0added100246818bca55084623b425e4e3ed1dc4a81482d2a3fc8",
         "e705b73a059cb4d018ec0d6ac9ab603966021b27ce3347e22f2188b52e53e715"
       ],
       "text": "Shiv spotted.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "ffce22207dafb2a5dc7c17f1f245628c2af929cfd2cd73806dce3cfe17d7df49"
+      ],
+      "text": "Shiv spotted.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

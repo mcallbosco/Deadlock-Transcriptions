@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "a1bea5c46a04c49b62b4ab66a70be8500c7b19d1d263b48cc00d37759f3e1f09"
-      ],
-      "text": "Good game.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "b21b7f3fa6a1311d5482445b010b7235cdcf4857dbaffa67ee6377bcfac3b3ea"
       ],
       "text": "Good job.",
@@ -25,6 +17,14 @@
       ],
       "text": "Good times.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "a1bea5c46a04c49b62b4ab66a70be8500c7b19d1d263b48cc00d37759f3e1f09"
+      ],
+      "text": "Good times.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

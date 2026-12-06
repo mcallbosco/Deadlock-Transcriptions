@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "38bf3887d9082fc972210d162cfb7dea6a5018b5865f0a493e07496790378037",
         "540094457fc3e3a9d701bc3783a37d77b18109fada9cba46a55f3fb8f4dffc1c"
       ],
       "text": "For the past fifty years, I've survived on death.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "38bf3887d9082fc972210d162cfb7dea6a5018b5865f0a493e07496790378037"
+      ],
+      "text": "For the past 50 years, I've survived on death.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

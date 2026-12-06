@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "f4ba455bb8af1d5b7f9ea91c39ff7b2541ef1e93f77a265605b27725e28dc4d1"
-      ],
-      "text": "Down! Down! Down!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "7899580574f1c8b6c74479b614784fe053bf988acabc4c69a048686e92053bcd"
       ],
       "text": "Yeah!",
@@ -26,6 +18,14 @@
       ],
       "text": "DIE!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "f4ba455bb8af1d5b7f9ea91c39ff7b2541ef1e93f77a265605b27725e28dc4d1"
+      ],
+      "text": "Ah!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

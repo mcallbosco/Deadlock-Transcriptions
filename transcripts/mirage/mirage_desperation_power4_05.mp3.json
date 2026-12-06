@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "cc77b34380678d9f893c663eac4db5726b47e8c9a5d148dd68c3fb4c6b352fbc"
-      ],
-      "text": "Give me more I can.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "732d6ce7c536829240d071f6e324c7b0b28271501f8096a4744f8ac53145b3a4",
         "d69b5dd801277cdd6db7d37ebf20bc7dbba2bfab0ec5e910ab8cf263d456cd3c"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "I need to regroup…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "cc77b34380678d9f893c663eac4db5726b47e8c9a5d148dd68c3fb4c6b352fbc"
+      ],
+      "text": "I'll give it all I can.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

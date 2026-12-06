@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "36520bbc9ff518f309f257655bd0180e5848603101d40d220782b0a3213dd511",
         "df15ea46ac95fae79233418029bdf9ef0de7cf8df87653cd628afdb5cdfc78f7"
       ],
       "text": "Cut.",
@@ -17,6 +16,14 @@
       ],
       "text": "Blocked!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "36520bbc9ff518f309f257655bd0180e5848603101d40d220782b0a3213dd511"
+      ],
+      "text": "Plucked.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

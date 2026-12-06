@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "87f970b82056c188e0c5125e831e949af55ca80066812c2440aef0cddf836c33"
-      ],
-      "text": "Show McGinnis!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "93031e5a659b2ebb7f94adfb6c83e4f380650e2848735b31dd6c4a591192a3c5",
         "bb650d408e1996710df512ba4bbdfd26ecef9012260ce7732f24721227461a0f",
         "cf0c60cad5ffb5a845235bccaa2a3dcf9bd6304094d247c3ce836fc920309ef9"
@@ -19,6 +11,14 @@
       "text": "I saw McGinnis!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "87f970b82056c188e0c5125e831e949af55ca80066812c2440aef0cddf836c33"
+      ],
+      "text": "I saw McGinnis.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

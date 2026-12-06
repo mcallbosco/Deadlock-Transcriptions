@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "e835c0640e49087b1615a7af0433d522bb266c4498289bdf768726538989eeb4"
-      ],
-      "text": "I'm not going to give up.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "6cfbe4be8c24f8bf4b18236fe37997267dcdf9ba8c742dbc6189f79ea4f4014d"
       ],
       "text": "They work well together.",
@@ -25,6 +17,14 @@
       ],
       "text": "We work well together…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "e835c0640e49087b1615a7af0433d522bb266c4498289bdf768726538989eeb4"
+      ],
+      "text": "We work well together.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

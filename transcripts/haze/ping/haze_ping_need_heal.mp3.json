@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "5a1a7c70b0f9a4a2b3bdff3686152159e1f5c16ae626866b363c77047a14c982"
-      ],
-      "text": "You have a shield.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "0c0b187ff640b3e2a416a0998904fd72307aa7b6b2e086e73fc1da844565f0c5",
         "23ffd6f7774d946bb4d56ecda4e77b6a0e68395bf51dbd13538be69b15a109a6",
         "2e45699179fa300336296e2259c5e5b4e94a8cf0777b2be05f00032423a86090",
@@ -26,6 +18,14 @@
       ],
       "text": "I need healing!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "5a1a7c70b0f9a4a2b3bdff3686152159e1f5c16ae626866b363c77047a14c982"
+      ],
+      "text": "Do you have a heel?",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

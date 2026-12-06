@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "832aeb2f4bca99c7a43a1580e58c892a45bc2b52b1db76a3c1093a3badbc4be8",
         "f1bc1c496dcb385aba7b23c1c0a67aad5d045b2cc36ac0fe0d9eb3af53c1d9b7"
       ],
       "text": "Bull's on the bridge.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "832aeb2f4bca99c7a43a1580e58c892a45bc2b52b1db76a3c1093a3badbc4be8"
+      ],
+      "text": "Bulls on the bridge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

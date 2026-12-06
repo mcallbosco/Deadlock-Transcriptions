@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "7639b3c86832a263a928065f9bfa80533dda764d0ed1a5d1f665992f80c09cc0"
-      ],
-      "text": "Let's integrate this.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8e035c19a1b0501b05dd018adbe933d76b70b707ed6628b5888203dc8a978070",
         "a4c932bdcfbb5c851819d7815834d908c97a325b620d63267637324c438d24df",
         "efc2bab0a2916f9d5ae1f30542d252a789e5377f4a1d108d869d1f3f2c3cae37"
       ],
       "text": "Let's see 'em try to get close to me.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7639b3c86832a263a928065f9bfa80533dda764d0ed1a5d1f665992f80c09cc0"
+      ],
+      "text": "Let's see them try to get close to me.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "09afa8c9cb0579031d6dce1cb8dd30033517b64be1946bb8bab54bee108ce0ad",
         "11c3219467da955969504a609d8dfd650a722095a7ba259a365d9c1c16ec378d"
       ],
       "text": "Are you a demon?",
@@ -17,6 +16,14 @@
       ],
       "text": "Not your day, pal…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "09afa8c9cb0579031d6dce1cb8dd30033517b64be1946bb8bab54bee108ce0ad"
+      ],
+      "text": "Not your day, pal.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

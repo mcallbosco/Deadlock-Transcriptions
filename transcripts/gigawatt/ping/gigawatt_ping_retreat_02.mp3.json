@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1852dee044d815da12d9fcee21cb187e9bff7634ca49a971c4ad67f250d38f80",
         "ba4bbab80ea8fe363cad0ef12a05c3196bee08f3c4ffadd1babb4a23fe5ac14b"
       ],
       "text": "I said go back!",
@@ -19,6 +18,14 @@
       "text": "I should go back.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "1852dee044d815da12d9fcee21cb187e9bff7634ca49a971c4ad67f250d38f80"
+      ],
+      "text": "I said pull back!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

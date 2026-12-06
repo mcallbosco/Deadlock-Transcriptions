@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "09e6480d4838f2ba4d866798e49e62e06faea2afd29f40b55b313a11b304a64d",
         "2198003c7f43dbfefd9a66aec1b73b372a75ce34d7fc3ea780071994c7542dab"
       ],
       "text": "Good to see you, comrade.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "09e6480d4838f2ba4d866798e49e62e06faea2afd29f40b55b313a11b304a64d"
+      ],
+      "text": "They didn't see you coming, Lash.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

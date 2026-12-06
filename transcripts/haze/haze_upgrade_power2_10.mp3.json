@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "05f7973c162ea96dd0e70921c8e7c17e3add57db51930c9bb258a3f6dd4482c3"
-      ],
-      "text": "I must demand to execute.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "0a954754402288f56f1e7e99cfedfbcc319b95605148fe39aafaf77769799968"
       ],
       "text": "It was too late.",
@@ -27,6 +19,14 @@
       ],
       "text": "They won't see me until it's too late.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "05f7973c162ea96dd0e70921c8e7c17e3add57db51930c9bb258a3f6dd4482c3"
+      ],
+      "text": "They won't see me until it's too late.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

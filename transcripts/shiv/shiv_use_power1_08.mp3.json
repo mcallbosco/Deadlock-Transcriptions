@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "059a07882eda1aaab8b7d2b2a0709bff8183765c1018ac2785f3c27e4cd2d498",
         "19a139e5124b2020efdb184a2f2711cfbf3a6033f0e9dca6c6caf8d2d6cd6ec1"
       ],
       "text": "Please.",
@@ -17,6 +16,14 @@
       ],
       "text": "Bleed!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "059a07882eda1aaab8b7d2b2a0709bff8183765c1018ac2785f3c27e4cd2d498"
+      ],
+      "text": "Bleed!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

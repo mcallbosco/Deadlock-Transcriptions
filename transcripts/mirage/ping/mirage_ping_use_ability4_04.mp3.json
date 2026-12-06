@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "c295aeb4ca7b2883ff850dc92f6e9d185e38b27a528904d46308daa5d3f1b95f"
-      ],
-      "text": "What a leap, I",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "90aa42c282d8d761e93ac743d1d9c52a7c187319c58f5d1eb53505a4c466f18e",
         "a6442caa60d51d31990934ebc5e0f1a227babf4237db33529a55b8f7928555b4"
       ],
@@ -28,6 +20,14 @@
       ],
       "text": "Ready to Teleport.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "c295aeb4ca7b2883ff850dc92f6e9d185e38b27a528904d46308daa5d3f1b95f"
+      ],
+      "text": "Ready to lead the charge.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

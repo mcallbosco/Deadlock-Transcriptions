@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "ac78e356a842b8a42e943600fcead8b8a575996b349371da709197efef5336c9",
         "e1c1c71eac460a94ed8a84dca5d2378e03aa92727a0bf81292a0ee689d948e41"
       ],
       "text": "I said you plenty.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "ac78e356a842b8a42e943600fcead8b8a575996b349371da709197efef5336c9"
+      ],
+      "text": "I fed you plenty.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

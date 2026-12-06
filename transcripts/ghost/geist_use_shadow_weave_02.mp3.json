@@ -4,12 +4,19 @@
   "revisions": [
     {
       "sha256": [
-        "4cd2ccb7b7f6684b109fa94c2db6918b2412bdbeb292e52f108d3828f35301ea",
         "74beea5488da474601a9ee864e54fbf945d5ad0a884b56e8c71045bdf31e4eb8"
       ],
       "text": "This code was for stealth.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "4cd2ccb7b7f6684b109fa94c2db6918b2412bdbeb292e52f108d3828f35301ea"
+      ],
+      "text": "This call is for stealth.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

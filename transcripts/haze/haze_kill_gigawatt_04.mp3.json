@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "89ba460ce1ea05a0623cbd85a1b6850005374ce88a8bd5d7d7a658b188a915a5"
-      ],
-      "text": "Have a little light show is over.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2f4727fd68d49bedc623298f4251b0e5c47c83b9ed91f9a13ac76d928df98a78",
         "3132f8998a206471045ec030a97bdfc5341c220b7230dd122b332bba4657d7f7",
         "4bac962814ebee37f9070e19f1a65c0a097a845bde24435fb1ed0a2a4eafd65f",
@@ -20,6 +12,14 @@
       ],
       "text": "You hid yourself from me for the last time.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "89ba460ce1ea05a0623cbd85a1b6850005374ce88a8bd5d7d7a658b188a915a5"
+      ],
+      "text": "Your little light show is over.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

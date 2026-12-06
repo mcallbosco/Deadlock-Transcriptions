@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "2a1f8cd323f6194666f48e638f1ffceb04f32908208034628a52c01bfef0059e"
-      ],
-      "text": "No, I'm on the bridge!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2b50639f9230f963acf3b5e0bc674bcb46b9f19ed12dfed34ad7c8be153f9c7a",
         "dd22e823ac4d0e83524a564035368bda0c4007e44b1a7c9b84a1a37542639c40"
       ],
       "text": "Mirage is on the bridge!",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "2a1f8cd323f6194666f48e638f1ffceb04f32908208034628a52c01bfef0059e"
+      ],
+      "text": "Mirage is on the bridge!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

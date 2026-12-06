@@ -4,20 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "ae85e56271847a36672caaacbf725f4e865701bd0484b429f7fbd6914b6d6848"
-      ],
-      "text": "We took out Slork.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "4f7abadbae4396fdf34e56e59408ce9130b86817185c716eedb4f1898bbbef46",
         "54957c779089f129fa1f74cd166016eb45cba629b6e9befa92eef7bf206126d4"
       ],
       "text": "They took out Slork.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "ae85e56271847a36672caaacbf725f4e865701bd0484b429f7fbd6914b6d6848"
+      ],
+      "text": "They took out Slork.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

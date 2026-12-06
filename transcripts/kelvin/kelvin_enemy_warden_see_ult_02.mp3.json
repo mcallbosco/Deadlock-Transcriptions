@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "66f69c0d52908a9b55f438b09e3b5e03d7da63809f783c76c2f3815a721eecf7"
-      ],
-      "text": "Alright, he's coming in!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "e88e69cd290ecbd2449a3bc0bf2117b3e25c327e6232fbaca8c8d3898ffb9ea4"
       ],
       "text": "Murph is coming in!",
@@ -24,6 +16,14 @@
       ],
       "text": "Warden's going in!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "66f69c0d52908a9b55f438b09e3b5e03d7da63809f783c76c2f3815a721eecf7"
+      ],
+      "text": "Murphy's coming in!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

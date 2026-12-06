@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7239cd28cd99aa8dc3fd028f916486941e76be7b2003b4f3e483ef17563af9ea",
         "77e49230282ce94b8cd53d6244f13300bcc5b08528907100dd8e9aad43dbd28c",
         "fdf7d5175114162f0598164768f374e56012a864688c1c2597b3561c60afca91"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "We weren't ready.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "7239cd28cd99aa8dc3fd028f916486941e76be7b2003b4f3e483ef17563af9ea"
+      ],
+      "text": "We weren't ready.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

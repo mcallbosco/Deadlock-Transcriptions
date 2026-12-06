@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0109940afd0ddd1644a4cf10fc27015a366a9c2b50fc6afb4676080394617f37",
         "2b94b565663a075fd5d153f49db1c8260eecb4adabd7fa2d06349aef7a475a31",
         "cd0be606d19fa986d0fe6ab9ce22d7888ebb327ee39dcd45783ab1ff5236af04"
       ],
@@ -18,6 +17,14 @@
       ],
       "text": "Geist's on the roof!",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0109940afd0ddd1644a4cf10fc27015a366a9c2b50fc6afb4676080394617f37"
+      ],
+      "text": "Geist on the roof.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

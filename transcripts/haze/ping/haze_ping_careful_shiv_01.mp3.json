@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "0b9f71998da7993b6a161bfeaa45c4bc786d491b6237fe3528bea5e06a090ab6",
         "726f2b335402bd5d03401040f4a3354d268b72717537eb671b65a2f73d9e1efe",
         "8afa0e3cfe94f5379bd1ace6da8fb95d4f79bedc1fbc9ca5cdea83b43956a4e9",
         "ebf6e224c5939c8b36e59de807c9fe6d2d7751d506321536e3dec070fc3217a5"
@@ -19,6 +18,14 @@
       ],
       "text": "Careful, Shiv…",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "0b9f71998da7993b6a161bfeaa45c4bc786d491b6237fe3528bea5e06a090ab6"
+      ],
+      "text": "Careful, Shiv.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

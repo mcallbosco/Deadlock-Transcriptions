@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "30e3771e31028b0c98ea49ea62063298ea31837618a6bbab63fc0d86cc62b35d"
-      ],
-      "text": "We're taking our tier one.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "bfd3ca284a03db170a5225d6120ff5018e78331a71c3130a0ab4b1fe9aeeb86d"
       ],
       "text": "They're taking our Tier 1!",
@@ -26,6 +18,14 @@
       "text": "They're taking our tier one!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "30e3771e31028b0c98ea49ea62063298ea31837618a6bbab63fc0d86cc62b35d"
+      ],
+      "text": "They're taking our tier one.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

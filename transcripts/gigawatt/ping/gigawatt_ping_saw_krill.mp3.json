@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "846d6b16fe6ff7db0ddda3955289a799c753f5d5d93e17bfb376f6fdd5f9d9b8"
-      ],
-      "text": "It's not true!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "596c2f31b024c86ae3024b36e5dba960f807556e889684603f21bee81fcdb9bf",
         "7a03532566cfe1a423f0567eab0c7c59bee14804c4cd337d4066c30418d86c04"
       ],
@@ -26,6 +18,14 @@
       "text": "I saw krill!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "846d6b16fe6ff7db0ddda3955289a799c753f5d5d93e17bfb376f6fdd5f9d9b8"
+      ],
+      "text": "I saw Krill.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

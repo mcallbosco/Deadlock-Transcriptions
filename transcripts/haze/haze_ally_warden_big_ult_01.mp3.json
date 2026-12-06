@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "acb52dc677538be30cc814623c5991358c2a042357cf325911cba0a7ba77c596"
-      ],
-      "text": "You fearless Murphy.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "a32d742c11316156053f660afaa7baa44ea80d9f7c92e9f4001f1df9210f37f4"
       ],
       "text": "Trust me, Murphy.",
@@ -33,6 +25,14 @@
       ],
       "text": "Impressive work, Warden",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "acb52dc677538be30cc814623c5991358c2a042357cf325911cba0a7ba77c596"
+      ],
+      "text": "You're fearless, Murphy.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

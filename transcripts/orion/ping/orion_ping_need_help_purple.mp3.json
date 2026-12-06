@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2ef580a372633cb5d38d3ecdf0e52e857576a6d590683d28c7ebc6cdad139566",
         "a9b75c049a254937bbe6ccd40112c6e1037201c923697f53714f293eee7c7292"
       ],
       "text": "Heal on purple!",
@@ -19,6 +18,14 @@
       "text": "Need help on purple!",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "2ef580a372633cb5d38d3ecdf0e52e857576a6d590683d28c7ebc6cdad139566"
+      ],
+      "text": "Need help on purple.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "7d2b000ff3b60f5cff8c96955fc64fd029cf7a72ba39d513f9ecf782b51e5ee5"
-      ],
-      "text": "That's right!",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "c7caa31cacc045a5085f3a8c0631aca0da5f6af342109bc8fca9188ced65e4da",
         "dcc9d26dfbf700bdedfb7ba1db6ec94c420150c49544ac127d36cd511dea46b4"
       ],
@@ -20,6 +12,14 @@
       "tags": [
         "prototype-names"
       ]
+    },
+    {
+      "sha256": [
+        "7d2b000ff3b60f5cff8c96955fc64fd029cf7a72ba39d513f9ecf782b51e5ee5"
+      ],
+      "text": "Astral!",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

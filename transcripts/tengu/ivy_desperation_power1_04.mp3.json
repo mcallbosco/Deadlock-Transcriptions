@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "70f4a388a0ae6082c394d5d0fb19f98d5fcffd2ad8bbb072b19eb3cce744f43d"
-      ],
-      "text": "This is my idea.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8dbd15c57778c827b1686867f2d30102aa30f7252aa27cbcd6fc96ea3c092609",
         "eff280be4d6dc5c257b549071f26693244576124ab122a91b608d39839184aeb"
       ],
@@ -21,6 +13,14 @@
       "tags": [
         "spoken-spanish"
       ]
+    },
+    {
+      "sha256": [
+        "70f4a388a0ae6082c394d5d0fb19f98d5fcffd2ad8bbb072b19eb3cce744f43d"
+      ],
+      "text": "Ah, por Dios, muérete.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

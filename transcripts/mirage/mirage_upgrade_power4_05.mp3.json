@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "240f8a93c33211dec5ffd9dba92d27b54b6165d5e2d16b9d88f04d87635cb2fd"
-      ],
-      "text": "I don't know if I'm dangerous.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "15600731164bde29f316846ea0639994a71aa8d4553f3e1bd1049f14d5969ab9",
         "39a85ab699ebe744bd63a4751886ee698427d761beac9007616cf1a67ca3dfb8"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "I'll travel where I'm needed.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "240f8a93c33211dec5ffd9dba92d27b54b6165d5e2d16b9d88f04d87635cb2fd"
+      ],
+      "text": "I don't run from danger.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

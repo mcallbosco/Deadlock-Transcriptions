@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "d72f14887b0986e8d525dd861163266466370b55770b8d45de28d13ea6bd81fc"
-      ],
-      "text": "That's right, one at a time, Slack.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "2c01d0af0e9bfe82d3c1e52e82d9dcfe4d0b20ede26943c0f7378704e78776b4",
         "6891e9e4b0290713a2b704de79033f9f3c62ae4fc3d19fe7b2ddf94739fc9810"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "They aren't safe from me.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "d72f14887b0986e8d525dd861163266466370b55770b8d45de28d13ea6bd81fc"
+      ],
+      "text": "I'll strike when the time's right.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

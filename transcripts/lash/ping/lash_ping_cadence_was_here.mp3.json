@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "d6e332f2f1ec3e6aec7a8fad928bcf507c8e60dfb184d1fc4d08e7107cf81688",
         "e43ee1c08461f4dc37c008219ca068667a9cf538ce68d3d0f5307359141601f5"
       ],
       "text": "Cadence is here.",
@@ -19,6 +18,14 @@
       "text": "Cadence was here.",
       "source": "generated",
       "model": "gpt-transcribe"
+    },
+    {
+      "sha256": [
+        "d6e332f2f1ec3e6aec7a8fad928bcf507c8e60dfb184d1fc4d08e7107cf81688"
+      ],
+      "text": "Cadence was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

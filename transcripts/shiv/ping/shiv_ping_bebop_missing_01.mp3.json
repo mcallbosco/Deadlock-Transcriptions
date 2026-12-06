@@ -4,7 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "1327c0c38b449d4a9d2cb5d05867994728fd4f91d420ecc852fc6c59d151eb21",
         "d163e822573dfd0caca861f3dce8a9e830dbc2438498fdb1e44e9c902b413223"
       ],
       "text": "Bebop is risen.",
@@ -17,6 +16,14 @@
       ],
       "text": "Bebop's missing.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "1327c0c38b449d4a9d2cb5d05867994728fd4f91d420ecc852fc6c59d151eb21"
+      ],
+      "text": "Bebop is missing.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

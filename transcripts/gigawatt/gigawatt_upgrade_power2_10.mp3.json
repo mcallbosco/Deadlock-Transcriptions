@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "2a4ccc7b446333994a18012f27fd7bebc8bce755364ba3ac980c9def462cf6db"
-      ],
-      "text": "Grab the trash or extract.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "8f9fc3ae743d0825b08938eda97ad439160dcda355adc67054cdfba49b4c4ef8",
         "fcfaca6cb724a1deb3628152ce718ad18f9f9948bd0439c1dcd0f8c10eda20e9"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "They have no chance for escape.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "2a4ccc7b446333994a18012f27fd7bebc8bce755364ba3ac980c9def462cf6db"
+      ],
+      "text": "They have no chance for escape.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

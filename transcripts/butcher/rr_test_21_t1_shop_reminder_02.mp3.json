@@ -4,13 +4,20 @@
   "revisions": [
     {
       "sha256": [
-        "3d29fca09e12ab629fcca31e8af3008104f2d568424f89ab7e591835078b5c1f",
         "d60879bbc293929dea702c3735e290f5e0ced347e095dd90d9845f11c55617fe",
         "fd66c71a597b2d36e731e57ef05038b77fde89645b8cbb61ca7f33ef1051f7a4"
       ],
       "text": "Hmm, might be time to buy something.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "3d29fca09e12ab629fcca31e8af3008104f2d568424f89ab7e591835078b5c1f"
+      ],
+      "text": "Mm, might be time to buy something.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

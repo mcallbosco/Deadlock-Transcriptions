@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "78395ac558b491f9d341b2a3a9a936e6d20c6712eed905cdc9d027c5025c3a73"
-      ],
-      "text": "Got it, John.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "3d703fb5e7fb86ed1a9f513d9cdfec254d11a986634d07727f48256e892948f7",
         "8ae8b61e13cc4fdd0441cc03214ec8f13102ed13f373c398604234e0ee269038"
       ],
@@ -25,6 +17,14 @@
       ],
       "text": "It was inevitable.",
       "source": "official"
+    },
+    {
+      "sha256": [
+        "78395ac558b491f9d341b2a3a9a936e6d20c6712eed905cdc9d027c5025c3a73"
+      ],
+      "text": "Charging shot.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }

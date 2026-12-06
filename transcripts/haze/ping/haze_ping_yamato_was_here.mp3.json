@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "160fc05fd5b2e1cf7dbb0d1a6c15674311f2e060c8a86739f669be3c33dd8be5"
-      ],
-      "text": "Yamato is here.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "09d8393a1e2da51ed92c62fda93030dd565397dd5c9ebd5d0bf2264afce008ab",
         "74505ac1f938a79eaf51ec3a04be58a92d5dd88167d31cea3ab27eabf3b06edf",
         "83e8f004dbe051c5f371d41740e498661ffd6b394f599555d9516f1c600f468c",
@@ -20,6 +12,14 @@
       "text": "Yamato was here.",
       "source": "generated",
       "model": "gpt-4o-mini-transcribe"
+    },
+    {
+      "sha256": [
+        "160fc05fd5b2e1cf7dbb0d1a6c15674311f2e060c8a86739f669be3c33dd8be5"
+      ],
+      "text": "Yamato was here.",
+      "source": "generated",
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
