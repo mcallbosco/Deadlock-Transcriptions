@@ -67,6 +67,10 @@ The research import and website filter controls ship separately.
 
 ## CDN contract
 
+An optional `pageIntro` is displayed below the heading on the dedicated tag
+page. Use `description` for the shared description shown in tag browsing
+controls. Tags can supply either field independently.
+
 The optional `contentTagsCatalogUrl` in `deadlock/manifest.json` identifies an
 immutable catalogue at `deadlock/tags/content/catalog/<sha256>.json`:
 

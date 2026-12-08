@@ -97,6 +97,17 @@ class TagUnitTests(unittest.TestCase):
         errors = assignment_errors({"a": document("a", [SHA], tags=["missing"])}, DEFINITIONS, [])
         self.assertIn("undefined content tags", errors[0])
 
+    def test_dedicated_page_intro_is_optional_and_published_separately(self):
+        tag = {"id": "ultimate", "label": "Ultimate", "description": "Filter help", "pageIntro": "Browse ult voice lines."}
+        config = {"schemaVersion": 1, "game": "deadlock", "tags": [tag]}
+        definitions = validate_definitions(config, "deadlock")
+        catalogue = build_artifacts("deadlock", definitions, {SHA: ("ultimate",)}, CDN)[-1][1]
+        self.assertEqual(catalogue["tags"][0]["pageIntro"], "Browse ult voice lines.")
+        self.assertEqual(catalogue["tags"][0]["description"], "Filter help")
+        for value in (" ", None, 123):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "invalid pageIntro"):
+                validate_definitions({**config, "tags": [{**tag, "pageIntro": value}]}, "deadlock")
+
     def test_artifact_addresses_exact_bytes_and_order_is_deterministic(self):
         first = build_artifacts("deadlock", DEFINITIONS, {SHA_B:("nicknames",), SHA:("nicknames", "insults")}, CDN)
         second = build_artifacts("deadlock", list(reversed(DEFINITIONS)), {SHA:("insults", "nicknames"), SHA_B:("nicknames",)}, CDN)
