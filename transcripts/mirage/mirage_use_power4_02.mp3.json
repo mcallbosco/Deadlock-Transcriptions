@@ -7,7 +7,10 @@
         "a81e66d665a4902360bde3a452951e270e9a4719229adacfb36ab599a8e2dfca"
       ],
       "text": "Travelling.",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -17,7 +20,8 @@
       "text": "Help me Nashala.",
       "source": "manual",
       "tags": [
-        "djinn"
+        "djinn",
+        "ultimate"
       ]
     },
     {
@@ -26,7 +30,10 @@
       ],
       "text": "Die by the sword.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "ultimate"
+      ]
     }
   ]
 }

@@ -8,7 +8,10 @@
         "971fe80177d5ed5792f620a04836e3a544c3ca0cfa4cfa32345490d7bd7e75ff"
       ],
       "text": "Maul them!",
-      "source": "manual"
+      "source": "manual",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -16,14 +19,20 @@
       ],
       "text": "Morlum!",
       "source": "generated",
-      "model": "gpt-transcribe"
+      "model": "gpt-transcribe",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
         "ab0580bbcbcac6aadbb47e87685866eaf016d5058e2e82558f5fa098f063caea"
       ],
       "text": "Maul 'em!",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "ultimate"
+      ]
     }
   ]
 }

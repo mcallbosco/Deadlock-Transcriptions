@@ -8,14 +8,20 @@
       ],
       "text": "Your shapes are bound together.",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
         "ae5cf98e2629e092e8a533b84913373a69dc9ba0c00a8d62266f432883b36093"
       ],
       "text": "Take me where I am needed.",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -23,7 +29,10 @@
       ],
       "text": "I am fearless.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -31,7 +40,10 @@
       ],
       "text": "Your fates are bound together.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "ultimate"
+      ]
     }
   ]
 }
