@@ -25,15 +25,15 @@ def validate_definitions(value: dict[str, Any], game: str) -> list[dict[str, str
         raise ValueError("content-tags tags must be an array")
     seen = set()
     for tag in definitions:
-        if not isinstance(tag, dict) or set(tag) - {"id", "label", "description", "pageIntro"}:
-            raise ValueError("content-tags definitions require id and label, with optional description and pageIntro")
+        if not isinstance(tag, dict) or set(tag) - {"id", "label", "description", "pageIntro", "pageTitle"}:
+            raise ValueError("content-tags definitions require id and label, with optional description, pageIntro, and pageTitle")
         tag_id = tag.get("id")
         if not isinstance(tag_id, str) or not TAG_ID_RE.fullmatch(tag_id) or tag_id in seen:
             raise ValueError(f"Invalid or duplicate content tag ID: {tag_id!r}")
         seen.add(tag_id)
         if not isinstance(tag.get("label"), str) or not tag["label"].strip():
             raise ValueError(f"Content tag {tag_id!r} requires a non-empty label")
-        for field in ("description", "pageIntro"):
+        for field in ("description", "pageIntro", "pageTitle"):
             if field in tag and (not isinstance(tag[field], str) or not tag[field].strip()):
                 raise ValueError(f"Content tag {tag_id!r} has an invalid {field}")
     return definitions
@@ -111,7 +111,7 @@ def build_artifacts(game: str, definitions: list[dict[str, str]], by_sha: Mappin
         key, body, digest = address("memberships", value)
         artifacts.append((key, value))
         entry = {"id": tag_id, "label": definition["label"]}
-        for field in ("description", "pageIntro"):
+        for field in ("description", "pageIntro", "pageTitle"):
             if field in definition:
                 entry[field] = definition[field]
         entry["membership"] = {"url": f"{cdn_base_url}/{key}", "bytes": len(body), "sha256": digest, "recordingCount": len(hashes)}
