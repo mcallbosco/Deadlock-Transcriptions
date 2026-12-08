@@ -11,6 +11,7 @@
       "source": "generated",
       "model": "gpt-transcribe",
       "tags": [
+        "desperation",
         "djinn"
       ]
     },
@@ -19,7 +20,10 @@
         "deecbf454d122cadab1320bc657bcb6b5f53dda58a594377ce953dad291e0a86"
       ],
       "text": "I need to get out of here…",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "desperation"
+      ]
     },
     {
       "sha256": [
@@ -27,7 +31,10 @@
       ],
       "text": "I won't stop until they're dead.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "desperation"
+      ]
     }
   ]
 }
