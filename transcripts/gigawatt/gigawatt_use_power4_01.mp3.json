@@ -10,7 +10,10 @@
       ],
       "text": "",
       "source": "skippednonspeech",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -19,7 +22,8 @@
       "text": "<laughs>",
       "source": "official",
       "tags": [
-        "laughter"
+        "laughter",
+        "ultimate"
       ]
     }
   ]

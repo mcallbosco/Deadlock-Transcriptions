@@ -12,7 +12,8 @@
       "source": "generated",
       "model": "gpt-transcribe",
       "tags": [
-        "djinn"
+        "djinn",
+        "ultimate"
       ]
     },
     {
@@ -20,7 +21,10 @@
         "24d244b0bd31d47441a86da80ca5575d2cd78edf20563af282bc53c799ee7683"
       ],
       "text": "Teleporting.",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "ultimate"
+      ]
     },
     {
       "sha256": [
@@ -28,7 +32,10 @@
       ],
       "text": "You brought this on yourself.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "ultimate"
+      ]
     }
   ]
 }
