@@ -10,6 +10,7 @@
       "source": "generated",
       "model": "gpt-4o-mini-transcribe",
       "tags": [
+        "desperation",
         "djinn"
       ]
     },
@@ -18,7 +19,10 @@
         "6800c97d05b8a6f598810da9af51172e498814a33325d98e1b387ead645906a5"
       ],
       "text": "It isn't safe here…",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "desperation"
+      ]
     },
     {
       "sha256": [
@@ -26,7 +30,10 @@
       ],
       "text": "I'll fight to my last breath.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "desperation"
+      ]
     },
     {
       "sha256": [
@@ -36,6 +43,7 @@
       "source": "generated",
       "model": "mai-transcribe-2.5",
       "tags": [
+        "desperation",
         "djinn"
       ]
     }

@@ -9,14 +9,20 @@
       ],
       "text": "I stun him.",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
+      "model": "gpt-4o-mini-transcribe",
+      "tags": [
+        "desperation"
+      ]
     },
     {
       "sha256": [
         "5506561dcf38c08cbb3585e0fb34c9326c03003c18268859777212fb34269bd5"
       ],
       "text": "I'll stun 'em!",
-      "source": "official"
+      "source": "official",
+      "tags": [
+        "desperation"
+      ]
     },
     {
       "sha256": [
@@ -24,7 +30,10 @@
       ],
       "text": "I'll stun him.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "desperation"
+      ]
     }
   ]
 }
