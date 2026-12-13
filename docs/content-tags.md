@@ -294,3 +294,15 @@ laughter omitted from their captions. Existing shared-recording and logical-grou
 rules apply. See the [assignment evidence and exclusions](../reports/laughter-tags/README.md).
 The existing content-sync workflow publishes this definition and its memberships
 on merge; no schema migration or frontend change is required.
+
+## Neon Prime Lore
+
+`neon-prime-lore` covers Fracture, its election battle, factions, locations
+and character histories. A line can qualify through its wording and the
+surrounding character exchange. For example, Chrono's victory quip about
+stealing an election makes sense in Fracture, where combat decides the mayor.
+
+Use `prototype-names` for spoken former names. A line can carry both tags.
+Routine pings, mechanics, an early filename, and a character or organization
+that also appears in Deadlock are insufficient on their own.
+See the [review notes and assignments](../reports/neon-prime-lore-tags/README.md).
