@@ -4,11 +4,12 @@
   "revisions": [
     {
       "sha256": [
-        "21f6bd9d91dc99f0e5a678d57885f47952a22171eca82912d7632ec950b044bc"
+        "21f6bd9d91dc99f0e5a678d57885f47952a22171eca82912d7632ec950b044bc",
+        "30a6c6a070270ecfe99fbfc26fd77f21717e2ab2ff62337be0cc14479cad71b9"
       ],
-      "text": "I took a gigawatt.",
+      "text": "They took out Gigawatt!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe",
+      "model": "gpt-6.3-astra",
       "tags": [
         "prototype-names"
       ]
@@ -19,14 +20,6 @@
       ],
       "text": "They took out Seven!",
       "source": "official"
-    },
-    {
-      "sha256": [
-        "30a6c6a070270ecfe99fbfc26fd77f21717e2ab2ff62337be0cc14479cad71b9"
-      ],
-      "text": "They took that gigawatt.",
-      "source": "generated",
-      "model": "mai-transcribe-2.5"
     }
   ]
 }

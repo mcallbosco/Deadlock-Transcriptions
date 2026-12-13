@@ -21930,7 +21930,7 @@
     },
     {
       "id": "typo-warden_upgrade_power2_10",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "My will is indominable.",
@@ -21939,7 +21939,11 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "ee6c546720307b6335c330c8820995ba053301f8dab5291748d9267685b08b15"
+          "38913c5094571db4d51db617dcd194ff007c92acf01438fb149a2bf90241b21f",
+          "4c43a384d56a118fe19c7864fca563b805fb8509eaa18cf937c8b3cf1913875e",
+          "a0572d549ab1c77a9f67b44046825fa0d5f97ea8ff1abbe340a65c420ef78bfd",
+          "ee6c546720307b6335c330c8820995ba053301f8dab5291748d9267685b08b15",
+          "f21be206ce0d1425258b9f284bb87afe40d5c93f78277ad2e149da5e85ad8e3a"
         ]
       },
       "reason": "Correct “indominable” to “indomitable”.",
@@ -28145,6 +28149,55 @@
         "submissionIds": [
           "37574725-0e28-451b-b848-82625f775a2d"
         ]
+      }
+    },
+    {
+      "id": "typo-bebop_close_call_05",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "That was almost was a disaster…",
+      "action": "replace",
+      "replacementText": "That was almost a disaster…",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "7abe62511db97b34cc9ae3e9f38bfff78cfdf92e94721222300dedf2ee5dc856",
+          "a3964669e0d910ee4451861660adebe7f9e950119cdb1bee9d7d38fb0c0c8810",
+          "af143920a59d63a9737754c248884068ed6aaabfa4f128dfc72f901e344908ad"
+        ]
+      },
+      "reason": "Remove the repeated “was” from the subtitle.",
+      "evidence": {
+        "filename": "bebop/bebop_close_call_05.mp3",
+        "audioSha256": "7abe62511db97b34cc9ae3e9f38bfff78cfdf92e94721222300dedf2ee5dc856",
+        "versionId": "deadlock-4147",
+        "sourceCommit": "eedb873bdc880dcec7315433383a4957f346b5df"
+      }
+    },
+    {
+      "id": "typo-prof_win_early_04",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "See what a positive attitude and a neigh limitless supply of ammunition can do?",
+      "action": "replace",
+      "replacementText": "See what a positive attitude and a nigh limitless supply of ammunition can do?",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "38fc54cbb4bd5e898cbf8f9ffd70c02ec59b480c159f30ecc50a3e5aa9282692",
+          "70f7036c28a8a6eb914e3111e799ea416bf323281ea3c4c8d0fb23a2bf0b9e7c",
+          "907ebf383a195849eb9b6536f51236debd79b0ed14af3d5dcddcac538af3f20b",
+          "be86577898344c9ffce9374db38913cee499eb6b1866daf4bf600696b46af719"
+        ]
+      },
+      "reason": "Correct “neigh” to “nigh” in “nigh limitless”.",
+      "evidence": {
+        "filename": "dynamo/prof_win_early_04.mp3",
+        "audioSha256": "38fc54cbb4bd5e898cbf8f9ffd70c02ec59b480c159f30ecc50a3e5aa9282692",
+        "versionId": "deadlock-4147",
+        "sourceCommit": "eedb873bdc880dcec7315433383a4957f346b5df"
       }
     }
   ]

@@ -4,11 +4,12 @@
   "revisions": [
     {
       "sha256": [
-        "40ec400f1145549114009f5aa903d8ca95a2c28c2948fc598d44db741206d3c4"
+        "40ec400f1145549114009f5aa903d8ca95a2c28c2948fc598d44db741206d3c4",
+        "bf4fa0d198bd98c92c5a98a1cfdaaf80ea872160a786c446c23dc60e301fb26e"
       ],
-      "text": "The old man and his stooge must die.",
+      "text": "The Mole Man and his stooge must die!",
       "source": "generated",
-      "model": "gpt-4o-mini-transcribe",
+      "model": "mai-transcribe-2.5",
       "tags": [
         "insults"
       ]
@@ -21,14 +22,6 @@
       ],
       "text": "The tunnel rats need to be stopped.",
       "source": "official"
-    },
-    {
-      "sha256": [
-        "bf4fa0d198bd98c92c5a98a1cfdaaf80ea872160a786c446c23dc60e301fb26e"
-      ],
-      "text": "The Mole Man and his stooge must die!",
-      "source": "generated",
-      "model": "mai-transcribe-2.5"
     }
   ]
 }

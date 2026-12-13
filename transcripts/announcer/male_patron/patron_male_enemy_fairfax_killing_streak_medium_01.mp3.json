@@ -4,22 +4,15 @@
   "revisions": [
     {
       "sha256": [
+        "af842c293651c399372796260aef75e55db12117e28320174f220de7311b9a54",
         "c336c2ff2fb639de9ed5c2dc0867fb47ff89d666255eec48e3d6ede79ff5d338"
-      ],
-      "text": "This Fairfax needs to be dealt with.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe",
-      "tags": [
-        "prototype-names"
-      ]
-    },
-    {
-      "sha256": [
-        "af842c293651c399372796260aef75e55db12117e28320174f220de7311b9a54"
       ],
       "text": "Fairfax needs to be dealt with.",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "mai-transcribe-2.5",
+      "tags": [
+        "prototype-names"
+      ]
     }
   ]
 }
