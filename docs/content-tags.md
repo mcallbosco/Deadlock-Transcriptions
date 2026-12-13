@@ -231,6 +231,16 @@ alone do not establish these subjects. Historical revisions remain independently
 assignable, and identity speculation remains speculation. See the
 [reviewed evidence and boundaries](../reports/hank-moon-troubadour-baroness-tags/README.md).
 
+## Christmas
+
+`christmas` includes Christmas dialogue across game versions, including
+Dynamo’s retired holiday recordings, costume unlocks, greetings, songs,
+gift exchanges, and references to Christmas stories or traditions in
+otherwise unrelated conversations. Review seasonal headlines and shop
+banter in context. A December release date, a mention of cold weather or
+a misspelling of Holliday’s name is insufficient.
+See the [Christmas review](../reports/christmas-tags/README.md).
+
 ## Unique Pings
 
 `unique-pings` (Unique Pings) covers bespoke character dialogue in in-game ping
