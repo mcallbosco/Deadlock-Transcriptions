@@ -4,19 +4,12 @@
   "revisions": [
     {
       "sha256": [
+        "a37e93722a2add282f28894c88cc372ae50d61d56021c7bc4249aa8945fb41a3",
         "ba1763e0c36d38a6f0e5cdd8df83ee179b53108c8783fa77477416914294ab5f"
       ],
-      "text": "I killed the detective!",
+      "text": "They killed the detective!",
       "source": "generated",
-      "model": "mai-transcribe-2.5"
-    },
-    {
-      "sha256": [
-        "a37e93722a2add282f28894c88cc372ae50d61d56021c7bc4249aa8945fb41a3"
-      ],
-      "text": "I killed a detective.",
-      "source": "generated",
-      "model": "mai-transcribe-2.5"
+      "model": "gpt-6.3-astra"
     }
   ]
 }
