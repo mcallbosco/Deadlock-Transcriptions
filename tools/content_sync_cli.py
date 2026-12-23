@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import os
 import sys
@@ -151,15 +152,15 @@ def plan_command(args: argparse.Namespace) -> int:
         baseline=args.baseline,
         repository_name=args.repository_name,
     )
-    write_reports(plan, args.output_json, args.output_markdown)
+    report = write_reports(plan, args.output_json, args.output_markdown)
     if args.output_preview_json:
         args.output_preview_json.parent.mkdir(parents=True, exist_ok=True)
         args.output_preview_json.write_text(
-            json.dumps(build_preview_payload(plan.to_json()), indent=2, ensure_ascii=False)
+            json.dumps(build_preview_payload(report), indent=2, ensure_ascii=False)
             + "\n",
             encoding="utf-8",
         )
-    print(plan.to_markdown())
+    print(plan.to_markdown(report))
     return 0 if plan.deployable else 1
 
 
@@ -228,9 +229,9 @@ def deploy_command(args: argparse.Namespace) -> int:
         baseline=baseline,
         repository_name=args.repository_name,
     )
-    write_reports(plan, args.output_json, args.output_markdown)
+    report = write_reports(plan, args.output_json, args.output_markdown)
     write_backups(plan, args.backup_dir)
-    print(plan.to_markdown())
+    print(plan.to_markdown(report))
     if not plan.deployable:
         if args.result_json:
             args.result_json.parent.mkdir(parents=True, exist_ok=True)
@@ -272,6 +273,8 @@ def deploy_command(args: argparse.Namespace) -> int:
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    # Scanning millions of live catalog objects costs 45 seconds per run and frees next to nothing.
+    gc.disable()
     args = build_parser().parse_args()
     try:
         if args.command == "validate":

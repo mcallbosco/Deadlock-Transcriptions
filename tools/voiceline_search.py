@@ -3,17 +3,13 @@
 from __future__ import annotations
 
 import base64
-import re
 from dataclasses import dataclass
 from itertools import chain
-from typing import Any, Iterable, Iterator, Mapping
+from typing import Any, Iterable, Iterator, Mapping, NamedTuple
 
-from .voiceline_history import build_filename_lineages, normalize_filename
+from .voiceline_history import audio_key_sha256, build_filename_lineages, normalize_filename
 
 
-AUDIO_KEY_RE = re.compile(
-    r"(?:^|/)sha256/[0-9a-f]{2}/(?P<sha>[0-9a-f]{64})\.mp3$"
-)
 SEARCH_INDEX_SCHEMA_VERSION = 1
 NORMAL_DESTINATION = 0
 CONVERSATION_DESTINATION = 1
@@ -42,8 +38,7 @@ class SearchIndexBuild:
     strings: int
 
 
-@dataclass(frozen=True)
-class _Occurrence:
+class _Occurrence(NamedTuple):
     version_index: int
     filename: str
     audio_key: str
@@ -72,10 +67,10 @@ class _StringTable:
 
 
 def _audio_sha(audio_key: str) -> str:
-    match = AUDIO_KEY_RE.search(audio_key.casefold())
-    if match is None:
+    sha = audio_key_sha256(audio_key)
+    if sha is None:
         raise VoiceLineSearchError(f"Invalid content-addressed audio key: {audio_key!r}")
-    return match.group("sha")
+    return sha
 
 
 def _record_fields(record: dict[str, Any]) -> tuple[str, str, str, bool, float | None]:
@@ -405,7 +400,14 @@ def build_search_index(
             by_version.setdefault(occurrence.version_index, []).append(occurrence)
 
         encoded_states: list[list[Any]] = []
+        active: list[tuple[Any, ...]] = []
         for version_index in sorted(by_version):
+            previous = active
+            # Everything except the version itself decides the encoded variants.
+            active = [occurrence[1:] for occurrence in by_version[version_index]]
+            if active == previous and version_index == encoded_states[-1][1] + 1:
+                encoded_states[-1][1] = version_index
+                continue
             by_audio: dict[str, list[_Occurrence]] = {}
             for occurrence in by_version[version_index]:
                 by_audio.setdefault(occurrence.audio_sha256, []).append(occurrence)

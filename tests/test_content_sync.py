@@ -6,6 +6,8 @@ import io
 import json
 import subprocess
 import tempfile
+import threading
+import time
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -59,6 +61,18 @@ class PublicJsonStoreTests(unittest.TestCase):
         self.assertEqual(stored.etag, '"etag"')
         self.assertEqual(urlopen.call_count, 2)
         sleep.assert_called_once_with(0.25)
+
+    def test_retries_closed_connection(self) -> None:
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"value": 1}'
+        response.__enter__.return_value.headers = {}
+        with mock.patch(
+            "tools.content_sync.urllib.request.urlopen",
+            side_effect=[http.client.RemoteDisconnected("closed"), response],
+        ):
+            stored = PublicJsonStore(CDN, retry_delay_seconds=0).get_json("deadlock/release.json")
+
+        self.assertEqual(stored.value, {"value": 1})
 
     def test_retries_truncated_response_without_reusing_partial_bytes(self) -> None:
         interrupted = mock.MagicMock()
@@ -1416,6 +1430,76 @@ class ContentSyncTests(unittest.TestCase):
             ],
         )
         self.assertTrue(result["cursorWritten"])
+
+    def deploy_writes(self, store: MemoryStore, writes: list[PlannedWrite]) -> dict[str, Any]:
+        return deploy_plan(
+            replace(self.target_plan(MemoryStore(self.published())), writes=writes),
+            store,  # type: ignore[arg-type]
+            PublicMemoryStore({write.key: write.value for write in writes}),  # type: ignore[arg-type]
+            StoredJson("cursor", None, None, None),
+            "cursor.json",
+            result_path=self.repo / "result.json",
+        )
+
+    def test_uploads_overlap_within_a_phase_but_not_across_phases(self) -> None:
+        both_uploading = threading.Barrier(2, timeout=10)
+
+        class ObservingStore(MemoryStore):
+            def put_json(self, write: PlannedWrite) -> None:
+                if write.phase == "content":
+                    both_uploading.wait()
+                    time.sleep(0.05)  # An overlapping later phase would overtake now.
+                super().put_json(write)
+
+        store = ObservingStore({})
+        result = self.deploy_writes(
+            store,
+            [
+                PlannedWrite("manifest.json", {}, None, "manifest", "test"),
+                PlannedWrite("a.json", {}, None, "content", "test"),
+                PlannedWrite("b.json", {}, None, "content", "test"),
+                PlannedWrite("release.json", {}, None, "metadata", "test"),
+            ],
+        )
+
+        self.assertEqual(result["status"], "succeeded")
+        self.assertEqual(set(store.events[:2]), {"a.json", "b.json"})
+        self.assertEqual(store.events[2:], ["release.json", "manifest.json", "cursor.json"])
+
+    def test_failed_upload_stops_later_phases_and_keeps_the_cursor(self) -> None:
+        class FailingStore(MemoryStore):
+            def put_json(self, write: PlannedWrite) -> None:
+                if write.key == "b.json":
+                    raise ContentSyncError("another writer changed it")
+                super().put_json(write)
+
+        store = FailingStore({})
+        with self.assertRaisesRegex(ContentSyncError, "another writer changed it"):
+            self.deploy_writes(
+                store,
+                [
+                    PlannedWrite("a.json", {}, None, "content", "test"),
+                    PlannedWrite("b.json", {}, None, "content", "test"),
+                    PlannedWrite("manifest.json", {}, None, "manifest", "test"),
+                ],
+            )
+
+        self.assertEqual(store.events, ["a.json"])
+        result = json.loads((self.repo / "result.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["completedWrites"], ["a.json"])
+
+    def test_planner_reads_each_object_once(self) -> None:
+        self.enable_history("v1")
+        self.commit("configure voice-line history")
+        store = MemoryStore(self.published())
+        with mock.patch.object(store, "get_json", wraps=store.get_json) as get_json:
+            plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+
+        self.assertEqual(plan.history["versions"], 1)
+        keys = [call.args[0] for call in get_json.call_args_list]
+        self.assertCountEqual(keys, set(keys))
+        self.assertEqual(plan.object_reads, len(keys))
 
     def test_public_verification_retries_transient_read_errors(self) -> None:
         write = PlannedWrite(

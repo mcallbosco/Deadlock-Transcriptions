@@ -249,6 +249,18 @@ class TagPublishingTests(unittest.TestCase):
         self.deploy(store, retry)
         self.assertIn("contentTagsCatalogUrl", store.values["deadlock/manifest.json"])
 
+    def test_cached_404_of_a_new_tag_is_purged_before_verification(self):
+        store, plan = self.prepare(["nicknames"])
+        cached_404 = {write.key for write in plan.tag_dependencies}
+        get = store.get_json
+        def cached(key):
+            return StoredJson(key, None, None, None) if key in cached_404 else get(key)
+        def purge(urls, zone_id, token):
+            cached_404.difference_update(url.removeprefix(CDN+"/") for url in urls)
+        with mock.patch.object(store, "get_json", side_effect=cached), mock.patch("tools.content_sync.purge_urls", side_effect=purge), mock.patch("tools.content_sync.time.sleep"):
+            result = self.deploy(store, plan)
+        self.assertEqual(result["status"], "succeeded")
+
     def test_reused_catalogue_must_be_public_before_manifest_switch(self):
         store, plan = self.prepare(["nicknames"])
         for write in plan.sorted_writes():

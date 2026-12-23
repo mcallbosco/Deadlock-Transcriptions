@@ -6,8 +6,14 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import PurePosixPath
-from typing import Any, Iterable, Iterator, Mapping
+from typing import Any, Iterable, Iterator, Mapping, NamedTuple
+
+try:
+    import orjson
+except ImportError:
+    orjson = None  # Slower, but the same JSON.
 
 
 AUDIO_KEY_RE = re.compile(
@@ -58,8 +64,7 @@ class HistoryBuild:
     transcript_lineages_count: int
 
 
-@dataclass(frozen=True)
-class _Occurrence:
+class _Occurrence(NamedTuple):
     version_index: int
     version_id: str
     audio_key: str
@@ -72,13 +77,39 @@ class _Occurrence:
 
 
 def canonical_json(value: Any) -> bytes:
+    if orjson is not None:
+        try:
+            return orjson.dumps(value, option=orjson.OPT_INDENT_2 | orjson.OPT_APPEND_NEWLINE)
+        except TypeError:
+            pass  # For example an integer beyond 64 bits.
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def compact_json(value: Any) -> bytes:
+    if orjson is not None:
+        try:
+            return orjson.dumps(value)
+        except TypeError:
+            pass
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def parse_json(body: bytes) -> Any:
+    if orjson is not None:
+        try:
+            value = orjson.loads(body)
+            if orjson.dumps(value) == body:  # Writing it back proves that nothing was rounded.
+                return value
+        except (TypeError, ValueError):
+            pass
+    return json.loads(body.decode("utf-8-sig"))
 
 
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
+@lru_cache(maxsize=None)  # Consecutive versions share most filenames.
 def normalize_filename(value: str) -> str:
     return PurePosixPath(value.strip().replace("\\", "/")).as_posix().casefold()
 
@@ -88,13 +119,18 @@ def history_shard(filename: str) -> str:
     return f"{digest[0]:02x}"
 
 
+@lru_cache(maxsize=None)  # Consecutive versions share most recordings.
+def audio_key_sha256(audio_key: str) -> str | None:
+    match = AUDIO_KEY_RE.search(audio_key.casefold())
+    return match.group("sha") if match else None
+
+
 def _walk_records(value: Any) -> Iterator[dict[str, Any]]:
     if isinstance(value, dict):
         filename = value.get("filename")
         audio_key = value.get("audioKey")
         if isinstance(filename, str) and isinstance(audio_key, str):
-            match = AUDIO_KEY_RE.search(audio_key.casefold())
-            if match:
+            if audio_key_sha256(audio_key):
                 yield value
         for child in value.values():
             yield from _walk_records(child)
@@ -117,9 +153,8 @@ def _catalog_index(
         if not filename:
             continue
         audio_key = str(record["audioKey"])
-        match = AUDIO_KEY_RE.search(audio_key.casefold())
-        assert match is not None
-        audio_sha = match.group("sha")
+        audio_sha = audio_key_sha256(audio_key)
+        assert audio_sha is not None
         transcript = transcript_states.get(audio_sha)
         if transcript is None:
             raise VoiceLineHistoryError(
@@ -185,14 +220,20 @@ def _periods(
 
     version_states: list[tuple[int, str, list[dict[str, Any]]]] = []
     branched = False
+    active: list[tuple[Any, ...]] = []
+    variants: list[dict[str, Any]] = []
     for version_index in sorted(by_version):
-        by_sha: dict[str, list[_Occurrence]] = {}
-        for occurrence in by_version[version_index]:
-            by_sha.setdefault(occurrence.audio_sha256, []).append(occurrence)
-        variants = [
-            _variant(by_sha[audio_sha])
-            for audio_sha in sorted(by_sha)
-        ]
+        previous = active
+        # Everything except the version itself decides the variants.
+        active = [occurrence[2:] for occurrence in by_version[version_index]]
+        if active != previous:
+            by_sha: dict[str, list[_Occurrence]] = {}
+            for occurrence in by_version[version_index]:
+                by_sha.setdefault(occurrence.audio_sha256, []).append(occurrence)
+            variants = [
+                _variant(by_sha[audio_sha])
+                for audio_sha in sorted(by_sha)
+            ]
         branched = branched or len(variants) > 1
         version_states.append(
             (version_index, by_version[version_index][0].version_id, variants)
@@ -504,10 +545,13 @@ __all__ = [
     "OfficialCatalog",
     "SHARD_COUNT",
     "VoiceLineHistoryError",
+    "audio_key_sha256",
     "build_filename_lineages",
     "build_history",
     "canonical_json",
+    "compact_json",
     "history_shard",
     "normalize_filename",
+    "parse_json",
     "sha256_bytes",
 ]

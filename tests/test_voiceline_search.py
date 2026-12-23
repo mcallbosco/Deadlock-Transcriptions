@@ -138,6 +138,17 @@ class VoiceLineSearchTests(unittest.TestCase):
             "zc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc0",
         )
 
+    def test_absence_starts_a_new_state(self) -> None:
+        returning = line("hero/line.mp3", "ab" * 32, "Same words", "line")
+        other = line("hero/other.mp3", "cd" * 32, "Other words", "other")
+        build = build_search_index(
+            [catalog("v1", [returning]), catalog("v2", [other]), catalog("v3", [returning])],
+            "deadlock",
+            transcript_states(returning, other),
+        )
+        states = build.value["records"][0][2]
+        self.assertEqual([state[:2] for state in states], [[0, 0], [2, 2]])
+
     def test_uses_current_repository_text_instead_of_catalog_correction_history(self) -> None:
         sha = "34" * 32
         stale = line("hero/line.mp3", sha, "They killed Pocket!", "line")
