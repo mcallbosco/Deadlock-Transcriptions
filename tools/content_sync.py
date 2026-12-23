@@ -1487,7 +1487,7 @@ def read_published_correction(record):
         return None
     if (
         not isinstance(metadata, dict)
-        or record.get("transcriptSource") != "official-corrected"
+        or record.get("transcriptSource") not in ("official", "official-corrected")
         or record.get("officialtranscription") is not True
         or metadata.get("language", "english") != "english"
         or not isinstance(metadata.get("originalText"), str)
@@ -2490,7 +2490,12 @@ class ContentSyncPlanner:
                             manual = TranscriptState(current[0], "manual")
                             selected = ((manual,), manual)
                         metadata = record.get("transcriptCorrection")
-                        legacy_correction = isinstance(metadata, dict) and not legacy_correction_fields.isdisjoint(metadata)
+                        # Rewrite corrections in another form: with fields that are no longer published,
+                        # or with the plain "official" source that Build 4147 was published with.
+                        legacy_correction = eligible and isinstance(metadata, dict) and (
+                            record.get("transcriptSource") == "official"
+                            or not legacy_correction_fields.isdisjoint(metadata)
+                        )
                         if selected is None and not (eligible and (rule_changes or legacy_correction)):
                             continue
                         current_metadata = None
@@ -2528,7 +2533,7 @@ class ContentSyncPlanner:
                             for candidate in expected_old
                         ]
                         comparable_metadata = current_metadata
-                        if legacy_correction and current_metadata:
+                        if legacy_correction:
                             comparable_metadata = {
                                 field: value for field, value in current_metadata.items()
                                 if field not in legacy_correction_fields
@@ -2539,13 +2544,16 @@ class ContentSyncPlanner:
                         reason = ""
                         current_manual = eligible and record.get("transcriptSource") == "manual"
                         desired_manual = eligible and desired.manual
-                        if (current, current_metadata, current_manual) == (desired_published, desired_metadata, desired_manual):
+                        matches_target = (current, comparable_metadata, current_manual) == (
+                            desired_published, desired_metadata, desired_manual
+                        )
+                        if matches_target and not legacy_correction:
                             status = "noop"
                             plan.noop_records += 1
                         elif baseline:
                             status = "baseline_update"
                             object_updates += 1
-                        elif (current, comparable_metadata) in expected_published:
+                        elif matches_target or (current, comparable_metadata) in expected_published:
                             status = "update"
                             object_updates += 1
                         else:

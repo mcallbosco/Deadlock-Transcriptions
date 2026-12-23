@@ -139,3 +139,29 @@ Reviewed filename lineage overrides live in
 a history-pipeline input: review the filename groups, run `history-dry-run`, then
 run `history-reconcile`. The reconciliation rebuilds history shards and the
 site-wide search index from the same manual lineage edges.
+
+## Uploads from the desktop publisher
+
+The desktop publisher uploads the captions and configuration that it copied from its
+transcript checkout when the version was last processed. If that checkout was behind
+`main`, or had changes that never reached `main`, the published files differ from Git.
+Incremental syncs do not repair this, because they only compare what changed in Git, and
+the next edit of an affected caption or file is blocked as a conflict.
+
+1. Before **Process VPK / regenerate content**, pull `main` into the checkout. Local
+   changes of captions are published too: merge the ones that should stay and discard the
+   others.
+2. After the upload, merge what was published from the checkout:
+   - Captions that processing added, and for the newest version also those it changed. An
+     older version writes its older subtitles over the current ones: discard those.
+   - `categories.json` and `character-names.json` of the game and of the version. The
+     version's own files are rejected before the version is published.
+   - Generator inputs, such as `character-mappings.json` and the version's
+     `audio-filename-overrides.json`. They need an
+     [approval](../README.md#acknowledging-completed-structural-regeneration).
+3. After the last upload, including unhiding or promoting the version, run
+   `baseline-dry-run`. `Record updates` should be 0 and all direct configuration `noop`.
+   Configuration that Git does not have is not listed.
+4. If something differs, `baseline-deploy` publishes what is in Git. Where the site is
+   right, merge the published version into `main` first. The summary shows only the first
+   200 records; `deployment-plan.json` in the run's artifact has all of them.
