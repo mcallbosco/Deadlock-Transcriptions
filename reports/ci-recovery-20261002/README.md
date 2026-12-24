@@ -25,3 +25,15 @@ catalogs, including rebuilding history/lineage metadata for the transcript edito
 The published `cns-rat` release is also added to the chronological official history
 version list. Its omission prevented history/lineage regeneration even after resolving
 the transcript conflicts and acknowledging the completed structural regeneration.
+
+## December 23: filename overrides of `deadlock-27609124`
+
+The December 22 upload used an `audio-filename-overrides.json` that was never
+committed. It was recovered from the checkout that made the upload. One entry differs
+from that file: `yamato_select_03-imported` is parsed as `yamato_select_03_alt_01`, as
+in `ognb`, because the original value would give the recording the official subtitle of
+a different line ("Speaks Japanese") when the version is processed again.
+
+With this file and the Broker rule of VLViewer-DL-Organizer, the speaker and topic tree
+and the conversations rebuilt from the published file names equal the published ones
+(0 of 83,130 files differ, at content revision 7). The approval covers only this file.
