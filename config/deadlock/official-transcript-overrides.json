@@ -28199,6 +28199,31 @@
         "versionId": "deadlock-4147",
         "sourceCommit": "eedb873bdc880dcec7315433383a4957f346b5df"
       }
+    },
+    {
+      "id": "otc-62c838f2-b49d-4920-9fc4-23687fefb16d",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They dropped McGinnis!",
+      "action": "replace",
+      "replacementText": "They took out McGinnis!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "b745f43a54201809d1ca7f430411b01ab05b3129379bd90fd310bbdaf4f10ca9"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "lash/lash_ally_forge_killed_in_lane_01.mp3",
+        "audioSha256": "b745f43a54201809d1ca7f430411b01ab05b3129379bd90fd310bbdaf4f10ca9",
+        "versionId": "deadlock-27609124",
+        "sourceCommit": "75b1ef18bfaaf6144432199d04ebe8074daba256",
+        "submissionIds": [
+          "62c838f2-b49d-4920-9fc4-23687fefb16d"
+        ]
+      }
     }
   ]
 }
