@@ -311,6 +311,9 @@ class ContentSyncTests(unittest.TestCase):
         from test_official_transcript_overrides import rule
 
         store = MemoryStore(self.published())
+        voice_key = "deadlock/versions/v1/voicelines.json"
+        get_line = lambda: store.values[voice_key]["hero"]["lines"][0]
+        get_line()["transcriptSource"] = "official"
         raw = self.transcript_path.read_bytes()
         catalog_path = self.repo / CATALOG_PATH
         self.write_json(catalog_path, {
@@ -324,29 +327,55 @@ class ContentSyncTests(unittest.TestCase):
         self.assertTrue(plan.deployable, plan.to_markdown())
         for write in plan.sorted_writes():
             store.put_json(write)
-        voice_key = "deadlock/versions/v1/voicelines.json"
-        get_line = lambda: store.values[voice_key]["hero"]["lines"][0]
         self.assertEqual(get_line()["transcription"], "new text")
-        self.assertEqual(get_line()["transcriptCorrection"]["originalText"], "old text")
+        self.assertEqual(get_line()["transcriptSource"], "official-corrected")
+        self.assertEqual(get_line()["transcriptCorrection"], {"ruleId": "recording", "originalText": "old text"})
         repeated = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
         self.assertTrue(repeated.deployable, repeated.to_markdown())
         self.assertEqual(repeated.writes, [])
 
-        get_line()["transcriptCorrection"].update(ruleRevision=1, language="english")
-        store.bodies[voice_key] = compact_json(store.values[voice_key])
-        migrated = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
-        self.assertTrue(migrated.deployable, migrated.to_markdown())
-        for write in migrated.sorted_writes():
-            store.put_json(write)
-        self.assertEqual(get_line()["transcriptCorrection"], {"ruleId": "recording", "originalText": "old text"})
+        def published_as(*changes):
+            other = copy.deepcopy(store)
+            for change in changes:
+                change(other.values[voice_key]["hero"]["lines"][0])
+            other.bodies[voice_key] = compact_json(other.values[voice_key])
+            return other
+
+        other_forms = {
+            "fields that are no longer published": lambda line: line["transcriptCorrection"].update(
+                ruleRevision=1, language="english"
+            ),
+            "plain official source": lambda line: line.update(transcriptSource="official"),
+        }
+        other_rule = lambda line: line["transcriptCorrection"].update(ruleId="other-rule")
+        for form, change in other_forms.items():
+            for scope in ({"base": approved}, {"base": self.base}, {"baseline": True}):
+                with self.subTest(form=form, **scope):
+                    other = published_as(change)
+                    migrated = ContentSyncPlanner(self.repo, other, cdn_base_url=CDN).build(**scope)
+                    self.assertTrue(migrated.deployable, migrated.to_markdown())
+                    for write in migrated.sorted_writes():
+                        other.put_json(write)
+                    self.assertEqual(other.values[voice_key]["hero"]["lines"][0], get_line())
+                    repeated = ContentSyncPlanner(self.repo, other, cdn_base_url=CDN).build(**scope)
+                    self.assertTrue(repeated.deployable, repeated.to_markdown())
+                    self.assertEqual(repeated.writes, [])
+                    if "base" in scope:
+                        drifted = published_as(change, other_rule)
+                        blocked = ContentSyncPlanner(self.repo, drifted, cdn_base_url=CDN).build(**scope)
+                        self.assertEqual(blocked.conflict_count, 1, blocked.to_markdown())
         catalog_path.unlink()
         self.commit("withdraw correction")
-        withdrawn = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=approved)
-        self.assertTrue(withdrawn.deployable, withdrawn.to_markdown())
-        for write in withdrawn.sorted_writes():
-            store.put_json(write)
-        self.assertEqual(get_line()["transcription"], "old text")
-        self.assertNotIn("transcriptCorrection", get_line())
+        for form, change in {"current form": lambda line: None, **other_forms}.items():
+            with self.subTest(withdrawn=form):
+                other = published_as(change)
+                withdrawn = ContentSyncPlanner(self.repo, other, cdn_base_url=CDN).build(base=approved)
+                self.assertTrue(withdrawn.deployable, withdrawn.to_markdown())
+                for write in withdrawn.sorted_writes():
+                    other.put_json(write)
+                line = other.values[voice_key]["hero"]["lines"][0]
+                self.assertEqual(line["transcription"], "old text")
+                self.assertNotIn("transcriptCorrection", line)
         self.assertEqual(self.transcript_path.read_bytes(), raw)
 
     def test_upstream_edit_stops_latest_correction_and_preserves_older_occurrence(self):

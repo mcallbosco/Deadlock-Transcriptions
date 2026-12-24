@@ -190,6 +190,8 @@ the existing object is read back and proven byte-equivalent as JSON.
 7. Verify that the history manifest contains the hidden version's exact
    `voiceLineSha256` and `conversationSha256`.
 8. Unhide or promote the version.
+9. Compare the uploads with Git as described in
+   [Uploads from the desktop publisher](content-sync-operations.md#uploads-from-the-desktop-publisher).
 
 The history-only mode requires the private transcript cursor to equal the
 checked-out target commit. It does not advance or bypass pending transcript
