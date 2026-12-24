@@ -1,14 +1,19 @@
 from __future__ import annotations
 
+import json
 import unittest
+from unittest import mock
 
+from tools import voiceline_history
 from tools.voiceline_history import (
     OfficialCatalog,
     VoiceLineHistoryError,
     build_history,
     canonical_json,
+    compact_json,
     history_shard,
     normalize_filename,
+    parse_json,
     sha256_bytes,
 )
 
@@ -50,6 +55,26 @@ def record(filename: str, sha: str, voiceline_id: str = "duplicate-id") -> dict:
         "audioKey": f"sha256/{sha[:2]}/{sha}.mp3",
         "transcription": "catalog text is not authoritative",
     }
+
+
+class JsonTests(unittest.TestCase):
+    def test_json_matches_the_standard_library(self) -> None:
+        values = [
+            {"text": "“Zoë” \u2028 </b>\t\x7f", "empty": [{}, [], ""], "flags": [None, True, False]},
+            {"durations": [0, -1, 1.0, 0.1, 2.675, 1234.5678, 1 / 3], "size": 2**63 - 1},
+            {"beyond 64 bits": 2**70 + 1},
+        ]
+        for library in (voiceline_history.orjson, None):
+            with mock.patch.object(voiceline_history, "orjson", library):
+                for value in values:
+                    compact = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
+                    indented = (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
+                    self.assertEqual(compact_json(value), compact)
+                    self.assertEqual(canonical_json(value), indented)
+                    for body in (compact, indented, b"\xef\xbb\xbf" + compact):
+                        self.assertEqual(parse_json(body), value)
+                with self.assertRaises(json.JSONDecodeError):
+                    parse_json(b'{"cut": ')
 
 
 class VoiceLineHistoryTests(unittest.TestCase):

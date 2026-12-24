@@ -7,6 +7,7 @@ on:
       - "transcripts/**"
       - "config/deadlock/**"
       - "schema.json"
+      - "requirements-ci.txt"
       - "tools/**"
       - "tests/**"
       - ".github/workflows/**"
@@ -25,7 +26,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 2147483647 # Complete history; 0 would also fetch every other branch.
           persist-credentials: false
 
       - name: Set up Python
@@ -48,6 +49,8 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          # The checkout left no branches; without a tip, Git would download everything again.
+          git fetch --no-tags --negotiation-tip=HEAD origin "$PR_BASE"
           base_commit="$(git merge-base "$PR_BASE" "$PR_HEAD")"
           echo "BASE_COMMIT=$base_commit" >> "$GITHUB_ENV"
 

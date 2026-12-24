@@ -8,9 +8,7 @@ recording-inventory compiler is available.
 
 from __future__ import annotations
 
-import copy
 import gzip
-import hashlib
 import http.client
 import json
 import os
@@ -20,8 +18,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from functools import lru_cache
+from itertools import groupby
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Iterator
 
@@ -38,17 +39,20 @@ from .voiceline_history import (
     TRANSCRIPT_LINEAGE_SCHEMA_VERSION,
     OfficialCatalog,
     VoiceLineHistoryError,
+    audio_key_sha256,
     build_history,
+    canonical_json,
+    compact_json,
     normalize_filename,
+    parse_json,
+    sha256_bytes,
 )
 from .voiceline_search import SearchCatalog, VoiceLineSearchError, build_search_index
 
 MUTABLE_JSON_CACHE_CONTROL = "public, max-age=0, must-revalidate"
 IMMUTABLE_JSON_CACHE_CONTROL = "public, max-age=31536000, immutable"
+PARALLEL_REQUESTS = 16
 TRANSCRIPT_SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-AUDIO_KEY_RE = re.compile(
-    r"(?:^|/)sha256/[0-9a-f]{2}/(?P<sha>[0-9a-f]{64})\.mp3$"
-)
 VERSION_CONFIG_RE = re.compile(
     r"^config/(?P<game>[a-z0-9-]+)/versions/(?P<version>[a-z0-9][a-z0-9._-]*)/"
     r"(?P<name>categories|character-names)\.json$"
@@ -96,20 +100,13 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def canonical_json(value: Any) -> bytes:
-    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def compact_json(value: Any) -> bytes:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-
-
-def sha256_bytes(value: bytes) -> str:
-    return hashlib.sha256(value).hexdigest()
-
-
 def json_copy(value: Any) -> Any:
-    return copy.deepcopy(value)
+    """Copy three times faster than deepcopy; a JSON round trip would duplicate the strings."""
+    if isinstance(value, dict):
+        return {key: json_copy(child) for key, child in value.items()}
+    if isinstance(value, list):
+        return [json_copy(child) for child in value]
+    return value
 
 
 @dataclass(frozen=True)
@@ -391,6 +388,7 @@ class SyncPlan:
         )
 
     def to_json(self) -> dict[str, Any]:
+        writes = [item.to_json() for item in self.sorted_writes()]
         return {
             "schemaVersion": 1,
             "mode": "baseline" if self.baseline else "incremental",
@@ -422,7 +420,7 @@ class SyncPlan:
                 "affectedVersions": len(self.affected_versions),
                 "objectsRead": self.object_reads,
                 "writes": len(self.writes),
-                "writeBytes": sum(len(item.body()) for item in self.writes),
+                "writeBytes": sum(item["bytes"] for item in writes),
             },
             "affectedVersions": self.affected_versions,
             "versionRevisions": self.version_revisions,
@@ -431,12 +429,13 @@ class SyncPlan:
             "recordChanges": self.record_changes,
             "configChanges": self.config_changes,
             "unmatchedHashes": self.unmatched_hashes,
-            "writes": [item.to_json() for item in self.sorted_writes()],
+            "writes": writes,
         }
 
-    def to_markdown(self) -> str:
+    def to_markdown(self, data: dict[str, Any] | None = None) -> str:
+        """Render the report; pass an existing to_json() result to avoid building it again."""
         state = "Deployable" if self.deployable else "Blocked"
-        data = self.to_json()
+        data = data or self.to_json()
         summary = data["summary"]
         lines = [
             f"# VLViewer content sync: {state}",
@@ -584,12 +583,12 @@ class PublicJsonStore:
                     raise ContentSyncError(
                         f"Could not read {self.url(key)}: HTTP {exc.code}"
                     ) from exc
-            except (urllib.error.URLError, TimeoutError, http.client.IncompleteRead) as exc:
+            except (OSError, http.client.HTTPException) as exc:
                 if attempt == self.read_attempts:
                     raise ContentSyncError(f"Could not read {self.url(key)}: {exc}") from exc
             time.sleep(self.retry_delay_seconds * attempt)
         try:
-            value = json.loads(body.decode("utf-8-sig"))
+            value = parse_json(body)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ContentSyncError(f"Public JSON is invalid at {self.url(key)}: {exc}") from exc
         if not isinstance(value, dict):
@@ -633,7 +632,10 @@ class R2JsonStore:
             aws_access_key_id=access_key,
             aws_secret_access_key=secret_key,
             region_name="auto",
-            config=Config(retries={"max_attempts": 4, "mode": "standard"}),
+            config=Config(
+                retries={"max_attempts": 4, "mode": "standard"},
+                max_pool_connections=PARALLEL_REQUESTS,
+            ),
         )
         return self._client
 
@@ -657,7 +659,7 @@ class R2JsonStore:
             raise ContentSyncError(f"Could not read r2://{self.bucket}/{key}: {exc}") from exc
         body = response["Body"].read()
         try:
-            value = json.loads(body.decode("utf-8-sig"))
+            value = parse_json(body)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ContentSyncError(f"R2 JSON is invalid at {key}: {exc}") from exc
         if not isinstance(value, dict):
@@ -805,6 +807,7 @@ def changed_paths(repo: Path, base: str, target: str) -> list[str]:
     )
 
 
+@lru_cache(maxsize=None)  # Planning reads every changed transcript twice.
 def read_git_json(repo: Path, ref: str, path: str) -> dict[str, Any] | None:
     result = subprocess.run(
         ["git", "-C", str(repo), "show", f"{ref}:{path}"],
@@ -836,12 +839,14 @@ def read_worktree_json(repo: Path, path: str) -> dict[str, Any] | None:
     return value
 
 
-def _transcript_files(root: Path) -> Iterator[Path]:
-    for directory, names, files in os.walk(root):
+def _transcript_files(repo: Path) -> Iterator[tuple[str, str]]:
+    """Yield each transcript's location and repository path; Path objects would double the time."""
+    for directory, names, files in os.walk(repo / "transcripts"):
         names.sort()
+        prefix = Path(directory).relative_to(repo).as_posix()
         for name in sorted(files):
             if name.lower().endswith(".json"):
-                yield Path(directory) / name
+                yield os.path.join(directory, name), f"{prefix}/{name}"
 
 
 def _document_states(
@@ -1303,11 +1308,11 @@ def validate_repository(repo: Path, game: str = "deadlock") -> RepositoryValidat
         return report
 
     documents: dict[str, dict[str, Any]] = {}
-    for path in _transcript_files(transcripts):
-        relative = path.relative_to(repo).as_posix()
+    for path, relative in _transcript_files(repo):
         report.transcript_files += 1
         try:
-            document = json.loads(path.read_text(encoding="utf-8-sig"))
+            with open(path, "rb") as file:
+                document = json.loads(file.read().decode("utf-8-sig"))
         except (OSError, json.JSONDecodeError) as exc:
             report.errors.append(f"Invalid JSON in {relative}: {exc}")
             continue
@@ -1445,25 +1450,28 @@ def walk_audio_records(
         override = value.get("audioUrl")
         if version_audio is not None and isinstance(override, str) and re.match(r"https?://", override.strip(), re.I):
             audio_key = re.split(r"[?#]", override.strip(), maxsplit=1)[0]
-        match = AUDIO_KEY_RE.search(audio_key.casefold()) if isinstance(audio_key, str) else None
-        digest = match.group("sha") if match else None
+        digest = audio_key_sha256(audio_key) if isinstance(audio_key, str) else None
         if version_audio is not None and not audio_key:
             filename = value.get("filename")
             if isinstance(filename, str) and filename.lower().endswith(".mp3"):
                 local_path = PurePosixPath(filename.strip().replace("\\", "/")).as_posix()
                 entry = version_audio.get(f"audio/{local_path}")
                 digest = entry.get("sha256") if isinstance(entry, dict) else None
-        if isinstance(digest, str) and TRANSCRIPT_SHA_RE.fullmatch(digest):
+                if not isinstance(digest, str) or not TRANSCRIPT_SHA_RE.fullmatch(digest):
+                    digest = None
+        if digest:
             yield value, path, digest
         elif version_audio is not None and "silent" in value and isinstance(value.get("filename"), str):
             # An unkeyed replacement can still carry a flag from its old audio.
             yield value, path, ""
         for key, child in value.items():
-            escaped = key.replace("~", "~0").replace("/", "~1")
-            yield from walk_audio_records(child, f"{path}/{escaped}", version_audio=version_audio)
+            if isinstance(child, (dict, list)):
+                escaped = key.replace("~", "~0").replace("/", "~1")
+                yield from walk_audio_records(child, f"{path}/{escaped}", version_audio=version_audio)
     elif isinstance(value, list):
         for index, child in enumerate(value):
-            yield from walk_audio_records(child, f"{path}/{index}", version_audio=version_audio)
+            if isinstance(child, (dict, list)):
+                yield from walk_audio_records(child, f"{path}/{index}", version_audio=version_audio)
 
 
 def published_state(record: dict[str, Any]) -> tuple[Any, bool]:
@@ -1604,6 +1612,15 @@ def load_regeneration_approvals(path: Path | None) -> dict[str, dict[str, Any]]:
     return approvals
 
 
+def _mutable_json_names(inventory: dict[str, Any] | None) -> list[str]:
+    files = (inventory or {}).get("files")
+    return [
+        name
+        for name, info in (files.items() if isinstance(files, dict) else ())
+        if name.endswith(".json") and isinstance(info, dict) and info.get("mutable") is True
+    ]
+
+
 class ContentSyncPlanner:
     def __init__(
         self,
@@ -1621,12 +1638,30 @@ class ContentSyncPlanner:
         self.conflict_approvals = frozenset(conflict_approvals)
         self.regeneration_approvals = regeneration_approvals or {}
         self.loaded: dict[str, StoredJson] = {}
-        self.uncached_reads = 0
 
     def load(self, key: str) -> StoredJson:
         if key not in self.loaded:
             self.loaded[key] = self.store.get_json(key)
         return self.loaded[key]
+
+    def preload(self, keys: Iterable[str]) -> None:
+        """Read objects in parallel, so that load() finds them."""
+        with ThreadPoolExecutor(PARALLEL_REQUESTS) as pool:
+            list(pool.map(self.load, dict.fromkeys(keys)))
+
+    def _preload_versions(self, version_entries: dict[str, dict[str, Any]]) -> None:
+        """Read what _plan_json_minification checks in every version."""
+        prefixes = [f"{self.game}/versions/{version_id}" for version_id in version_entries]
+        self.preload(
+            f"{prefix}/{name}"
+            for prefix in prefixes
+            for name in ("publish-inventory.json", "release.json")
+        )
+        self.preload(
+            f"{prefix}/{name}"
+            for prefix in prefixes
+            for name in _mutable_json_names(self.load(f"{prefix}/publish-inventory.json").value)
+        )
 
     def add_write(
         self,
@@ -1695,11 +1730,7 @@ class ContentSyncPlanner:
             if not isinstance(files, dict):
                 plan.errors.append(f"Version {version_id} inventory has no files object.")
                 continue
-            keys = {
-                f"{prefix}/{name}"
-                for name, info in files.items()
-                if name.endswith(".json") and isinstance(info, dict) and info.get("mutable") is True
-            }
+            keys = {f"{prefix}/{name}" for name in _mutable_json_names(inventory)}
             for field in ("voiceLineUrl", "conversationUrl", "categoriesUrl", "characterNamesUrl"):
                 if url := entry.get(field):
                     keys.add(key_from_url(url, self.cdn_base_url))
@@ -1759,7 +1790,7 @@ class ContentSyncPlanner:
         return True
 
     def finish(self, plan: SyncPlan) -> SyncPlan:
-        plan.object_reads = len(self.loaded) + self.uncached_reads
+        plan.object_reads = len(self.loaded)
         return plan
 
     def _revision_changes(
@@ -1976,9 +2007,7 @@ class ContentSyncPlanner:
                     if write is not None:
                         value = write.value
                     else:
-                        stored = self.store.get_json(key)
-                        self.uncached_reads += 1
-                        value = stored.value
+                        value = self.load(key).value
                     if value is None:
                         raise VoiceLineHistoryError(
                             f"Published {input_name} history input does not exist: {key}"
@@ -2280,19 +2309,20 @@ class ContentSyncPlanner:
                 if current is None:
                     plan.errors.append(f"Published recording object does not exist: {key}")
                     continue
+                # The flags rarely change, and copying every catalog takes seconds.
+                if not any(
+                    record.get("silent") is not True if sha in hashes else "silent" in record
+                    for record, _, sha in walk_audio_records(current, version_audio=version_audio)
+                ):
+                    continue
                 desired = json_copy(current)
-                changed = False
                 for record, _, sha in walk_audio_records(desired, version_audio=version_audio):
                     if sha in hashes:
-                        if record.get("silent") is not True:
-                            record["silent"] = True
-                            changed = True
-                    elif "silent" in record:
-                        del record["silent"]
-                        changed = True
-                if changed:
-                    self.add_write(plan, key, desired, "content", f"Project silent recordings for {version_id}")
-                    logical_version_keys.setdefault(version_id, set()).add(key)
+                        record["silent"] = True
+                    else:
+                        record.pop("silent", None)
+                self.add_write(plan, key, desired, "content", f"Project silent recordings for {version_id}")
+                logical_version_keys.setdefault(version_id, set()).add(key)
 
     def _plan_content_tags(
         self, plan: SyncPlan, manifest: dict[str, Any],
@@ -2307,6 +2337,7 @@ class ContentSyncPlanner:
         definitions = validate_definitions(json.loads(path.read_text(encoding="utf-8-sig")), self.game)
         by_sha = {sha: occurrences[0].state.tags for sha, occurrences in plan.validation.by_sha.items()}
         artifacts = build_artifacts(self.game, definitions, by_sha, self.cdn_base_url)
+        self.preload(key for key, _value in artifacts)
         changed_artifacts = 0
         for key, value in artifacts:
             phase = "tag-catalog" if "/catalog/" in key else "tag-membership"
@@ -2443,6 +2474,7 @@ class ContentSyncPlanner:
         if plan.errors:
             return self.finish(plan)
 
+        self._preload_versions(version_entries)
         logical_version_keys: dict[str, set[str]] = {}
         matched_hashes: set[str] = set()
         empty_catalog = {"schemaVersion": 1, "game": "deadlock", "rules": []}
@@ -2898,42 +2930,36 @@ def purge_urls(urls: Iterable[str], zone_id: str, token: str) -> None:
 def verify_public_writes(
     writes: Iterable[PlannedWrite],
     public_store: PublicJsonStore,
-    attempts: int = 5,
-    sleep_fn: Callable[[float], None] = time.sleep,
+    attempts: int = 10,  # Gives a slow CDN purge up to 55 seconds.
+    sleep_fn: Callable[[float], None] | None = None,
 ) -> None:
+    def find_error(write: PlannedWrite) -> str | None:
+        try:
+            observed = public_store.get_json(write.key)
+        except ContentSyncError as exc:
+            return str(exc)
+        if observed.value != write.value:
+            return "public JSON does not match the planned value"
+        if write.compact and observed.body != write.body():
+            return "public JSON does not match the planned compact bytes"
+        return None
+
     pending = [item for item in writes if item.public]
-    last_errors: dict[str, str] = {}
     for attempt in range(attempts):
-        failures: list[PlannedWrite] = []
-        for write in pending:
-            try:
-                observed = public_store.get_json(write.key)
-            except ContentSyncError as exc:
-                failures.append(write)
-                last_errors[write.key] = str(exc)
-                continue
-            if observed.value != write.value:
-                failures.append(write)
-                last_errors[write.key] = "public JSON does not match the planned value"
-            elif write.compact and observed.body != write.body():
-                failures.append(write)
-                last_errors[write.key] = "public JSON does not match the planned compact bytes"
-            else:
-                last_errors.pop(write.key, None)
+        with ThreadPoolExecutor(PARALLEL_REQUESTS) as pool:
+            results = zip(pending, pool.map(find_error, pending))
+            failures = [(write, error) for write, error in results if error is not None]
         if not failures:
             return
-        pending = failures
+        pending = [write for write, _error in failures]
         if attempt + 1 < attempts:
-            sleep_fn(min(2**attempt, 8))
+            (sleep_fn or time.sleep)(min(2**attempt, 8))
             continue
-        keys = [item.key for item in failures]
-        details = "; ".join(
-            f"{key}: {last_errors[key]}" for key in keys[:5] if key in last_errors
-        )
+        details = "; ".join(f"{write.key}: {error}" for write, error in failures[:5])
         raise ContentSyncError(
             "Public CDN verification failed for: "
-            + ", ".join(keys[:20])
-            + (f". Last errors: {details}" if details else "")
+            + ", ".join(write.key for write in pending[:20])
+            + f". Last errors: {details}"
         )
 
 
@@ -2970,21 +2996,24 @@ def deploy_plan(
             encoding="utf-8",
         )
 
+    def upload(write: PlannedWrite) -> None:
+        store.put_json(write)
+        result["completedWrites"].append(write.key)
+
     save_result()
     try:
-        memberships_verified = False
-        tags_verified = False
-        for write in writes:
-            if write.phase == "tag-catalog" and not memberships_verified:
-                verify_public_writes((item for item in plan.tag_dependencies if item.phase == "tag-membership"), public_store)
-                memberships_verified = True
-            if write.phase == "manifest" and not tags_verified:
+        # Later phases point at earlier ones; only writes of the same phase may overlap.
+        for phase, group in groupby(writes, key=lambda item: item.phase):
+            if phase in {"tag-catalog", "manifest"}:
                 # Include reused objects: an interrupted run may already have uploaded them.
-                verify_public_writes(plan.tag_dependencies, public_store)
-                tags_verified = True
-            store.put_json(write)
-            result["completedWrites"].append(write.key)
-            save_result()
+                tags = [item for item in plan.tag_dependencies if item.phase != phase]
+                # The pull request's plan asked for new tag objects before they existed,
+                # and the CDN remembers the 404 for minutes.
+                purge_urls((public_store.url(item.key) for item in tags), zone_id, purge_token)
+                verify_public_writes(tags, public_store)
+            with ThreadPoolExecutor(PARALLEL_REQUESTS) as pool:
+                for _ in pool.map(upload, group):  # An error cancels what has not started by then.
+                    save_result()
         public_urls = [public_store.url(item.key) for item in writes if item.public]
         result["purgeAttempted"] = bool(public_urls and zone_id and purge_token)
         if zone_id and purge_token:
@@ -3030,16 +3059,18 @@ def deploy_plan(
         raise
 
 
-def write_reports(plan: SyncPlan, json_path: Path | None, markdown_path: Path | None) -> None:
+def write_reports(
+    plan: SyncPlan, json_path: Path | None, markdown_path: Path | None
+) -> dict[str, Any]:
+    """Write the requested reports and return the JSON report."""
+    data = plan.to_json()
     if json_path:
         json_path.parent.mkdir(parents=True, exist_ok=True)
-        json_path.write_text(
-            json.dumps(plan.to_json(), indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+        json_path.write_bytes(canonical_json(data))
     if markdown_path:
         markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        markdown_path.write_text(plan.to_markdown(), encoding="utf-8")
+        markdown_path.write_text(plan.to_markdown(data), encoding="utf-8")
+    return data
 
 
 def write_backups(plan: SyncPlan, backup_dir: Path | None) -> None:

@@ -79,7 +79,7 @@ jobs:
       - name: Check out target transcript commit
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          fetch-depth: 0
+          fetch-depth: 2147483647 # Complete history; 0 would also fetch every other branch.
           persist-credentials: false
 
       - name: Set up Python
