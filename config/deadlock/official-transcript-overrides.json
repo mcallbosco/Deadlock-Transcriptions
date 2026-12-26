@@ -28999,6 +28999,106 @@
           "ec085d6b-2eee-4711-b5d5-bdcee5aa4b0a"
         ]
       }
+    },
+    {
+      "id": "otc-20abea38-18c2-4794-bd97-7eb0b48a58af",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "I get it, if I could sleep in a bottle I would to.",
+      "action": "replace",
+      "replacementText": "I get it, if I could sleep in a bottle I would too.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "af01e7e74226c1f5cc6868b2eae2815a5cb99bd83f54e50d73b092e6e2c6bd50"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "familiar/familiar_match_start_familiar_mirage_convo01_05.mp3",
+        "audioSha256": "af01e7e74226c1f5cc6868b2eae2815a5cb99bd83f54e50d73b092e6e2c6bd50",
+        "versionId": "deadlock-27609124",
+        "sourceCommit": "0cf10d04cc8a0cea8fe62573bb624f0e88072a8c",
+        "submissionIds": [
+          "20abea38-18c2-4794-bd97-7eb0b48a58af"
+        ]
+      }
+    },
+    {
+      "id": "otc-cc5ccf39-0044-43c8-b53f-a8752f1f7252",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "A handsome sonofabitch in a Santa Hat was seen throwing knives in Midtown.  Could it be Shiv? Yes.  Yes it's Shiv.",
+      "action": "replace",
+      "replacementText": "A handsome sonofabitch in a Santa Hat has been seen throwing knives in Midtown.  Could it be Shiv? Yes.  Yes it's Shiv.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "8177955d2e8b6f87d056a99ae543763faa9c4690b0c228b48691df78620a4838"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "seasonal/newscaster_seasonal_shiv_unlock_01.mp3",
+        "audioSha256": "8177955d2e8b6f87d056a99ae543763faa9c4690b0c228b48691df78620a4838",
+        "versionId": "deadlock-27609124",
+        "sourceCommit": "0cf10d04cc8a0cea8fe62573bb624f0e88072a8c",
+        "submissionIds": [
+          "cc5ccf39-0044-43c8-b53f-a8752f1f7252"
+        ]
+      }
+    },
+    {
+      "id": "otc-cc11ca53-9e96-43b1-b559-3fe2683f282c",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "I must prepare for the hunt.",
+      "action": "replace",
+      "replacementText": "Was it something I said?",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "aef174298a03f75ec8f8f7f20eeeaa3043f45910df8209f41391d636fa717cbd"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "priest/priest_unselect_03.mp3",
+        "audioSha256": "aef174298a03f75ec8f8f7f20eeeaa3043f45910df8209f41391d636fa717cbd",
+        "versionId": "six-hero-update",
+        "sourceCommit": "0cf10d04cc8a0cea8fe62573bb624f0e88072a8c",
+        "submissionIds": [
+          "cc11ca53-9e96-43b1-b559-3fe2683f282c"
+        ]
+      }
+    },
+    {
+      "id": "otc-70cd5803-60c7-4a49-b1e6-15b4dc080105",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "You're the girl that talks to dead, right?",
+      "action": "replace",
+      "replacementText": "You're the girl that talks to the dead, right?",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "bd076bade55f7cc6793d0f06e8b13fd6ef0bc877532d9dc06dd4131aeff5a42a"
+        ]
+      },
+      "reason": "Approved in Transcript Manager.",
+      "evidence": {
+        "filename": "tengu/tengu_match_start_necro_tengu_convo02_01.mp3",
+        "audioSha256": "bd076bade55f7cc6793d0f06e8b13fd6ef0bc877532d9dc06dd4131aeff5a42a",
+        "versionId": "deadlock-27609124",
+        "sourceCommit": "0cf10d04cc8a0cea8fe62573bb624f0e88072a8c",
+        "submissionIds": [
+          "70cd5803-60c7-4a49-b1e6-15b4dc080105"
+        ]
+      }
     }
   ]
 }
