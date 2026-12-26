@@ -10,6 +10,36 @@ source authority (`official`, then `manual`, then `generated`).
 Edit a revision's `text`, set `source` to `manual`, remove `model`, preview locally,
 then commit. Split a hash into a separate revision when one recording needs different text.
 
+## Conversation tags
+
+Edit [conversation-tags.json](config/deadlock/conversation-tags.json) to manage badges for whole conversations.
+Define each stable tag ID and its display label in `tags`. Under `assignments`, map the exact
+`conversation_id` to a list of tag IDs. Copy spaces, punctuation and capitalization exactly.
+
+```json
+{
+  "schemaVersion": 1,
+  "game": "deadlock",
+  "tags": {
+    "oathkeeper-vn": "Oathkeeper VN",
+    "flashback": "Flashback"
+  },
+  "assignments": {
+    "abrams_dynamo_convo01_oathkeeper": ["oathkeeper-vn", "flashback"]
+  }
+}
+```
+
+The second tag above illustrates multiple assignments. Rename a label in one place by keeping
+its ID. To clear a conversation, remove its assignment. The same ID matches across releases
+and mods. New IDs require explicit entries even when the topic or filename mentions a VN.
+
+Preview one or more downloaded catalogs from the repository root with
+`python -m tools.conversation_tags current/conversations.json older/conversations.json`.
+The output includes matched conversations and any assigned IDs absent from all supplied
+catalogs. A missing ID may belong to another version. Content sync validates the file only.
+The preview leaves line-level `contentTags`, published catalogs and website behavior unchanged.
+
 ## Cross-file phonetic lineage review
 
 To find cross-file transcript variants inside the permanent voice-line lineages, run:
