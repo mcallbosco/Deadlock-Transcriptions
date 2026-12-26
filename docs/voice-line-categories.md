@@ -24,10 +24,6 @@ A full baseline reconciliation also checks these rules.
 
 - Keep folder and category IDs stable when editing labels or moving branches.
   The dots in IDs are descriptive. Only the parent field determines nesting.
-  To reorder top-level categories, move the folder entries with a null parent
-  into the desired order. Content sync publishes their labels in the game
-  manifest’s `voiceLineCategoryOrder` for all versions and mods. This does
-  not change subcategory order or require a new website build.
 - A top-level folder has a null parent. Every category needs a folder parent.
   Use title case for display labels, retaining acronyms, scene codes and ability
   numbers. Keep ability names out of category labels.
@@ -72,3 +68,25 @@ return None.
 placements and raises on unmatched paths. It shares line objects with the source
 and preserves speaker and target keys. It never repairs inferred targets or
 rewrites audio, transcripts or IDs. Use the preview to inspect changes first.
+
+## Display order
+
+Edit [voice-line-order.json](../config/deadlock/voice-line-order.json) to order
+categories across all versions and mods. Use `root` for the top level and a full
+folder ID for any deeper level. Each list accepts direct children by full ID or
+by the suffix after the parent ID and dot. For example, you could add these
+entries alongside `root` in the future.
+
+```json
+{
+  "abilities": ["use", "upgrades"],
+  "abilities.use": ["use-ability-4", "use-ability-1"]
+}
+```
+
+Listed children appear first. Remaining roots follow folder declaration order.
+Unlisted subcategories retain their existing order in each view. Remove a
+folder entry to restore its default. Unknown, repeated or ambiguous children
+block publication. Order edits alone update only the shared manifest.
+`voiceLineCategoryOrder` holds root labels and the optional
+`voiceLineSubcategoryOrders` holds full parent label paths and child labels.

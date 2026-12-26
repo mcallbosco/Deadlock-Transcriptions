@@ -26,7 +26,7 @@ from itertools import groupby
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Iterator
 
-from .catalog_rules import CatalogRules, RULE_FILES
+from .catalog_rules import CatalogRules, ORDER_FILE, RULE_FILES, category_order
 from .conversation_tags import load_conversation_tags
 from .voice_line_categories import Classifier
 from .official_transcript_overrides import CATALOG_PATH, CorrectionCatalog
@@ -1359,6 +1359,13 @@ def validate_repository(repo: Path, game: str = "deadlock") -> RepositoryValidat
         return report
     for path in sorted(config_root.rglob("*.json")):
         relative = path.relative_to(repo).as_posix()
+        if path == config_root / ORDER_FILE:
+            try:
+                categories = config_root / "voice-line-categories.json"
+                category_order(config_root, json.loads(categories.read_text(encoding="utf-8-sig")))
+            except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
+                report.errors.append(f"{relative}: {exc}")
+            continue
         if path == config_root / "voice-line-categories.json":
             try:
                 Classifier.load(path, game)
@@ -2425,14 +2432,23 @@ class ContentSyncPlanner:
 
         # One shared preference for every official release and mod. Reordering
         # folders alone must not advance individual catalog revisions.
-        if manifest.get("voiceLineCategoryOrder") != rules.root_order:
+        order_path = f"config/{self.game}/{ORDER_FILE}"
+        if (manifest.get("voiceLineCategoryOrder") != rules.root_order
+                or manifest.get("voiceLineSubcategoryOrders") != (rules.branch_orders or None)):
+            if rules.branch_orders:
+                manifest["voiceLineSubcategoryOrders"] = rules.branch_orders
+            else:
+                manifest.pop("voiceLineSubcategoryOrders", None)
             manifest["voiceLineCategoryOrder"] = rules.root_order
             manifest["updatedAt"] = plan.created_at
             plan.config_changes.append({
-                "sourcePath": f"config/{self.game}/voice-line-categories.json",
+                "sourcePath": order_path if order_path in plan.changed_paths else f"config/{self.game}/voice-line-categories.json",
                 "key": f"{self.game}/manifest.json", "status": "update",
-                "reason": "Change top-level voice line category order",
+                "reason": "Change voice line category order",
             })
+
+        if not plan.baseline and not (inputs - {order_path}).intersection(plan.changed_paths):
+            return
 
         def pending(key: str) -> dict[str, Any]:
             write = next((item for item in plan.writes if item.key == key), None)

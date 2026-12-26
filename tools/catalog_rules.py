@@ -5,9 +5,47 @@ import json
 from pathlib import Path
 
 from .conversation_tags import load_conversation_tags
-from .voice_line_categories import Classifier, placements
+from .voice_line_categories import Classifier, _unique, placements
 
-RULE_FILES = {"voice-line-categories.json", "conversation-tags.json"}
+ORDER_FILE = "voice-line-order.json"
+RULE_FILES = {ORDER_FILE, "voice-line-categories.json", "conversation-tags.json"}
+
+
+def category_order(directory: Path, rules: dict):
+    path = directory / ORDER_FILE
+    orders = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique) if path.exists() else {}
+    if not isinstance(orders, dict):
+        raise ValueError("Expected an object of category orders")
+    folders = rules["folders"]
+    nodes = {**folders, **rules["categories"]}
+    roots = [key for key, folder in folders.items() if folder["parent"] is None]
+    branches = []
+    for key, children in orders.items():
+        parent = None if key == "root" else key
+        if parent is not None and parent not in folders:
+            raise ValueError(f"Unknown parent folder {key}")
+        if not isinstance(children, list) or not all(isinstance(item, str) for item in children):
+            raise ValueError(f"Expected an array of child IDs for {key}")
+        selected = []
+        for child in children:
+            candidates = {child, f"{parent}.{child}"} if parent else {child}
+            matches = [cid for cid in candidates if cid in nodes and nodes[cid]["parent"] == parent]
+            if len(matches) != 1 or matches[0] in selected:
+                raise ValueError(f"Invalid or repeated child {child} under {key}")
+            selected.append(matches[0])
+        if parent is None:
+            roots = selected + [cid for cid in roots if cid not in selected]
+        elif selected:
+            labels = []
+            seen = set()
+            while parent is not None:
+                if parent in seen or parent not in folders:
+                    raise ValueError(f"Invalid folder ancestry for {key}")
+                seen.add(parent)
+                labels.append(folders[parent]["label"])
+                parent = folders[parent]["parent"]
+            branches.append({"path": labels[::-1], "order": [nodes[cid]["label"] for cid in selected]})
+    return [folders[cid]["label"] for cid in roots], branches
 
 
 class CatalogRules:
@@ -17,9 +55,7 @@ class CatalogRules:
         self.tags = load_conversation_tags(directory / "conversation-tags.json")
         # Keep the snapshot digest identical to Organizer's category_export.
         rules = json.loads(path.read_text(encoding="utf-8-sig"))
-        self.root_order = [
-            folder["label"] for folder in rules["folders"].values() if folder["parent"] is None
-        ]
+        self.root_order, self.branch_orders = category_order(directory, rules)
         body = json.dumps([rules, self.tags], ensure_ascii=False).encode()
         self.stamp = {"sha256": hashlib.sha256(body).hexdigest(), "commit": commit}
 
