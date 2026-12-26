@@ -824,6 +824,23 @@ class ContentSyncTests(unittest.TestCase):
             ["audio-sha256", "manual-correlations"],
         )
 
+        # A playback equivalence must not discard the original transcript or MP3.
+        self.write_json(
+            self.repo / "config/deadlock/recording-equivalence.json",
+            {"schemaVersion": 1, "groups": [[SHA, SHA_B]]},
+            indent=2,
+        )
+        self.commit("configure recording equivalence")
+        grouped = ContentSyncPlanner(self.repo, MemoryStore(values), cdn_base_url=CDN).build(
+            base=correlation_base
+        )
+        self.assertTrue(grouped.deployable, grouped.to_markdown())
+        self.assertEqual(grouped.history["presenceLines"], 0)
+        shard = next(w.value for w in grouped.writes if "/history/voicelines/shards/" in w.key)
+        variants = [p["variants"][0] for p in next(iter(shard["lines"].values()))["periods"]]
+        self.assertEqual(len({v["audioKey"] for v in variants}), 2)
+        self.assertEqual({v["recordingId"] for v in variants}, {min(SHA, SHA_B)})
+
     @staticmethod
     def _walk(value: Any):
         from tools.content_sync import walk_audio_records
