@@ -27,6 +27,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Iterator
 
 from .conversation_tags import load_conversation_tags
+from .voice_line_categories import Classifier
 from .official_transcript_overrides import CATALOG_PATH, CorrectionCatalog
 from .transcript_schema import TRANSCRIPT_SCHEMA_VERSION, revision_tags
 from .content_tags import assignment_errors, build_artifacts, project_conversation_tags, validate_definitions
@@ -76,6 +77,7 @@ GENERATOR_INPUTS = {
     "conversation-overrides.json",
 }
 VALIDATE_ONLY_CONFIG = {
+    "voice-line-categories.json",
     "conversation-tags.json",
     "transcription-vocabulary.json",
     "version-releases.json",
@@ -1357,6 +1359,12 @@ def validate_repository(repo: Path, game: str = "deadlock") -> RepositoryValidat
         return report
     for path in sorted(config_root.rglob("*.json")):
         relative = path.relative_to(repo).as_posix()
+        if path == config_root / "voice-line-categories.json":
+            try:
+                Classifier.load(path, game)
+            except (ValueError, OSError) as exc:
+                report.errors.append(f"{relative}: {exc}")
+            continue
         if path == config_root / "conversation-tags.json":
             try:
                 load_conversation_tags(path, game)
