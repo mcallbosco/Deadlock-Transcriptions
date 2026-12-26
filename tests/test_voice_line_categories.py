@@ -29,6 +29,31 @@ class CategoryTests(unittest.TestCase):
         self.assertEqual(classify(("Select 22 a",)), classify(("Hero Selection", "Select")))
         self.assertIsNone(classify(("Scene02b 99z",)))
 
+    def test_billy_meta_is_separate_from_patron_and_other_hero_lines(self):
+        source = ("Use Power", "Bespoke ability line")
+        for number in range(1, 16):
+            filename = f"punkgoat/punkgoat_bespoke_ability_line_{number:02}.mp3"
+            self.assertEqual(self.engine.classify(source, filename=filename), "abilities.use.meta")
+        self.assertEqual(
+            self.engine.classify(source, filename="artist/artist_bespoke_ability_line_01.mp3"),
+            "abilities.use.bespoke-ability-line",
+        )
+        self.assertEqual(self.engine.classify(("Bespoke for",)), "announcements.patrons.bespoke-for")
+
+    def test_legacy_spellings_and_tutorial_filenames(self):
+        self.assertEqual(
+            self.engine.classify(("Item Usage", "Use amp grendade")),
+            self.engine.classify(("Item Usage", "Use amp grenade")),
+        )
+        self.assertEqual(
+            self.engine.classify(("Guide",), filename="newscaster/guide_base_guardians.mp3"),
+            "tutorial.guides.guide-base-guardians",
+        )
+        self.assertEqual(
+            self.engine.classify(("Hero Training",), filename="shopkeeper/hero_training_controls.mp3"),
+            "tutorial.hero-lessons.hero-training-controls",
+        )
+
     def test_historical_exception(self):
         original = ("Weak praise kali",)
         special = self.engine.classify(original, version="deadlock-4147")
