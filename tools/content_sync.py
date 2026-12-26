@@ -2406,6 +2406,7 @@ class ContentSyncPlanner:
     def _plan_catalog_rules(
         self,
         plan: SyncPlan,
+        manifest: dict[str, Any],
         version_entries: dict[str, dict[str, Any]],
         logical_version_keys: dict[str, set[str]],
     ) -> None:
@@ -2421,6 +2422,17 @@ class ContentSyncPlanner:
         except (ValueError, OSError) as exc:
             plan.errors.append(f"Cannot load catalog rules: {exc}")
             return
+
+        # One shared preference for every official release and mod. Reordering
+        # folders alone must not advance individual catalog revisions.
+        if manifest.get("voiceLineCategoryOrder") != rules.root_order:
+            manifest["voiceLineCategoryOrder"] = rules.root_order
+            manifest["updatedAt"] = plan.created_at
+            plan.config_changes.append({
+                "sourcePath": f"config/{self.game}/voice-line-categories.json",
+                "key": f"{self.game}/manifest.json", "status": "update",
+                "reason": "Change top-level voice line category order",
+            })
 
         def pending(key: str) -> dict[str, Any]:
             write = next((item for item in plan.writes if item.key == key), None)
@@ -2813,7 +2825,7 @@ class ContentSyncPlanner:
 
         self._plan_silent_recordings(plan, manifest, version_entries, logical_version_keys)
         self._plan_content_tags(plan, manifest, version_entries, logical_version_keys)
-        self._plan_catalog_rules(plan, version_entries, logical_version_keys)
+        self._plan_catalog_rules(plan, manifest, version_entries, logical_version_keys)
         self._plan_json_minification(plan, manifest, version_entries, logical_version_keys)
 
         if plan.conflict_count or plan.errors:

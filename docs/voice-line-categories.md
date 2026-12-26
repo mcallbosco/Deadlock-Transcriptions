@@ -24,7 +24,10 @@ A full baseline reconciliation also checks these rules.
 
 - Keep folder and category IDs stable when editing labels or moving branches.
   The dots in IDs are descriptive. Only the parent field determines nesting.
-  Entries are ordered as written in the configuration.
+  To reorder top-level categories, move the folder entries with a null parent
+  into the desired order. Content sync publishes their labels in the game
+  manifest’s `voiceLineCategoryOrder` for all versions and mods. This does
+  not change subcategory order or require a new website build.
 - A top-level folder has a null parent. Every category needs a folder parent.
   Use title case for display labels, retaining acronyms, scene codes and ability
   numbers. Keep ability names out of category labels.
