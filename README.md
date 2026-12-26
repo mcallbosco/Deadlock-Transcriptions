@@ -10,6 +10,11 @@ source authority (`official`, then `manual`, then `generated`).
 Edit a revision's `text`, set `source` to `manual`, remove `model`, preview locally,
 then commit. Split a hash into a separate revision when one recording needs different text.
 
+## Voice line categories
+
+[Edit the standalone category tree and preview changes](docs/voice-line-categories.md).
+Content sync validates these rules without changing published versions.
+
 ## Conversation tags
 
 Edit [conversation-tags.json](config/deadlock/conversation-tags.json) to manage badges for whole conversations.
