@@ -26,6 +26,7 @@ from itertools import groupby
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Iterable, Iterator
 
+from .catalog_rules import CatalogRules, RULE_FILES
 from .conversation_tags import load_conversation_tags
 from .voice_line_categories import Classifier
 from .official_transcript_overrides import CATALOG_PATH, CorrectionCatalog
@@ -77,8 +78,6 @@ GENERATOR_INPUTS = {
     "conversation-overrides.json",
 }
 VALIDATE_ONLY_CONFIG = {
-    "voice-line-categories.json",
-    "conversation-tags.json",
     "transcription-vocabulary.json",
     "version-releases.json",
     "voice-line-history.json",
@@ -496,9 +495,10 @@ class SyncPlan:
                 )
             lines.append("")
         if self.config_changes:
-            lines.extend(["## Direct configuration", ""])
+            lines.extend(["## Configuration updates", ""])
             lines.extend(
                 f"- `{item['sourcePath']}` → `{item['key']}`: **{item['status']}**"
+                + (f" ({item['reason']})" if item.get("catalogRules") else "")
                 for item in self.config_changes
             )
             lines.append("")
@@ -1432,6 +1432,8 @@ def classify_config_path(path: str, game: str) -> tuple[str, str | None, str | N
         return "silent_recordings", None, None
     if rest == "content-tags.json":
         return "content_tags", None, None
+    if game == "deadlock" and rest in RULE_FILES:
+        return "catalog_rules", None, None
     if rest in VALIDATE_ONLY_CONFIG:
         return "validate_only", None, None
     return "unknown", None, None
@@ -2401,6 +2403,67 @@ class ContentSyncPlanner:
             "catalogUrl": manifest["contentTagsCatalogUrl"],
         }
 
+    def _plan_catalog_rules(
+        self,
+        plan: SyncPlan,
+        version_entries: dict[str, dict[str, Any]],
+        logical_version_keys: dict[str, set[str]],
+    ) -> None:
+        directory = self.repo / "config" / self.game
+        inputs = {f"config/{self.game}/{name}" for name in RULE_FILES}
+        if self.game != "deadlock" or not (
+            inputs.intersection(plan.changed_paths)
+            or (plan.baseline and any((directory / name).exists() for name in RULE_FILES))
+        ):
+            return
+        try:
+            rules = CatalogRules(directory, plan.target_commit)
+        except (ValueError, OSError) as exc:
+            plan.errors.append(f"Cannot load catalog rules: {exc}")
+            return
+
+        def pending(key: str) -> dict[str, Any]:
+            write = next((item for item in plan.writes if item.key == key), None)
+            value = write.value if write else self.load(key).value
+            if not isinstance(value, dict):
+                raise ValueError(f"Missing catalog: {key}")
+            return value
+
+        for version, entry in version_entries.items():
+            try:
+                voice_key = key_from_url(entry["voiceLineUrl"], self.cdn_base_url)
+                convo_key = key_from_url(entry["conversationUrl"], self.cdn_base_url)
+                lines, moved = rules.regroup(pending(voice_key), version)
+                catalog, tagged = rules.conversations(pending(convo_key))
+            except (KeyError, TypeError, ValueError, ContentSyncError) as exc:
+                plan.errors.append(f"Cannot apply catalog rules to {version}: {exc}")
+                continue
+            # Content uploads run in parallel. The voice tree may already be live
+            # after an interruption, with the old inventory and conversation stamp.
+            inventory = self.load(f"{self.game}/versions/{version}/publish-inventory.json").value
+            voice = self.load(voice_key)
+            recorded = (inventory or {}).get("files", {}).get("voicelines.json", {})
+            resume = (
+                not moved and not tagged and catalog.get("categoryRules") != rules.stamp
+                and voice.body is not None and recorded.get("sha256") != sha256_bytes(voice.body)
+            )
+            if moved or tagged or resume:
+                catalog = dict(catalog, categoryRules=rules.stamp)
+                if moved:
+                    self.add_write(plan, voice_key, lines, "content", f"Regroup {moved} placements in {version}")
+                    logical_version_keys.setdefault(version, set()).add(voice_key)
+                self.add_write(plan, convo_key, catalog, "content", f"Update catalog rules for {version}")
+                logical_version_keys.setdefault(version, set()).add(convo_key)
+                plan.config_changes.append({
+                    "sourcePath": "Deadlock catalog rules", "version": version, "catalogRules": True,
+                    "key": f"{self.game}/versions/{version}",
+                    "status": "update", "reason": f"{moved} placements, {tagged} conversations",
+                })
+            # Resume if catalogs landed but the release or manifest did not.
+            if catalog.get("categoryRules") == rules.stamp and entry.get("categoryRules") != rules.stamp:
+                entry["categoryRules"] = rules.stamp
+                logical_version_keys.setdefault(version, set())
+
     def _regeneration_acknowledged(self, path: str, plan: SyncPlan) -> bool:
         approval = self.regeneration_approvals.get(path)
         if approval is None:
@@ -2750,6 +2813,7 @@ class ContentSyncPlanner:
 
         self._plan_silent_recordings(plan, manifest, version_entries, logical_version_keys)
         self._plan_content_tags(plan, manifest, version_entries, logical_version_keys)
+        self._plan_catalog_rules(plan, version_entries, logical_version_keys)
         self._plan_json_minification(plan, manifest, version_entries, logical_version_keys)
 
         if plan.conflict_count or plan.errors:

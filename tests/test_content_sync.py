@@ -1110,6 +1110,172 @@ class ContentSyncTests(unittest.TestCase):
         self.assertEqual(plan.writes, [])
         self.assertEqual(plan.affected_versions, [])
 
+    def catalog_fixture(self):
+        config = self.repo / "config/deadlock"
+        self.rules_path = config / "voice-line-categories.json"
+        self.tags_path = config / "conversation-tags.json"
+        self.rules = {
+            "schemaVersion": 1, "game": "deadlock",
+            "folders": {"abilities": {"label": "Abilities", "parent": None}},
+            "categories": {
+                "cast": {"label": "Cast", "parent": "abilities", "sources": ["Use Power > Power4"]},
+                "upgrade": {"label": "Upgrade", "parent": "abilities", "sources": []},
+            },
+            "filenameOverrides": {}, "versionOverrides": {},
+        }
+        self.tags = {
+            "schemaVersion": 1, "game": "deadlock", "tags": {"story": "Story"},
+            "assignments": {"hero_convo01": ["story"]},
+        }
+        self.write_json(self.rules_path, self.rules)
+        self.write_json(self.tags_path, self.tags)
+        values = self.published()
+        self.prefix = "deadlock/versions/v1/"
+        voice = values[self.prefix + "voicelines.json"]
+        line = voice["hero"].pop("lines")[0]
+        voice["hero"]["Self"] = {"Use Power": {"Power4": [line, dict(line)]}}
+        conversation = values[self.prefix + "conversations.json"]["conversations"][0]
+        conversation.update(tags={"content": ["other"]}, contentTags=["recording"])
+        self.add_version_metadata(values, "v1")
+        return MemoryStore(values)
+
+    def test_catalog_sync_preserves_transcript_edits_and_replays_original_paths(self):
+        store = self.catalog_fixture()
+        self.rules["filenameOverrides"]["hero/line.mp3"] = "upgrade"
+        self.write_json(self.rules_path, self.rules)
+        plan = self.target_plan(store)
+        self.assertTrue(plan.deployable, plan.errors)
+        self.assertEqual(plan.affected_versions, ["v1"])
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        voice = store.values[self.prefix + "voicelines.json"]["hero"]["Self"]["Abilities"]
+        self.assertEqual(len(voice["Upgrade"]), 2)
+        for line in voice["Upgrade"]:
+            self.assertEqual(line["categoryId"], "upgrade")
+            self.assertEqual(line["comparisonCategoryPath"], "Use Power / Power4")
+            self.assertEqual(line["transcription"], "corrected text")
+        catalog = store.values[self.prefix + "conversations.json"]
+        row = catalog["conversations"][0]
+        self.assertEqual(row["tags"], {"content": ["other"], "setting": ["story"]})
+        self.assertEqual(row["contentTags"], ["recording"])
+        self.assertEqual(row["lines"][0]["transcription"], "corrected text")
+        self.assertEqual(store.values[self.prefix + "release.json"]["contentRevision"], 3)
+        self.assertEqual(catalog["categoryRules"]["commit"], plan.target_commit)
+
+        self.rules["filenameOverrides"].clear()
+        self.rules["categories"]["cast"]["label"] = "Renamed"
+        self.tags["groups"] = {"story": "content"}
+        self.write_json(self.rules_path, self.rules)
+        self.write_json(self.tags_path, self.tags)
+        self.commit("move and rename")
+        second = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=plan.target_commit)
+        self.assertTrue(second.deployable, second.errors)
+        for write in second.sorted_writes():
+            store.put_json(write)
+        lines = store.values[self.prefix + "voicelines.json"]["hero"]["Self"]["Abilities"]["Renamed"]
+        self.assertEqual([line["categoryId"] for line in lines], ["cast", "cast"])
+        row = store.values[self.prefix + "conversations.json"]["conversations"][0]
+        self.assertEqual(row["tags"], {"content": ["other", "story"], "setting": []})
+
+        self.tags["assignments"].clear()
+        self.write_json(self.tags_path, self.tags)
+        self.commit("clear assignment")
+        third = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=second.target_commit)
+        self.assertTrue(third.deployable, third.errors)
+        self.assertNotIn(self.prefix + "voicelines.json", [w.key for w in third.writes])
+        for write in third.sorted_writes():
+            store.put_json(write)
+        row = store.values[self.prefix + "conversations.json"]["conversations"][0]
+        self.assertEqual(row["tags"], {"content": ["other"], "setting": []})
+
+    def test_catalog_resume_and_mod_only_override(self):
+        store = self.catalog_fixture()
+        entry = store.values["deadlock/manifest.json"]["versions"][0]
+        mod = dict(entry, id="mod", kind="custom", basedOnVersion="v1")
+        for field in ("voiceLineUrl", "conversationUrl"):
+            mod[field] = entry[field].replace("/v1/", "/mod/")
+        store.values["deadlock/manifest.json"]["versions"].append(mod)
+        for name in ("voicelines.json", "conversations.json"):
+            store.values["deadlock/versions/mod/" + name] = copy.deepcopy(store.values[self.prefix + name])
+        self.add_version_metadata(store.values, "mod")
+        self.tags["assignments"].clear()
+        self.write_json(self.tags_path, self.tags)
+        self.commit("apply rules")
+
+        def build():
+            return ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        first = build()
+        self.assertTrue(first.deployable, first.errors)
+        # Simulate just the voice upload finishing before a parallel worker failed.
+        voice_only = copy.deepcopy(store)
+        voice_only.put_json(next(w for w in first.writes if w.key == self.prefix + "voicelines.json"))
+        retry = ContentSyncPlanner(self.repo, voice_only, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(retry.deployable, retry.errors)
+        for write in retry.sorted_writes():
+            voice_only.put_json(write)
+        self.assertEqual(voice_only.values[self.prefix + "release.json"]["categoryRules"]["commit"],
+                         first.target_commit)
+        self.assertIn("2 placements", first.to_markdown())
+        for count in range(len(first.writes) + 1):
+            partial = copy.deepcopy(store)
+            for write in first.sorted_writes()[:count]:
+                partial.put_json(write)
+            resumed = ContentSyncPlanner(self.repo, partial, cdn_base_url=CDN).build(base=self.base)
+            self.assertTrue(resumed.deployable, resumed.errors)
+            for write in resumed.sorted_writes():
+                partial.put_json(write)
+            for item in partial.values["deadlock/manifest.json"]["versions"]:
+                self.assertEqual(item["contentRevision"], 3)
+                self.assertEqual(item["categoryRules"]["commit"], first.target_commit)
+        for write in first.sorted_writes():
+            store.put_json(write)
+        self.assertFalse(build().writes)
+        self.base = first.target_commit
+        self.rules["versionOverrides"]["mod"] = {"Use Power > Power4": "upgrade"}
+        self.write_json(self.rules_path, self.rules)
+        self.commit("override mod")
+        plan = build()
+        self.assertTrue(plan.deployable, plan.errors)
+        self.assertEqual(plan.affected_versions, ["mod"])
+
+    def test_tag_label_change_updates_only_versions_using_the_tag(self):
+        store = self.catalog_fixture()
+        self.commit("first assignments")
+        initial = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        for write in initial.sorted_writes():
+            store.put_json(write)
+        self.tags["tags"]["story"] = "Revised title"
+        self.write_json(self.tags_path, self.tags)
+        self.commit("rename displayed tag")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=initial.target_commit)
+        self.assertTrue(plan.deployable, plan.errors)
+        changes = {w.key: w.value for w in plan.writes}
+        self.assertNotIn(self.prefix + "voicelines.json", changes)
+        catalog = changes[self.prefix + "conversations.json"]
+        self.assertEqual(catalog["conversationTagLabels"], {"story": "Revised title"})
+        for write in plan.sorted_writes():
+            store.put_json(write)
+        self.tags["tags"]["unused"] = "Unused"
+        self.write_json(self.tags_path, self.tags)
+        self.commit("add unused label")
+        noop = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=plan.target_commit)
+        self.assertTrue(noop.deployable, noop.errors)
+        self.assertFalse(noop.writes)
+
+    def test_unmatched_catalog_or_removed_config_blocks_publication(self):
+        store = self.catalog_fixture()
+        self.rules["categories"]["cast"]["sources"] = []
+        self.write_json(self.rules_path, self.rules)
+        self.commit("drop source")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertFalse(plan.deployable)
+        self.assertIn("Unmatched category", str(plan.errors))
+        self.tags_path.unlink()
+        self.commit("remove configuration")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertFalse(plan.deployable)
+        self.assertIn("conversation-tags.json", str(plan.errors))
+
     def test_generator_input_change_blocks_phase_one(self) -> None:
         self.write_json(
             self.repo / "config" / "deadlock" / "character-mappings.json",
