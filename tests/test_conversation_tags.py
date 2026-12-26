@@ -22,6 +22,7 @@ class ConversationTagsTests(unittest.TestCase):
 
     def test_exact_ids_across_catalogs(self):
         config = load_conversation_tags(self.path)
+        config["groups"] = {"extra": "content"}
         paths = [self.root / name for name in ("official", "mod")]
         raw = json.dumps({"conversations": [
             {"conversation_id": "lady geist_mo&krill", "contentTags": ["existing"]},
@@ -32,7 +33,7 @@ class ConversationTagsTests(unittest.TestCase):
             path.write_text(raw)
         result = preview(config, paths)
         self.assertEqual(result["unmatched"], ["old"])
-        self.assertEqual([m["conversationTags"] for m in result["matches"]], [["story", "extra"]] * 2)
+        self.assertEqual([m["tags"] for m in result["matches"]], [{"setting": ["story"], "content": ["extra"]}] * 2)
         self.assertEqual(paths[0].read_text(), raw)
 
     def test_invalid_assignments(self):
@@ -50,7 +51,7 @@ class ConversationTagsTests(unittest.TestCase):
         self.assertEqual(classify_config_path("config/deadlock/conversation-tags.json", "deadlock")[0],
                          "validate_only")
         for change in [{"schemaVersion": True}, {"game": "other"}, {"tags": {"bad id": "Tag"}},
-                       {"tags": {"story": ""}}, {"assignments": []}]:
+                       {"tags": {"story": ""}}, {"assignments": []}, {"groups": {"extra": "invalid"}}, {"groups": {"unknown": "setting"}}]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.path.write_text(json.dumps(dict(self.config, **change)))
                 load_conversation_tags(self.path)

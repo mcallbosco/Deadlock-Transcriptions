@@ -29,13 +29,15 @@ Define each stable tag ID and its display label in `tags`. Under `assignments`, 
     "oathkeeper-vn": "Oathkeeper VN",
     "flashback": "Flashback"
   },
+  "groups": {"oathkeeper-vn": "setting", "flashback": "content"},
   "assignments": {
     "abrams_dynamo_convo01_oathkeeper": ["oathkeeper-vn", "flashback"]
   }
 }
 ```
 
-The second tag above illustrates multiple assignments. Rename a label in one place by keeping
+Use `groups` to choose the website filter for each tag. The default is `setting`.
+Use `content` for content types. The second tag above illustrates multiple assignments. Rename a label in one place by keeping
 its ID. To clear a conversation, remove its assignment. The same ID matches across releases
 and mods. New IDs require explicit entries even when the topic or filename mentions a VN.
 

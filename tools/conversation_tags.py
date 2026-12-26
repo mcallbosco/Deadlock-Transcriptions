@@ -20,7 +20,7 @@ def load_conversation_tags(path: Path, game: str = "deadlock") -> dict:
     config = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_keys)
     if (
         not isinstance(config, dict)
-        or set(config) != {"schemaVersion", "game", "tags", "assignments"}
+        or set(config) - {"groups"} != {"schemaVersion", "game", "tags", "assignments"}
         or type(config["schemaVersion"]) is not int
         or config["schemaVersion"] != 1
         or config["game"] != game
@@ -29,8 +29,14 @@ def load_conversation_tags(path: Path, game: str = "deadlock") -> dict:
     ):
         raise ValueError(f"Expected schemaVersion 1, game {game!r}, tags and assignments objects")
     for tag, label in config["tags"].items():
-        if not TAG_ID_RE.fullmatch(tag) or not isinstance(label, str) or not label.strip():
+        if not TAG_ID_RE.fullmatch(tag) or not tag[0].isalpha() or len(tag) > 64 or tag == "untagged" or not isinstance(label, str) or not label.strip():
             raise ValueError(f"Invalid tag ID or empty label for {tag!r}")
+    groups = config.get("groups", {})
+    if not isinstance(groups, dict) or any(
+        key not in config["tags"] or group not in ("setting", "content")
+        for key, group in groups.items()
+    ):
+        raise ValueError("Expected defined tag IDs mapped to setting or content")
     for conversation_id, tags in config["assignments"].items():
         if not conversation_id or conversation_id.strip() != conversation_id:
             raise ValueError(f"Invalid conversation ID: {conversation_id!r}")
@@ -59,9 +65,11 @@ def preview(config: dict, catalogs: list[Path]) -> dict:
                 raise ValueError(f"{path}: missing conversation_id")
             if cid in assignments:
                 unmatched.discard(cid)
-                matches.append({"catalog": str(path), "conversation_id": cid,
-                                "conversationTags": assignments[cid]})
-    return {"tags": config["tags"], "matches": matches, "unmatched": sorted(unmatched)}
+                tags = {"setting": [], "content": []}
+                for tag in assignments[cid]:
+                    tags[config.get("groups", {}).get(tag, "setting")].append(tag)
+                matches.append({"catalog": str(path), "conversation_id": cid, "tags": tags})
+    return {"conversationTagLabels": config["tags"], "matches": matches, "unmatched": sorted(unmatched)}
 
 
 def main() -> None:
