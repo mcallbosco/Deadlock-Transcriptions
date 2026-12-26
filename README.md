@@ -13,7 +13,8 @@ then commit. Split a hash into a separate revision when one recording needs diff
 ## Voice line categories
 
 [Edit the standalone category tree and preview changes](docs/voice-line-categories.md).
-Content sync validates these rules without changing published versions.
+Pull requests preview the affected catalogs. After merge to main, content sync
+updates changed versions, including mods, without rebuilding audio.
 
 ## Conversation tags
 
@@ -44,8 +45,9 @@ and mods. New IDs require explicit entries even when the topic or filename menti
 Preview one or more downloaded catalogs from the repository root with
 `python -m tools.conversation_tags current/conversations.json older/conversations.json`.
 The output includes matched conversations and any assigned IDs absent from all supplied
-catalogs. A missing ID may belong to another version. Content sync validates the file only.
-The preview leaves line-level `contentTags`, published catalogs and website behavior unchanged.
+catalogs. A missing ID may belong to another version. After merge, content sync applies
+the assignments across all published releases and mods. Removing an assignment clears
+its managed tags. Recording-level `contentTags` remain independent.
 
 ## Cross-file phonetic lineage review
 

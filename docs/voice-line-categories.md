@@ -1,10 +1,24 @@
 # Voice line categories
 
 [voice-line-categories.json](../config/deadlock/voice-line-categories.json) defines the
-standalone voice line tree. Content sync validates it without publishing changes.
-The homepage character groups, individual recording tags and conversation tags
-are independent. Existing exports still use the legacy grouping rules until the
-Organizer integration is enabled.
+standalone voice line tree. Organizer reads it when generating new exports.
+Edits to this file or [conversation-tags.json](../config/deadlock/conversation-tags.json)
+also run against published versions through content sync. Homepage character groups
+and recording tags remain independent.
+
+## Publishing changes
+
+Review the pull request’s content sync summary for affected versions and counts.
+An unmatched source blocks publication. After merge to main, the deployment checks
+the live catalogs again, including custom versions. It updates changed catalogs,
+release records and inventories, reconciles history and search, then writes the
+game manifest last. No audio upload or manual version regeneration is needed.
+
+Sync uses each recording’s original `comparisonCategoryPath` plus its filename
+and version ID, so a second rename or removing an override works even after the
+first edit went live. Legacy placements without that field use their current path
+as the original. Unchanged catalogs keep their previous rules snapshot and revision.
+A full baseline reconciliation also checks these rules.
 
 ## Editing
 

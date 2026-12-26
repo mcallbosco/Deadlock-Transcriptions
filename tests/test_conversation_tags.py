@@ -47,9 +47,9 @@ class ConversationTagsTests(unittest.TestCase):
         self.path.write_text(self.path.read_text().replace('"old":', '"old": ["extra"], "old":'))
         self.assertTrue(any("Duplicate conversation" in e for e in validate_repository(self.root).errors))
 
-    def test_validation_only(self):
+    def test_sync_input_validation(self):
         self.assertEqual(classify_config_path("config/deadlock/conversation-tags.json", "deadlock")[0],
-                         "validate_only")
+                         "catalog_rules")
         for change in [{"schemaVersion": True}, {"game": "other"}, {"tags": {"bad id": "Tag"}},
                        {"tags": {"story": ""}}, {"assignments": []}, {"groups": {"extra": "invalid"}}, {"groups": {"unknown": "setting"}}]:
             with self.subTest(change=change), self.assertRaises(ValueError):

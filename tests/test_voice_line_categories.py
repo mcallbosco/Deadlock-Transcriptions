@@ -84,9 +84,9 @@ class CategoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cycle"):
             Classifier(config)
 
-    def test_sync_validates_without_deploying(self):
+    def test_sync_validates_catalog_rules(self):
         relative = "config/deadlock/voice-line-categories.json"
-        self.assertEqual(classify_config_path(relative, "deadlock")[0], "validate_only")
+        self.assertEqual(classify_config_path(relative, "deadlock")[0], "catalog_rules")
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             (repo / "transcripts").mkdir()
