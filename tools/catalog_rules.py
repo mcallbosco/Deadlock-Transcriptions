@@ -17,6 +17,9 @@ class CatalogRules:
         self.tags = load_conversation_tags(directory / "conversation-tags.json")
         # Keep the snapshot digest identical to Organizer's category_export.
         rules = json.loads(path.read_text(encoding="utf-8-sig"))
+        self.root_order = [
+            folder["label"] for folder in rules["folders"].values() if folder["parent"] is None
+        ]
         body = json.dumps([rules, self.tags], ensure_ascii=False).encode()
         self.stamp = {"sha256": hashlib.sha256(body).hexdigest(), "commit": commit}
 

@@ -1139,6 +1139,25 @@ class ContentSyncTests(unittest.TestCase):
         self.add_version_metadata(values, "v1")
         return MemoryStore(values)
 
+    def test_root_order_alone_updates_only_the_shared_manifest(self):
+        store = self.catalog_fixture()
+        self.rules["folders"]["other"] = {"label": "Other", "parent": None}
+        self.rules["categories"]["upgrade"]["parent"] = "other"
+        self.write_json(self.rules_path, self.rules)
+        self.commit("add second root")
+        first = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(first.deployable, first.errors)
+        for write in first.sorted_writes():
+            store.put_json(write)
+        self.rules["folders"] = dict(reversed(self.rules["folders"].items()))
+        self.write_json(self.rules_path, self.rules)
+        self.commit("reorder roots")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=first.target_commit)
+        self.assertTrue(plan.deployable, plan.errors)
+        self.assertEqual(plan.affected_versions, [])
+        self.assertEqual([write.key for write in plan.writes], ["deadlock/manifest.json"])
+        self.assertEqual(plan.writes[0].value["voiceLineCategoryOrder"], ["Other", "Abilities"])
+
     def test_catalog_sync_preserves_transcript_edits_and_replays_original_paths(self):
         store = self.catalog_fixture()
         self.rules["filenameOverrides"]["hero/line.mp3"] = "upgrade"
