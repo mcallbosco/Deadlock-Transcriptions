@@ -124,7 +124,8 @@ deadlock/history/voicelines/transcript-differences/<sha256>.json
 ```
 
 The `presence` index contains every alias of a lineage with more than one
-rendered period. The `transcriptDifferences` index contains every alias of a
+rendered period, except when a reviewed recording equivalence reduces otherwise
+different MP3 sets to the same playback set across all periods. The `transcriptDifferences` index contains every alias of a
 lineage with more than one exact transcription string. Both retain
 `identity: normalized-filename`, sorted unique `filenames`, and a `lineCount`
 equal to the array length. Rename-only lineages can enter `presence` but do not
@@ -202,3 +203,64 @@ Historical Content must preserve the root capability URL when rewriting the
 game manifest. Its root-manifest update and transcript CI should ultimately
 share conditional-write/deployment-lock semantics; until then, the operational
 rule prohibiting concurrent publication is required.
+
+## Offline recording review
+
+Run from the repository root against a local snapshot containing the
+`deadlock/` tree or the packed `blob` and tab-separated `offsets` files
+(byte offset, size, bucket key). Use a checkout with the matching official
+version list and current transcript revisions.
+
+```sh
+python -m pip install -r requirements-recording-review.txt
+python -m tools.recording_review /path/to/snapshot --waveforms --html
+```
+
+The command reads only the configured official versions, including conversation
+lines. It never publishes or edits source files. Outputs live under
+`.cache/recording-review/`. Keep the optional HTML files beside their local
+`audio/` folder. These files include original recordings for listening.
+
+- `recording-equivalence.json` proposes exact groups only. Each MP3 is checked
+  against its content key. A local SQLite cache keys decoded fingerprints by
+  decoder version and MP3 SHA-256. Fingerprints include sample rate, channel
+  count and unmodified interleaved little-endian signed 16-bit samples.
+  Registered silence and very quiet placeholders are excluded.
+- `transcripts.jsonl` retains original sources, scoped corrections, paths, tags,
+  and affected versions. A selected index points to an existing candidate.
+  Official text outranks manual text, which outranks generated text. Intentional
+  blanks remain protected. Review every suggestion before preparing a separate
+  transcript contribution. Preserve source status and use the official correction
+  workflow for Valve text.
+- `--waveforms` adds `waveforms.jsonl`. The search uses filename families and
+  normalized transcripts within a character directory, skipping buckets over 64
+  hashes. It can miss unrelated renames. Each channel must pass aligned 48 kHz
+  correlation of at least 0.995, a level gap of at most 1 dB and guards for
+  duration, activity, offset and residual energy. These candidates never feed
+  transcript selection or become automatic equivalences.
+
+For contextual review, append `--agent /path/to/trusted-review-command` last.
+The command and its arguments run once per substantive text disagreement.
+It receives a JSON request on stdin with eligible indices, transcript candidates,
+version references, vocabulary, character names and internal aliases. It must
+write a single JSON object on stdout, for example
+`{"selected":null,"confidence":"low","reason":"Listen to the historical name"}`.
+The selected value must be null or an eligible zero-based index. Confidence is
+low, medium or high. Failures and invalid answers require manual review.
+Only run a trusted read-only command. No external reviewer runs by default.
+
+### Playback identity
+
+The sync planner optionally consumes a reviewed
+`config/deadlock/recording-equivalence.json` with `schemaVersion` 1 and
+`groups` containing disjoint arrays of at least two lowercase MP3 SHA-256s.
+Reconcile new proposals with prior approvals before submitting the config.
+An approved waveform pair can be grouped explicitly after listening. Never
+infer approval of a third recording through a chain of near matches.
+
+A group uses its smallest hash as a stable playback identifier for the
+given membership. History variants retain the original `audioKey`, text,
+source and version ranges alongside the optional `recordingId`. Playback
+grouping stays within existing lineages. New filename links still require the
+usual filename correlation review. Without the config, history output is
+unchanged. The review command is separate from CI and requires no R2 credentials.

@@ -30,6 +30,7 @@ from .catalog_rules import CatalogRules, ORDER_FILE, RULE_FILES, category_order
 from .conversation_tags import load_conversation_tags
 from .voice_line_categories import Classifier
 from .official_transcript_overrides import CATALOG_PATH, CorrectionCatalog
+from .recording_equivalence import CONFIG_NAME as RECORDING_CONFIG, recording_ids
 from .transcript_schema import TRANSCRIPT_SCHEMA_VERSION, revision_tags
 from .content_tags import assignment_errors, build_artifacts, project_conversation_tags, validate_definitions
 from .voiceline_history import (
@@ -78,6 +79,7 @@ GENERATOR_INPUTS = {
     "conversation-overrides.json",
 }
 VALIDATE_ONLY_CONFIG = {
+    RECORDING_CONFIG,
     "transcription-vocabulary.json",
     "version-releases.json",
     "voice-line-history.json",
@@ -1227,6 +1229,12 @@ def _config_errors(path: Path, value: dict[str, Any], game: str) -> list[str]:
             if until is not None and (not isinstance(until, str) or not until):
                 errors.append(f"versions[{index}].activeUntilExclusive must be a string or null")
         return errors
+    if name == RECORDING_CONFIG:
+        try:
+            recording_ids(value, set())
+        except ValueError as exc:
+            return [str(exc)]
+        return []
     if name == "voice-line-history.json":
         errors: list[str] = []
         if set(value) != {"schemaVersion", "game", "shardCount", "officialVersions"}:
@@ -2050,12 +2058,24 @@ class ContentSyncPlanner:
                     ),
                 )
 
+        identities = {}
+        identity_path = config_path.with_name(RECORDING_CONFIG)
+        if identity_path.is_file():
+            try:
+                identities = recording_ids(
+                    json.loads(identity_path.read_text(encoding="utf-8-sig")),
+                    set(manifest.get("silentRecordingHashes", [])),
+                )
+            except (ValueError, OSError) as exc:
+                plan.errors.append(f"{identity_path}: {exc}")
+                return
         try:
             official_catalogs = list(catalog_inputs())
             history = build_history(
                 official_catalogs,
                 transcript_states,
                 manual_correlations,
+                recording_ids=identities,
             )
             search = build_search_index(
                 [

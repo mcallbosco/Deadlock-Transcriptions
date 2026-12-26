@@ -352,6 +352,8 @@ def build_history(
     catalogs: Iterable[OfficialCatalog],
     transcript_states: Mapping[str, tuple[str, bool]],
     manual_correlations: Iterable[Iterable[str]] = (),
+    *,
+    recording_ids: Mapping[str, str] | None = None,
 ) -> HistoryBuild:
     versions: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -427,7 +429,7 @@ def build_history(
     }
 
     lines_by_shard: dict[str, dict[str, Any]] = {}
-    multiple_event_filenames: list[str] = []
+    equivalent_only: set[str] = set()
     transcript_difference_filenames: list[str] = []
     event_count = 0
     lineage_count = 0
@@ -450,6 +452,25 @@ def build_history(
             f"voice-line-lineage-v2\0{canonical_filename}".encode("utf-8")
         )
         periods, branched = _periods(occurrences)
+        # Keep raw periods for transcript history, correction targets and downloads.
+        # Only suppress a presence entry when equivalence removes an actual key change.
+        if recording_ids:
+            raw_states = set()
+            playback_states = set()
+            for period in periods:
+                raw = set()
+                playback = set()
+                for variant in period["variants"]:
+                    sha = audio_key_sha256(variant["audioKey"])
+                    assert sha is not None
+                    raw.add(sha)
+                    if sha in recording_ids:
+                        variant["recordingId"] = recording_ids[sha]
+                    playback.add(recording_ids.get(sha, sha))
+                raw_states.add(frozenset(raw))
+                playback_states.add(frozenset(playback))
+            if len(raw_states) > 1 and len(playback_states) == 1:
+                equivalent_only.update(aliases)
         has_transcript_differences = len(
             {item.transcription for item in occurrences}
         ) > 1
@@ -488,7 +509,7 @@ def build_history(
         filename
         for shard in shards.values()
         for filename, line in shard["lines"].items()
-        if len(line["periods"]) > 1
+        if len(line["periods"]) > 1 and filename not in equivalent_only
     )
     transcript_difference_filenames = sorted(
         filename
