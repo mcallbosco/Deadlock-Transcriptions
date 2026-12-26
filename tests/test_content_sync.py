@@ -1139,6 +1139,38 @@ class ContentSyncTests(unittest.TestCase):
         self.add_version_metadata(values, "v1")
         return MemoryStore(values)
 
+    def test_nested_order_updates_and_clears_only_manifest(self):
+        store = self.catalog_fixture()
+        self.rules["folders"]["abilities.use"] = {"label": "Use", "parent": "abilities"}
+        self.rules["categories"]["cast"]["parent"] = "abilities.use"
+        self.write_json(self.rules_path, self.rules)
+        self.commit("add nested folder")
+        plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=self.base)
+        self.assertTrue(plan.deployable, plan.errors)
+        path = self.rules_path.with_name("voice-line-order.json")
+        for config in ({"abilities": ["use"], "abilities.use": ["cast"]}, {}):
+            for write in plan.sorted_writes():
+                store.put_json(write)
+            self.write_json(path, config)
+            self.commit("change order")
+            plan = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=plan.target_commit)
+            self.assertTrue(plan.deployable, plan.errors)
+            self.assertEqual([write.key for write in plan.writes], ["deadlock/manifest.json"])
+            manifest = plan.writes[0].value
+            if config:
+                self.assertEqual(manifest["voiceLineSubcategoryOrders"], [
+                    {"path": ["Abilities"], "order": ["Use"]},
+                    {"path": ["Abilities", "Use"], "order": ["Cast"]},
+                ])
+            else:
+                self.assertNotIn("voiceLineSubcategoryOrders", manifest)
+        for bad in ({"root": ["cast"]}, {"abilities": ["use", "abilities.use"]}, {"cast": []}):
+            self.write_json(path, bad)
+            self.commit("invalid order")
+            invalid = ContentSyncPlanner(self.repo, store, cdn_base_url=CDN).build(base=plan.target_commit)
+            self.assertFalse(invalid.deployable)
+            self.assertTrue(invalid.validation.errors)
+
     def test_root_order_alone_updates_only_the_shared_manifest(self):
         store = self.catalog_fixture()
         self.rules["folders"]["other"] = {"label": "Other", "parent": None}
