@@ -19620,7 +19620,7 @@
     },
     {
       "id": "typo-guide_base_guardians",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Destroying base guardians will strengthen your troopers of the coresponding lane",
@@ -19629,7 +19629,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "a5988aac43ca180a007d20eea6e0dd8e2e2e0ebd8b157fb6e5747cac3b8526e9"
+          "a5988aac43ca180a007d20eea6e0dd8e2e2e0ebd8b157fb6e5747cac3b8526e9",
+          "c61d5329c23ac9b7e76888f93c1a6f403c64dc7ace95db6e040f0ea061cf7754"
         ]
       },
       "reason": "Correct “coresponding” to “corresponding”.",
@@ -19642,7 +19643,7 @@
     },
     {
       "id": "typo-guide_the_base_alt",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Your goal is to seige the enemy base, and destroy their defenses to reveal their team's Patron.  Destroy the patron, and victory is yours.",
@@ -19651,7 +19652,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "81e3443650ffec7e7352a5cf4f4bc07aff9327c8543aa44088e98a0a74589783"
+          "81e3443650ffec7e7352a5cf4f4bc07aff9327c8543aa44088e98a0a74589783",
+          "8e85c1ac139558948fdc210d119c0418011adec99aff8420cf12df728a1b1f07"
         ]
       },
       "reason": "Correct “seige” to “siege”.",
@@ -19708,19 +19710,19 @@
     },
     {
       "id": "typo-newscaster_headline_23",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "The Tome of Anubis, once thought lost to sands of time, was preportedly spoted here in New York's black market.  For this story and more, pick up your copy of The New York Oracle today!",
       "action": "replace",
-      "replacementText": "The Tome of Anubis, once thought lost to sands of time, was preportedly spotted here in New York's black market.  For this story and more, pick up your copy of The New York Oracle today!",
+      "replacementText": "The Tome of Anubis, once thought lost to the sands of time, was purportedly spotted here in New York's black market.  For this story and more, pick up your copy of The New York Oracle today!",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "bdde358d224065d365f06e672f20f4642dd41d0b6aecd065c249cc05b78f6dee"
         ]
       },
-      "reason": "Correct “spoted” to “spotted”.",
+      "reason": "Correct “spoted” to “spotted”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_23.mp3",
         "audioSha256": "bdde358d224065d365f06e672f20f4642dd41d0b6aecd065c249cc05b78f6dee",
@@ -19928,19 +19930,19 @@
     },
     {
       "id": "typo-newscaster_headline_51",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Djinn ambassador Nashala Dion has arrived in New York as negotions continue.  But is the US Government really OK with selling Wyoming?   For this story and more, pick up the New York Oracle",
       "action": "replace",
-      "replacementText": "Djinn ambassador Nashala Dion has arrived in New York as negotiations continue.  But is the US Government really OK with selling Wyoming?   For this story and more, pick up the New York Oracle",
+      "replacementText": "Djinn ambassador Nashala Dion has arrived in New York as negotiations continue.  But is the US Government really OK with selling Wyoming?   For this story and more, pick up the New York Oracle today",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "2486dc9f165e068eaf0ec17a6e18a9c451ac2fea24081e558a65ed64912fdb10"
         ]
       },
-      "reason": "Correct “negotions” to “negotiations”.",
+      "reason": "Correct “negotions” to “negotiations”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_51.mp3",
         "audioSha256": "2486dc9f165e068eaf0ec17a6e18a9c451ac2fea24081e558a65ed64912fdb10",
@@ -20060,7 +20062,7 @@
     },
     {
       "id": "typo-newscaster_headline_65",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Eldrich Tactical Solutions, a subsidiary of Fairfax Industries, comes under fire as new allegations are made by former employees.  Are these soldiers of fortune committing war crimes?  The New York Oracle investigates.",
@@ -20069,7 +20071,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "9aaa4d2c4ed3d65819b4ba9533c799954fa2992508c9e2b829500cd13fde1332"
+          "9aaa4d2c4ed3d65819b4ba9533c799954fa2992508c9e2b829500cd13fde1332",
+          "d3ba5a5deaceeca936d319356d5bdab7cb16c076f43e903aaa64516b2753d7c9"
         ]
       },
       "reason": "Correct “Eldrich” to “Eldritch”.",
@@ -20104,7 +20107,7 @@
     },
     {
       "id": "typo-newscaster_headline_74",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "A local con artist was arrested for trying to sell real estate in the Underworld.  Read the strange tale of escrow and armageddon in this weeks New York Oracle",
@@ -20113,7 +20116,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "820aa3b2b35e9098771044908dc2df0f3e89fa85758ed28ee1ab9bcdfc1a6f01"
+          "820aa3b2b35e9098771044908dc2df0f3e89fa85758ed28ee1ab9bcdfc1a6f01",
+          "9e6987d55b16c8758c4ce1366229fb9db11059dde89a1a151f83625430307aaf"
         ]
       },
       "reason": "Correct “this weeks New York Oracle” to “this week's New York Oracle”.",
@@ -20214,19 +20218,19 @@
     },
     {
       "id": "typo-newscaster_headline_83",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Is it ethical to put children under a geas?  The hot new parenting trend has kids making their beds every morning, but some experts warn that supernatual compulsion could run the risk of hurting long term relationships between parents and their kids.",
       "action": "replace",
-      "replacementText": "Is it ethical to put children under a geas?  The hot new parenting trend has kids making their beds every morning, but some experts warn that supernatural compulsion could run the risk of hurting long term relationships between parents and their kids.",
+      "replacementText": "Is it ethical to put children under a geas?  The hot new parenting trend has kids making their bed every morning, but some experts warn that supernatural compulsion could run the risk of hurting long term relationships between parents and their kids.",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "01c14e4076c51abe69e63f433c0e05aeb76f2c59b81133f13c9829d442dace42"
         ]
       },
-      "reason": "Correct “supernatual” to “supernatural”.",
+      "reason": "Correct “supernatual” to “supernatural”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_83.mp3",
         "audioSha256": "01c14e4076c51abe69e63f433c0e05aeb76f2c59b81133f13c9829d442dace42",
@@ -20676,7 +20680,7 @@
     },
     {
       "id": "typo-guide_special_airdash_alt",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "While airbone, dash to perform an appropriately named airdash.",
@@ -20685,6 +20689,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "a41d363803bb2a58d1708626311e57e67ae25b245b9d1e0f64cd7fc5c4c34c8b",
           "d61ba955e107ae13bbafd284e7cf6188b3d114e59cbb353be181c5cc46ec5f63"
         ]
       },
@@ -20698,7 +20703,7 @@
     },
     {
       "id": "typo-guide_special_dodge_jump_alt",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Combine a dash and a well-timed jump to perform, surpise surprise, a dash jump.",
@@ -20707,6 +20712,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "09325a78b0ebdb1edfb52eee3524f41add2b0c1bf4cc471d1a19b42b2c8660c9",
           "831923fdd961bfff867bdba9d2e3c1dc14700ff882d743ca1a7338df08640555"
         ]
       },
@@ -20720,7 +20726,7 @@
     },
     {
       "id": "typo-hero_training_intro_alt",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Here you'll be able to test out your hero's movement and abilities.  Whaddya say we go kick the perverbial tires and see how things work",
@@ -20729,6 +20735,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "0aa9c5d8948adb32c283dab6da9f5e5784413a5d73e164a05a4c32c86b71937a",
           "1a4ad02e44dbfc90a8da7fc1f0a5b853ff4945859d3a9fee78bc13a7751897ae"
         ]
       },
@@ -20742,7 +20749,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_armor_10",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Someome's gonna be bleeding on the concreate and it aint gonna be you…",
@@ -20751,7 +20758,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "673250fe2a37edc623fb513c10a789773f04f056f0fb86b197520b2548044dba"
+          "673250fe2a37edc623fb513c10a789773f04f056f0fb86b197520b2548044dba",
+          "a892f3b73475165ddf5af818b4d10a4d0bffa22bbc713821bc6ade1b6e36c125"
         ]
       },
       "reason": "Correct “Someome's” to “Someone's” and “concreate” to “concrete”.",
@@ -20786,7 +20794,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_tech_02",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "ahhh you have descerning taste…",
@@ -20795,7 +20803,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "77e7438a6677cb96b72ba35fbeeee11ad77dee4ca33274b9f5338291b177d530"
+          "77e7438a6677cb96b72ba35fbeeee11ad77dee4ca33274b9f5338291b177d530",
+          "ddaeda84c070090e21cfcb3bf12fe0a888dd9a50cae8e9af252820ec338663d6"
         ]
       },
       "reason": "Correct “descerning” to “discerning”.",
@@ -20830,7 +20839,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_call_out_05",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Don't be caught in the Malestrom unprepared, buy mystic goods today!",
@@ -20839,7 +20848,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "d5b45389847b814d3c8e3f74670b694f6c80642f9fdbc0ca25aa8d713f7c7ea3"
+          "d5b45389847b814d3c8e3f74670b694f6c80642f9fdbc0ca25aa8d713f7c7ea3",
+          "e89fa51a75cafbfd8a1a4ea47e56011f2590d95b4ff7fc42683abec8b57416aa"
         ]
       },
       "reason": "Correct “Malestrom” to “Maelstrom”.",
@@ -21006,7 +21016,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_t4_forge_04",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "You can spend that Fairfax Industries paychek here any time you want",
@@ -21015,7 +21025,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "d332bf046dc217e3ce6798e8212f1614366d96d12ad0a3cb63a89a025c4214ea"
+          "d332bf046dc217e3ce6798e8212f1614366d96d12ad0a3cb63a89a025c4214ea",
+          "db449d4b6b23fef1538a35ff93a64bd4fd957698f3c57a63bc49abda22735a2e"
         ]
       },
       "reason": "Correct “paychek” to “paycheck”.",
@@ -21028,7 +21039,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_t4_hornet_01",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "If you're looking for Vengence, this is the only thing to buy.",
@@ -21037,7 +21048,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "2895ffe373627d8ebfefd54b1c79d7908ec8bad7704c6bf837785ebad7bd78e6"
+          "2895ffe373627d8ebfefd54b1c79d7908ec8bad7704c6bf837785ebad7bd78e6",
+          "cb509360dfa8f2f1feff0ffa9de477014c8674a770321f3f205d2cda2e40912c"
         ]
       },
       "reason": "Correct “Vengence” to “Vengeance”.",
@@ -21050,7 +21062,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_t4_synth_01",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "You can spend daddys money here whenever you want.",
@@ -21059,6 +21071,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "594e239935bbf96f4ed9b4fdd237ba87b0982feacd505036a84346ff8d0f5101",
           "6e4ceae61aeae3a79c23d8bd72b6475f606cace196ce3e7b8fd9965306b1d4d5"
         ]
       },
@@ -22770,19 +22783,19 @@
     },
     {
       "id": "typo-newscaster_headline_08",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Today in science watch: Researchers discover a parallel universe where spirit boards are a nothing more than a children's toy.",
       "action": "replace",
-      "replacementText": "Today in science watch: Researchers discover a parallel universe where spirit boards are nothing more than a children's toy.",
+      "replacementText": "Today in science watch: Researchers discover a parallel universe where spirit boards are nothing more than a child's toy.",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "15bb0829cf83aa2198b086fe9968f67d22c5700ea53ea14a288ed112df3b2abb"
         ]
       },
-      "reason": "Correct “are a nothing more” to “are nothing more”.",
+      "reason": "Correct “are a nothing more” to “are nothing more”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_08.mp3",
         "audioSha256": "15bb0829cf83aa2198b086fe9968f67d22c5700ea53ea14a288ed112df3b2abb",
@@ -22836,19 +22849,19 @@
     },
     {
       "id": "typo-newscaster_headline_28",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "A tour group disappeared while spending the night in haunted chelsea hotel, leaving mediums and police baffled.",
       "action": "replace",
-      "replacementText": "A tour group disappeared while spending the night in haunted Chelsea Hotel, leaving mediums and police baffled.",
+      "replacementText": "A tour group disappeared while spending the night in a haunted Chelsea Hotel, leaving mediums and police baffled.",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "543d61821d08e05b4f747f9bc0639a0ffe43803f9592d48eec823e5821739729"
         ]
       },
-      "reason": "Correct “chelsea hotel” to “Chelsea Hotel”.",
+      "reason": "Correct “chelsea hotel” to “Chelsea Hotel”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_28.mp3",
         "audioSha256": "543d61821d08e05b4f747f9bc0639a0ffe43803f9592d48eec823e5821739729",
@@ -22858,7 +22871,7 @@
     },
     {
       "id": "typo-newscaster_headline_42",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Daylight Savings Time: is it still needed in the modern world?  We speak to midwest agromancers to get their take.",
@@ -22867,6 +22880,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "2d946e9c61493c11f72648e6ecd81a6885e538767cdde0c04f4c65840191897c",
           "584d96438a62ff95e62c3f84d7b8c2db2c1b80eceda16a2c6ac59c8c25bc0f4b"
         ]
       },
@@ -22880,19 +22894,19 @@
     },
     {
       "id": "typo-newscaster_headline_49",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "New York Natives hoped that magic would solve the cities rat problems, sadly it only made them stronger",
       "action": "replace",
-      "replacementText": "New York Natives hoped that magic would solve the city's rat problems, sadly it only made them stronger",
+      "replacementText": "New York Natives hoped that magic would help solve the city's rat problems, sadly it only made them stronger",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "05d6e58d3df18b120e97d7e53240eff59d74292aa8078614501c29347a9f56d7"
         ]
       },
-      "reason": "Correct “cities rat problems” to “city's rat problems”.",
+      "reason": "Correct “cities rat problems” to “city's rat problems”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_49.mp3",
         "audioSha256": "05d6e58d3df18b120e97d7e53240eff59d74292aa8078614501c29347a9f56d7",
@@ -22902,7 +22916,7 @@
     },
     {
       "id": "typo-newscaster_headline_56",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Have you been curious about the mysteries of The Black Chateau?  For the first time in it's august history; the Chateau's doors are being opened to The New York Oracle.",
@@ -22911,7 +22925,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "5a55f568951a517503953d9f92b8a3244c889bf176f6972d5bb5e2144a9e79a9"
+          "5a55f568951a517503953d9f92b8a3244c889bf176f6972d5bb5e2144a9e79a9",
+          "fcf6ef33d6c12c606b5ff4732547703b63716dd232eb714e4e432ef074751d32"
         ]
       },
       "reason": "Correct “in it's august history” to “in its august history”.",
@@ -22924,19 +22939,19 @@
     },
     {
       "id": "typo-newscaster_headline_62",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Cadence and The Requiem Boys new single \"Paying the Price\" has been tearing up the charts, but should people be concerned about lyrics that some say glorify human sacrifice?",
       "action": "replace",
-      "replacementText": "Cadence and The Requiem Boys' new single \"Paying the Price\" has been tearing up the charts, but should people be concerned about lyrics that some say glorify human sacrifice?",
+      "replacementText": "Cadence and The Requiem Boys' new single \"Paying the Price\" has been tearing up the charts, but should parents be concerned about lyrics that some say glorify human sacrifice?",
       "scope": {
         "kind": "recordings",
         "audioSha256": [
           "d797be43c77b99bcf288140bb9ab50660ecd23037cc22905218e96cab60f6a3a"
         ]
       },
-      "reason": "Correct “The Requiem Boys new single” to “The Requiem Boys' new single”.",
+      "reason": "Correct “The Requiem Boys new single” to “The Requiem Boys' new single”. Match the wording in the recorded line.",
       "evidence": {
         "filename": "newscaster/newscaster_headline_62.mp3",
         "audioSha256": "d797be43c77b99bcf288140bb9ab50660ecd23037cc22905218e96cab60f6a3a",
@@ -22946,7 +22961,7 @@
     },
     {
       "id": "typo-newscaster_headline_69",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "The Museum of Modern art recently announced a special gallery showcasing the work of late german artist Johann Geist.",
@@ -22955,6 +22970,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "1d59eaaed7513d46696317ab110909338f9deeda5ede7541cf87aa57c98c4090",
           "2f5557f72fe3e7f3347da25dc467dcacd65d6966a0bae6626b11f164bc80868e"
         ]
       },
@@ -22968,7 +22984,7 @@
     },
     {
       "id": "typo-newscaster_headline_72",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Bakers across the country nervously await the supreme court's ruling on the legality of selling ensorcelled bagels.",
@@ -22977,6 +22993,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "59ff899b0c699f8816ea25f5fb8e756d71f092eb1bf06a94f4a56a606b8aae1f",
           "d119dfee50e585c732abcd78135bd6625f4c48e34c3baeddfba651b6c7700b15"
         ]
       },
@@ -22990,7 +23007,7 @@
     },
     {
       "id": "typo-newscaster_headline_81",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "The international best seller \"For Queen and Coven\", highlighting the daring exploits of the Queens Own 13th Airborne Assault Coven, is under fire as representatives of The Crown claim that some of the operations detailed in the tell-all violate the nations scrying laws and pose a national security risk.",
@@ -22999,7 +23016,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "26163a281c909a42a71ce03f12e95cd2c9abe18991bfe303a7204ddc2d2ae62a"
+          "26163a281c909a42a71ce03f12e95cd2c9abe18991bfe303a7204ddc2d2ae62a",
+          "a42d4df4f46e050b1ffd3d6bcf20e0db251264844f52d47bb7aa3a5328fc3623"
         ]
       },
       "reason": "Correct “Queens Own 13th” to “Queen's Own 13th” and “the nations scrying laws” to “the nation's scrying laws”.",
@@ -23386,7 +23404,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_phantom_strike_01",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Your gonna be bouncing around that battlefield like… like something that bounces around a battlefield…",
@@ -23395,6 +23413,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "a5b775588dd576fae5fb0f6cf085682f94b09febd8b2fe4d98a560678a15905d",
           "d9d20cbfa824bb1c957f053446c0a3c6655c2394987b2bb483377ef2641007b2"
         ]
       },
@@ -27334,7 +27353,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_early_15",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "The curiosity shop is open for business…",
@@ -27343,7 +27362,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "7870c680af5119588a08a2cb4b7e70aaefd978acb39e77cc1c547230b3d5f185"
+          "7870c680af5119588a08a2cb4b7e70aaefd978acb39e77cc1c547230b3d5f185",
+          "cd095058f0ba8ec349b20318477540d7313d82c3083c32998b7b236e2d116bde"
         ]
       },
       "reason": "Correct “curiosity shop” to “Curiosity Shop”.",
@@ -27356,7 +27376,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_early_16",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "From the mundane to the spectacular, the curiosity shop has what you need.",
@@ -27365,7 +27385,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "be82ded5e7f421b8845cc2072130eec2bca97fce3c13ef098f20bcf1e6cc5df8"
+          "be82ded5e7f421b8845cc2072130eec2bca97fce3c13ef098f20bcf1e6cc5df8",
+          "eb9fcfe727504e3058f39f95220ed86ce30a56bee96cad425889a42122154f44"
         ]
       },
       "reason": "Correct “curiosity shop” to “Curiosity Shop”.",
@@ -27378,7 +27399,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_buy_gun_14",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "Today your making history…",
@@ -27387,6 +27408,7 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
+          "9851cc5d75e994c2223570d7132055cfe5bd8acb0582c567923f93614173f61c",
           "9bbbc9002b2fdfc740b3acb43b083a38d1859e3666d477b4716b39dd11cfd165"
         ]
       },
@@ -27400,7 +27422,7 @@
     },
     {
       "id": "typo-shopkeeper_hotdog_call_out_02",
-      "revision": 1,
+      "revision": 2,
       "enabled": true,
       "language": "english",
       "matchText": "The curiosity shop awaits…",
@@ -27409,7 +27431,8 @@
       "scope": {
         "kind": "recordings",
         "audioSha256": [
-          "6755187a2b6f3e28138bc9e5a371d1047154fbed3847cf0c78111a24aac56d57"
+          "6755187a2b6f3e28138bc9e5a371d1047154fbed3847cf0c78111a24aac56d57",
+          "ebfbf38c13711bac8476df8c0e3be7b7433d89256e8c16fe8fdb5060f2f96bfa"
         ]
       },
       "reason": "Correct “curiosity shop” to “Curiosity Shop”.",
@@ -29098,6 +29121,292 @@
         "submissionIds": [
           "70cd5803-60c7-4a49-b1e6-15b4dc080105"
         ]
+      }
+    },
+    {
+      "id": "audio-prof_ping_lash_on_top_of_mid",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "lash's on top of mid!",
+      "action": "replace",
+      "replacementText": "Lash is on top of mid!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "b6ad3002c964d9a202e7fff91b98b1484fd4b608310ac83b99dc309aea843be3"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "dynamo/ping/dynamo_ping_lash_on_top_of_mid.mp3",
+        "audioSha256": "b6ad3002c964d9a202e7fff91b98b1484fd4b608310ac83b99dc309aea843be3",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-prof_ping_lash_under_garage",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "lash's under the garage!",
+      "action": "replace",
+      "replacementText": "Lash is under the garage!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "b6a714bb7b9da10796826cd1c1ad6fd6754aa4c514eecde7752ad756b0e2433d"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "dynamo/ping/dynamo_ping_lash_under_garage.mp3",
+        "audioSha256": "b6a714bb7b9da10796826cd1c1ad6fd6754aa4c514eecde7752ad756b0e2433d",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-haze_enemy_warden_see_ult_03",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Warden's coming in!",
+      "action": "replace",
+      "replacementText": "Keep your distance from Murphy!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "438977f668aa45c53c9fc335318fa39c78d89c2017baab8eafb13db4a81ff261"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "haze/haze_enemy_warden_see_ult_03.mp3",
+        "audioSha256": "438977f668aa45c53c9fc335318fa39c78d89c2017baab8eafb13db4a81ff261",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-haze_kill_inferno_03",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "You should have stayed retired, Infernus.",
+      "action": "replace",
+      "replacementText": "I see someone doesn't honor their deals.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "1ab244d6cd83e4bf04151b9b173daa70e850fbbf7d318a29ed16bfd008130cb8"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "haze/haze_kill_inferno_03.mp3",
+        "audioSha256": "1ab244d6cd83e4bf04151b9b173daa70e850fbbf7d318a29ed16bfd008130cb8",
+        "versionId": "hero-labs-update",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-hornet_ping_gigawatt_missing_01",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Seven's missing.",
+      "action": "replace",
+      "replacementText": "Gigawatt's missing.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "24c3c6df2f10d39cb6205b008836a9dd3fb32a6463aa53b19ee15ce10bc1ff12"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "hornet/ping/hornet_ping_gigawatt_missing_01.mp3",
+        "audioSha256": "24c3c6df2f10d39cb6205b008836a9dd3fb32a6463aa53b19ee15ce10bc1ff12",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-hornet_ping_see_gigawatt_on_bridge",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Seven's on the bridge!",
+      "action": "replace",
+      "replacementText": "Gigawatt's on the bridge!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "845809515aa9bb80d5ef1eca7b4e5b7b972d6163e220510e96685b62262b5a55"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "hornet/ping/hornet_ping_see_gigawatt_on_bridge.mp3",
+        "audioSha256": "845809515aa9bb80d5ef1eca7b4e5b7b972d6163e220510e96685b62262b5a55",
+        "versionId": "hero-labs-update",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-krill_kill_gigawatt_03",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "We took out Seven!",
+      "action": "replace",
+      "replacementText": "We put a stop to the lightning bug.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "b1cbd784df1347d19525db279e97abefb3c13a7ca0da70dd9ed85215009d65e8"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "krill/krill_kill_gigawatt_03.mp3",
+        "audioSha256": "b1cbd784df1347d19525db279e97abefb3c13a7ca0da70dd9ed85215009d65e8",
+        "versionId": "matchmaking-update",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-krill_ping_avatar_under_attack",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "They're taking our Patron!",
+      "action": "replace",
+      "replacementText": "They're taking our avatar!",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "afca2b37adc088ad1cf3f94bb5267a11796d49860335c764885ad62b5f35988f"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "krill/ping/krill_ping_avatar_under_attack.mp3",
+        "audioSha256": "afca2b37adc088ad1cf3f94bb5267a11796d49860335c764885ad62b5f35988f",
+        "versionId": "247-matchmaking",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-mirage_upgrade_power3_04",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Death will find them.",
+      "action": "replace",
+      "replacementText": "I am a man of action.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "4a550b6eba16910eb32c5b883c98a187c774d1ae15ce07536d0ce7b62a0c1fe0"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "mirage/mirage_upgrade_power3_04.mp3",
+        "audioSha256": "4a550b6eba16910eb32c5b883c98a187c774d1ae15ce07536d0ce7b62a0c1fe0",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-mirage_ping_ability2_almost_ready",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Tornado's almost ready.",
+      "action": "replace",
+      "replacementText": "Scarab's almost ready.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "c7ed730ed693c0c29e7e30a618f227003960d18eb5d862989be9a70eec1065ce"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "mirage/ping/mirage_ping_ability2_almost_ready.mp3",
+        "audioSha256": "c7ed730ed693c0c29e7e30a618f227003960d18eb5d862989be9a70eec1065ce",
+        "versionId": "247-matchmaking",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-orion_ping_use_ability4_06",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Rohan is ready to hunt.",
+      "action": "replace",
+      "replacementText": "Arrow is ready to fly.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "813e26bd861b9eefcdb4078f3b327f5ba2d5dec811f42c3578f73012b0171d68"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "orion/ping/orion_ping_use_ability4_06.mp3",
+        "audioSha256": "813e26bd861b9eefcdb4078f3b327f5ba2d5dec811f42c3578f73012b0171d68",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-orion_ping_use_ability4_08",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "Ready to release Rohan.",
+      "action": "replace",
+      "replacementText": "Ready to launch arrow.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "411117107ebd961a99ca9877a2fe997f0c5c75fdc75061f901f15e9a3861745a"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "orion/ping/orion_ping_use_ability4_08.mp3",
+        "audioSha256": "411117107ebd961a99ca9877a2fe997f0c5c75fdc75061f901f15e9a3861745a",
+        "versionId": "four-heros",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
+      }
+    },
+    {
+      "id": "audio-wraith_match_start_lash_wraith_convo02_02",
+      "revision": 1,
+      "enabled": true,
+      "language": "english",
+      "matchText": "And you're the guy that lost to Bebop.",
+      "action": "replace",
+      "replacementText": "You're the guy that lost to Bebop.",
+      "scope": {
+        "kind": "recordings",
+        "audioSha256": [
+          "37e3831c8d8f72e2eff4a46a96558e4580f9c2f75acb0081fb3b47dada832312"
+        ]
+      },
+      "reason": "Match the spoken dialogue in this recording while preserving the original caption.",
+      "evidence": {
+        "filename": "wraith/wraith_match_start_lash_wraith_convo02_02.mp3",
+        "audioSha256": "37e3831c8d8f72e2eff4a46a96558e4580f9c2f75acb0081fb3b47dada832312",
+        "versionId": "247-matchmaking",
+        "sourceCommit": "72c0026e3cdcd6ac873d750681fac834bf93d2ed"
       }
     }
   ]
