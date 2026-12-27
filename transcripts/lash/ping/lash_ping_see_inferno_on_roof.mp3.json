@@ -4,14 +4,6 @@
   "revisions": [
     {
       "sha256": [
-        "ddc991beec2ebb99dbec3ce55760b07cc4f09103f1e3c6e3aad2760361c78601"
-      ],
-      "text": "The first is on the roof.",
-      "source": "generated",
-      "model": "gpt-4o-mini-transcribe"
-    },
-    {
-      "sha256": [
         "dcd1ab8a268578193602267007574319082d4e66eac0b0080a0fb180e47ff3ba"
       ],
       "text": "Infernus's on the roof!",
@@ -19,12 +11,19 @@
     },
     {
       "sha256": [
-        "8d10bf35a9ff7562d2429eb7cc769ab35d434a9922c32d9829188fc5c172aa34",
-        "29c51ed6710126aa9ad6d00a777a4e236e9efe65ccb967a59d9f35eee4579ddd"
+        "8d10bf35a9ff7562d2429eb7cc769ab35d434a9922c32d9829188fc5c172aa34"
       ],
       "text": "And furnaces on the roof.",
       "source": "generated",
       "model": "mai-transcribe-2.5"
+    },
+    {
+      "sha256": [
+        "ddc991beec2ebb99dbec3ce55760b07cc4f09103f1e3c6e3aad2760361c78601",
+        "29c51ed6710126aa9ad6d00a777a4e236e9efe65ccb967a59d9f35eee4579ddd"
+      ],
+      "text": "Infernus is on the roof.",
+      "source": "generated"
     }
   ]
 }
