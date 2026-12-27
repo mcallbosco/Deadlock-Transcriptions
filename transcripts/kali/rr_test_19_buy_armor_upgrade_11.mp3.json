@@ -4,7 +4,13 @@
   "revisions": [
     {
       "sha256": [
-        "23814127fda3288594b2b18a88145d2ec43fa17a328e7759c227d0a38827a6b7",
+        "23814127fda3288594b2b18a88145d2ec43fa17a328e7759c227d0a38827a6b7"
+      ],
+      "text": "No good to this team if I'm dead.",
+      "source": "manual"
+    },
+    {
+      "sha256": [
         "2eda0e40b12a983ec2ae0cc89563a07b54e2b4df7a4c2409e50071fb9b17684f"
       ],
       "text": "I'm no good to this team if I'm dead.",
@@ -16,10 +22,7 @@
       ],
       "text": "No good to this team if I'm dead.",
       "source": "generated",
-      "model": "mai-transcribe-2.5",
-      "tags": [
-        "swears"
-      ]
+      "model": "mai-transcribe-2.5"
     }
   ]
 }
