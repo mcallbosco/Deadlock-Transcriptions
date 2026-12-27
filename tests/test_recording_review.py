@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from tools.recording_equivalence import recording_ids
-from tools.recording_review import candidates, compare, exact_groups, fingerprint
+from tools.recording_review import candidates, compare, exact_groups, fingerprint, playback_groups
 from tools.recording_transcripts import recommend, choices
 from tools.voiceline_history import build_history, history_shard
 from tests.test_voiceline_history import catalog, record, SHA_A, SHA_B, SHA_C
@@ -17,6 +17,23 @@ def identities():
 
 
 class PlaybackTests(unittest.TestCase):
+    def test_reviewed_playback_survives_new_exact_encodings_without_changing_exact_sets(self):
+        exact = [[SHA_A, SHA_C]]
+        reviewed = [[SHA_A, SHA_B]]
+        result = playback_groups(exact, reviewed, [SHA_A, SHA_B, SHA_C])
+        self.assertEqual(result, [sorted([SHA_A, SHA_B, SHA_C])])
+        self.assertEqual(exact, [[SHA_A, SHA_C]])
+        self.assertEqual(playback_groups(exact, result, [SHA_A, SHA_B, SHA_C]), result)
+
+    def test_partial_snapshot_and_transitive_review_links_require_review(self):
+        with self.assertRaisesRegex(ValueError, "Snapshot lacks"):
+            playback_groups([], [[SHA_A, SHA_B]], [SHA_A])
+        other = "d" * 64
+        with self.assertRaisesRegex(ValueError, "bridges"):
+            playback_groups([[SHA_B, SHA_C]], [[SHA_A, SHA_B], [SHA_C, other]],
+                            [SHA_A, SHA_B, SHA_C, other])
+
+
     def test_config_rejects_silence_overlaps_and_invalid_hashes(self):
         for groups in ([[SHA_A, SHA_C]], [[SHA_A, SHA_A]], [[SHA_A, SHA_B], [SHA_B, "d"*64]],
                        [["bad", SHA_A]], [[SHA_B]]):
