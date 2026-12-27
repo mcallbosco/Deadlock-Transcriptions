@@ -179,6 +179,29 @@ def waveform_review(snapshot, pairs):
             yield {"sha256": [a, b], "channels": scores}
 
 
+def playback_groups(exact, reviewed, hashes):
+    """Carry reviewed playback links forward without using them as transcript evidence."""
+    available = set(hashes)
+    groups = {min(group): set(group) for group in exact}
+    roots = {sha: root for root, group in groups.items() for sha in group}
+    claimed = set()
+    for group in reviewed:
+        missing = set(group) - available
+        if missing:
+            raise ValueError(f"Snapshot lacks reviewed recordings: {sorted(missing)}")
+        members = {roots.get(sha, sha) for sha in group}
+        if len(members) < 2:
+            continue
+        if claimed.intersection(members):
+            raise ValueError("New exact match bridges reviewed playback groups. Review manually.")
+        claimed.update(members)
+        merged = set()
+        for root in members:
+            merged.update(groups.pop(root, {root}))
+        groups[min(merged)] = merged
+    return sorted(sorted(group) for group in groups.values())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
@@ -201,11 +224,16 @@ def main():
         hashes.sort(key=lambda h: snapshot.index[f"deadlock/audio/sha256/{h[:2]}/{h}.mp3"][0])
     with sqlite3.connect(output / "fingerprints.sqlite") as cache:
         groups = exact_groups(snapshot, hashes, silent, cache)
-    proposal = {"schemaVersion": 1, "groups": groups}
+    playback = groups
+    if (config / CONFIG_NAME).exists():
+        reviewed = json.loads((config / CONFIG_NAME).read_bytes())
+        recording_ids(reviewed, silent)
+        playback = playback_groups(groups, reviewed["groups"], hashes)
+    proposal = {"schemaVersion": 1, "groups": playback}
     identities = recording_ids(proposal, silent)
     (output / CONFIG_NAME).write_text(json.dumps(proposal, indent=2) + "\n")
     from .recording_transcripts import review, sources
-    records = sources(repo, refs if args.waveforms else identities)
+    records = sources(repo, refs if args.waveforms else {sha for group in groups for sha in group})
     review(config, output, groups, refs, records, args.agent)
     if args.waveforms:
         texts = {sha: [item["text"] for item in entries] for sha, entries in records.items()}
